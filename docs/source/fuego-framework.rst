@@ -508,6 +508,12 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.fontconfig`` — ``fuego/functional/test_fontconfig.py``. Fetches
+  the pinned upstream fontconfig 2.16.0 source, extracts and adapts the
+  upstream test script to use the DUT ``fc-list`` and ``fc-cache`` tools, and
+  runs it in a temporary DUT directory. The expected output variant can be
+  overridden with ``FUEGO_FONTCONFIG_EXPECTED``. Skips if ``fc-list`` or
+  ``fc-cache`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
