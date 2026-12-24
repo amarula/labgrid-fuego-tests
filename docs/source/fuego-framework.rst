@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.ospf6d`` — ``fuego/functional/test_ospf6d.py``. Deploys the
+  Fuego ospf6d script, tests, data, and board helper, applies the configurable
+  interface ``FUEGO_OSPF6D_IFETH`` (default ``eth0``) to the zebra config,
+  runs the logfile, pidfile, ps, and syslog cases, and validates the parsed
+  results. Skips if ``ospf6d`` or ``zebra`` is missing on the DUT.
 - ``Functional.ospfd`` — ``fuego/functional/test_ospfd.py``. Deploys the Fuego
   ospfd script, tests, data, and board helper, applies the configurable
   interface ``FUEGO_OSPFD_IFETH`` (default ``eth0``) to the zebra config,

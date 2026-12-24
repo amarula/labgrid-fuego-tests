@@ -1005,6 +1005,14 @@ packages:
       - tools/tiffsplit
       - tools/tiffcp
       - tools/tiffcrop
+  ospf6d:
+    fuego_name: Functional.ospf6d
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.00"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, routing, ospf6d]
   ospfd:
     fuego_name: Functional.ospfd
     category: functional
