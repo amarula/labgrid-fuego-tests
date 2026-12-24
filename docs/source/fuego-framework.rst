@@ -555,6 +555,12 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.net-snmp`` — ``fuego/functional/test_net_snmp.py``. Deploys
+  the Fuego net-snmp script, tests, data, and board helper, runs the 13
+  ``snmpd``/``snmptrapd`` cases, and validates the parsed results. The target
+  address for the SNMP checks can be overridden with
+  ``FUEGO_NET_SNMP_IPADDR``. Skips if the net-snmp client programs are
+  missing on the DUT.
 - ``Functional.dovecot`` — ``fuego/functional/test_dovecot.py``. Deploys the
   Fuego dovecot script, tests, and board helper, runs the listen, logfile,
   pidfile, and ps cases, and validates the parsed results. Skips if
