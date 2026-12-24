@@ -784,6 +784,20 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  dbench3:
+    fuego_name: Benchmark.dbench3
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "3.04"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.dbench3/dbench-3.04.tar.gz
+    sha256: 055e411081ae25fd358dd0f4c1547ee1bd7429bea0f1fad9156a50a09ddd668b
+    build_system: custom
+    patches:
+      - path: dbench_startup.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, filesystem, disk]
+    artifacts: [dbench, client.txt]
   sysbench:
     fuego_name: Benchmark.sysbench
     category: benchmark

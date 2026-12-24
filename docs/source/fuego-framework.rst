@@ -641,6 +641,13 @@ Migrated tests
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
   ImageMagick programs is missing; they are absent on Voyager.
+- ``Benchmark.dbench3`` — ``fuego/benchmark/test_dbench3.py``. Applies the
+  migrated startup-semaphore patch, cross-compiles dbench, and runs the
+  migrated specs. The ``default`` and ``testdir`` specs use a temporary
+  directory under the configurable DUT data directory; ``sata``, ``mmc``, and
+  ``usb`` require ``FUEGO_DBENCH3_<DEV>_DEV``/``_MP`` environment values and
+  skip otherwise. It parses the throughput metric and skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.sysbench`` — ``fuego/benchmark/test_sysbench.py``. Pins the
   Fuego sysbench 0.4.8 source and its two cross-compile patches, regenerates
   ``configure`` with ``autogen.sh``, cross-compiles ``sysbench`` with input
