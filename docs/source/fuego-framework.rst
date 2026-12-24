@@ -352,6 +352,12 @@ Migrated tests
   aggregates the per-thread minimum, average and maximum latencies and
   evaluates the migrated Fuego reference thresholds (each ``<= 1000``).
   Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.cyclictest`` — ``fuego/benchmark/test_cyclictest.py``. Uses
+  the pinned upstream rt-tests 2.11 source, builds ``cyclictest`` through the
+  shared rt-tests helper, and runs the Fuego ``default`` 20-second SMP spec on
+  the DUT. It aggregates the per-thread latencies and evaluates the migrated
+  Fuego reference thresholds (each ``<= 1000``). Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
