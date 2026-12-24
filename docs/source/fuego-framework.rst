@@ -912,6 +912,11 @@ Migrated tests
   helper and skips when IPMI hardware support is unavailable.
 
 
+- ``Functional.nuttx_hello_world`` —
+  ``fuego/functional/test_nuttx_hello_world.py``. Skips because it requires
+  NuttX/Spresense board tooling and kernel build support.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

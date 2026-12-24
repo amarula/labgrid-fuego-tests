@@ -1420,3 +1420,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, ipmi]
+  functional_nuttx_hello_world:
+    fuego_name: Functional.nuttx_hello_world
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware]
