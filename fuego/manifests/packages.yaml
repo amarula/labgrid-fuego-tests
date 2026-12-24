@@ -717,6 +717,14 @@ packages:
       - util/raw2gif
       - util/rgb2gif
       - util/text2gif
+  functional_iperf3_server:
+    fuego_name: Functional.iperf3_server
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, network, iperf3]
   functional_linaro:
     fuego_name: Functional.linaro
     category: functional

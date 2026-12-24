@@ -549,6 +549,13 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.iperf3_server`` — ``fuego/functional/test_iperf3_server.py``.
+  Deploys the Fuego localhost iperf3 server/client script suite, runs its
+  eight help, version, TCP, UDP, and port cases on the DUT, and validates the
+  parsed status results. The migrated client scripts wait briefly after
+  starting the iperf3 daemon to avoid the upstream startup race with iperf3
+  3.18. Skips if ``iperf3``, ``netstat``, or ``killall`` is not installed on
+  the DUT.
 - ``Functional.linaro`` — ``fuego/functional/test_linaro.py``. Fetches the
   pinned Linaro test-definitions git checkout (tag ``2026.09.02``) through
   the git source support, stages the checkout and pure-Python runner
