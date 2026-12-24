@@ -289,6 +289,12 @@ Migrated tests
   deploys them with the migrated ``1.wav`` test input. It runs the Fuego
   encode/decode cases and evaluates the migrated Fuego criteria (``default``
   with ``min_pass: 2``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
+  the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
+  disable host pointer probing, builds ``nbench`` with the shared
+  ``build_custom`` recipe, and runs the benchmark on the DUT. It parses the
+  nbench indexes and per-test new-index scores and evaluates the migrated
+  Fuego reference thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

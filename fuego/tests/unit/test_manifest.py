@@ -278,3 +278,12 @@ def test_default_manifest_is_valid() -> None:
         "4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea"
     )
     assert speex.metadata["artifacts"] == ["src/speexenc", "src/speexdec"]
+    nbench = packages["nbench_byte"]
+    assert nbench.fuego_name == "Benchmark.nbench_byte"
+    assert nbench.version == "2.2.3"
+    assert nbench.build_system == "make"
+    assert nbench.sha256 == (
+        "723dd073f80e9969639eb577d2af4b540fc29716b6eafdac488d8f5aed9101ac"
+    )
+    assert nbench.metadata["artifacts"] == ["nbench"]
+    assert nbench.patches == (PatchSpec("nbench.Makefile.patch", 0),)

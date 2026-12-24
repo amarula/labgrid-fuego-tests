@@ -201,3 +201,18 @@ packages:
     artifacts:
       - src/speexenc
       - src/speexdec
+  nbench_byte:
+    fuego_name: Benchmark.nbench_byte
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "2.2.3"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.nbench_byte/nbench-byte-2.2.3.tar.gz
+    sha256: 723dd073f80e9969639eb577d2af4b540fc29716b6eafdac488d8f5aed9101ac
+    build_system: make
+    patches:
+      - path: nbench.Makefile.patch
+        strip: 0
+    toolchain_required: true
+    tags: [benchmark, cpu]
+    artifacts: [nbench]
+    runtime_files: [COM.DAT, NNET.DAT]
