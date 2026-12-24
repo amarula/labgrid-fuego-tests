@@ -663,6 +663,20 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, busybox, utilities]
+  iozone:
+    fuego_name: Benchmark.IOzone
+    category: benchmark
+    upstream: https://www.iozone.org/
+    version: "3.511"
+    url: https://www.iozone.org/src/current/iozone3_511.tgz
+    sha256: 1aa00bc3cd627ec46ca17aa78c8fabd143d32025155c741f49392b1bdd776298
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, storage, filesystem]
+    artifacts:
+      - src/current/fileop
+      - src/current/iozone
+      - src/current/pit_server
   scrashme:
     fuego_name: Functional.scrashme
     category: functional

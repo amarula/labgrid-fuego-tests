@@ -508,6 +508,14 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Benchmark.IOzone`` — ``fuego/benchmark/test_iozone.py``. Uses the pinned
+  upstream IOzone 3.511 source, builds ``iozone``, ``fileop``, and
+  ``pit_server`` with the SDK toolchain (selecting the makefile architecture
+  target such as ``linux-aarch64``), and runs the Fuego ``default`` 2M
+  filesystem benchmark in a configurable disk-backed DUT directory (see
+  ``resolve_target_data_dir()``). It parses the ten Excel-text report metrics
+  and evaluates the migrated Fuego criteria. Skips when ``FUEGO_TOOLCHAIN_ENV``
+  is unset.
 - ``Functional.scrashme`` — ``fuego/functional/test_scrashme.py``. Uses the
   pinned Fuego scrashme 1.0 source, applies the migrated aarch64 syscall-table
   patch, builds ``scrashme`` with the shared ``build_custom`` recipe and SDK
