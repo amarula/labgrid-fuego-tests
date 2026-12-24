@@ -741,6 +741,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  protobuf:
+    fuego_name: Functional.protobuf
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "2.6.1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, protobuf, codegen]
   initscripts:
     fuego_name: Functional.initscripts
     category: functional

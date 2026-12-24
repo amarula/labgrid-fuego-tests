@@ -555,6 +555,10 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.protobuf`` — ``fuego/functional/test_protobuf.py``. Deploys
+  the migrated protobuf example schema and ``protoc`` code-generation script,
+  runs the C++, Java, and Python generation checks, and validates the four
+  results. Skips if ``protoc`` is not installed on the DUT.
 - ``Functional.initscripts`` — ``fuego/functional/test_initscripts.py``.
   Deploys the Fuego initscripts scripts, runs the ``halt``, ``ifdown_ifup``,
   and ``sendsigs`` checks, and preserves Fuego ``PASS``/``SKIP``/``FAIL``
