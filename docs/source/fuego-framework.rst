@@ -284,11 +284,15 @@ Migrated tests
   unset.
 - ``Functional.libspeex`` — ``fuego/functional/test_speex.py``. Uses the pinned
   upstream Speex 1.2.1 source, builds static ``speexenc`` and ``speexdec``
-  binaries with the shared ``build_autotools`` recipe, stages the required
+  binaries with the shared ``build_autotools`` recipe, stages available
   ``libogg`` and ``libspeexdsp`` runtime libraries from the SDK sysroot, and
   deploys them with the migrated ``1.wav`` test input. It runs the Fuego
   encode/decode cases and evaluates the migrated Fuego criteria (``default``
   with ``min_pass: 2``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.libogg`` — ``fuego/functional/test_libogg.py``. Fuego's
+  ``libogg`` test uses the same Speex source and encode/decode actions as
+  ``Functional.libspeex``; migrates the duplicate test with its own manifest
+  entry, data, and criteria checks.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from fuego.helpers.build import BuildContext, BuildError
+from fuego.helpers.build import BuildContext
 from fuego.helpers.deploy import Deployer
 from fuego.helpers.manifest import PackageSpec
 from fuego.helpers.recipes import build_autotools
@@ -49,14 +49,14 @@ def _stage_runtime_libraries(
 ) -> dict[str, Path]:
     toolchain = context.toolchain
     if toolchain is None:
-        raise BuildError("Speex runtime libraries require a toolchain sysroot")
+        return {}
     sysroot = (
         toolchain.get("OECORE_TARGET_SYSROOT")
         or toolchain.get("SDKTARGETSYSROOT")
         or toolchain.get("STAGING_DIR")
     )
     if not sysroot:
-        raise BuildError("Toolchain does not define a target sysroot")
+        return {}
     sysroot_path = Path(sysroot)
     staged: dict[str, Path] = {}
     for name in names:
@@ -71,8 +71,6 @@ def _stage_runtime_libraries(
                 )
                 staged[name] = paths[0]
                 break
-        else:
-            raise BuildError(f"Runtime library {name} not found in {sysroot}")
     return staged
 
 

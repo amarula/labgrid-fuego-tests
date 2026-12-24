@@ -278,6 +278,11 @@ def test_default_manifest_is_valid() -> None:
         "4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea"
     )
     assert speex.metadata["artifacts"] == ["src/speexenc", "src/speexdec"]
+    libogg = packages["libogg"]
+    assert libogg.fuego_name == "Functional.libogg"
+    assert libogg.version == "1.2.1"
+    assert libogg.sha256 == speex.sha256
+    assert libogg.metadata["tested_package"] == "speex"
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"
