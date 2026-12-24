@@ -28,6 +28,10 @@ _ARCHIVE_SUFFIXES = (
 _METADATA_FILES = ("fuego_test.sh", "spec.json", "test.yaml")
 _PATCH_SUFFIXES = (".patch", ".diff")
 _REFERENCE_FILES = ("reference.json", "reference.log")
+_NO_TEST_DEFINITION_RE = re.compile(
+    r"^\s*FIXTHIS:\s*no test definition\s*!?\s*$",
+    re.MULTILINE | re.IGNORECASE,
+)
 
 _MIGRATION_STATUSES = ("migrated", "ready", "needs-framework", "deferred", "blocked")
 _MIGRATION_PRIORITIES = {
@@ -43,6 +47,7 @@ _MIGRATION_PRIORITIES = {
     "large-suite": 100,
     "source-unavailable": 110,
     "malformed": 120,
+    "incomplete": 120,
 }
 _FUEGO_META_PREFIXES = (
     "Functional.fuego_",
@@ -120,6 +125,7 @@ class InventoryEntry:
     manifest_package: str | None = None
     manifest_version: str | None = None
     migrated: bool = False
+    incomplete: bool = False
     migration_status: str = "ready"
     migration_class: str = "unknown"
     migration_reasons: list[str] = field(default_factory=list)
@@ -309,6 +315,13 @@ def classify_entry(entry: InventoryEntry) -> None:
         reason = entry.errors[0].splitlines()[0]
         set_state("blocked", "malformed", f"malformed metadata: {reason}")
         return
+    if entry.incomplete:
+        set_state(
+            "blocked",
+            "incomplete",
+            "fuego_test.sh contains no test definition (FIXTHIS placeholder)",
+        )
+        return
     if any(
         name.startswith(prefix)
         for name in names
@@ -335,9 +348,9 @@ def classify_entry(entry: InventoryEntry) -> None:
         return
     if entry.git_repos:
         set_state(
-            "needs-framework",
+            "ready",
             "git-source",
-            "git source support is not implemented",
+            "requires pinned git source checkout in manifest",
         )
         return
     if entry.toolchain_required and not (entry.tarballs or entry.source_urls):
@@ -425,6 +438,7 @@ def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
         has_chart=(path / "chart_config.json").is_file(),
         patches=patches,
         data_files=data_files,
+        incomplete=bool(_NO_TEST_DEFINITION_RE.search(script)),
         errors=errors,
     )
 

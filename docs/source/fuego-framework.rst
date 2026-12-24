@@ -170,16 +170,20 @@ priority:
 
 - ``migrated`` — already present in ``fuego/manifests/packages.yaml``.
 - ``ready`` — can be migrated with the current framework. Classes are
-  ``in-target``, ``simple-build``, ``patched-build``, and ``complex-build``.
-- ``needs-framework`` — blocked on a framework feature, currently
-  ``git-source``.
+  ``in-target``, ``simple-build``, ``patched-build``, ``complex-build``, and
+  ``git-source`` (supported by manifest ``source_type: git``).
+- ``needs-framework`` — blocked on a framework feature (no classes currently).
 - ``deferred`` — requires special infrastructure: ``fuego-meta``,
   ``hardware``, ``network-peer``, or ``large-suite``.
-- ``blocked`` — malformed metadata or ``source-unavailable``.
+- ``blocked`` — malformed metadata, ``source-unavailable``, or ``incomplete``.
+  Tests whose ``fuego_test.sh`` contains only the Fuego placeholder
+  ``FIXTHIS: no test definition!`` (for example ``Functional.fsfuzz`` and
+  ``Functional.mesa_demos``) are classified as ``blocked/incomplete`` until an
+  upstream test definition exists.
 
 Ready entries are ordered by priority: in-target, simple build, patched build,
-then complex build. The inventory JSON/YAML includes all classification fields
-for automated batch selection.
+complex build, then git source. The inventory JSON/YAML includes all
+classification fields for automated batch selection.
 
 Migration templates
 -------------------

@@ -165,7 +165,7 @@ def test_scan_fuego_tests(tmp_path: Path) -> None:
     assert gitdemo.git_repos == ["https://example.org/repo.git"]
     assert gitdemo.build_system == "make"
     assert gitdemo.toolchain_required is True
-    assert gitdemo.migration_status == "needs-framework"
+    assert gitdemo.migration_status == "ready"
     assert gitdemo.migration_class == "git-source"
     assert "git source" in gitdemo.migration_reasons[0]
 
@@ -214,9 +214,9 @@ def test_summary_and_renderers(tmp_path: Path) -> None:
     assert summary["with_criteria"] == 1
     assert summary["with_patches"] == 2
     assert summary["migrated"] == 0
-    assert summary["ready"] == 2
-    assert summary["needs_framework"] == 1
-    assert summary["by_migration_status"] == {"needs-framework": 1, "ready": 2}
+    assert summary["ready"] == 3
+    assert summary["needs_framework"] == 0
+    assert summary["by_migration_status"] == {"ready": 3}
     assert summary["by_migration_class"] == {
         "git-source": 1,
         "in-target": 1,
@@ -230,8 +230,8 @@ def test_summary_and_renderers(tmp_path: Path) -> None:
     assert parsed_json["summary"]["total"] == 3
     assert "tests:" in render(inventory, "yaml")
     backlog = render(inventory, "backlog")
-    assert "## Ready (2)" in backlog
-    assert "## Needs framework (1)" in backlog
+    assert "## Ready (3)" in backlog
+    assert "## Needs framework (0)" in backlog
     assert backlog.index("Functional.sample") < backlog.index("Benchmark.sample")
 
 
@@ -303,6 +303,10 @@ def _make_classification_tree(tmp_path: Path) -> Path:
         'function test_run { report "echo ok"; }\n',
         test_yaml="name: Functional.ospfd\n",
     )
+    script_test(
+        "Functional.incomplete",
+        "FIXTHIS: no test definition!\n",
+    )
     return root
 
 
@@ -321,23 +325,27 @@ def test_migration_classification(tmp_path: Path) -> None:
     assert tests["Functional.serial_tx"].migration_class == "hardware"
     assert tests["Functional.iperf3_server"].migration_class == "network-peer"
     assert tests["Functional.LTP"].migration_class == "large-suite"
-    assert tests["Functional.gitrepo"].migration_status == "needs-framework"
+    assert tests["Functional.gitrepo"].migration_status == "ready"
     assert tests["Functional.gitrepo"].migration_class == "git-source"
     assert tests["Functional.nosource"].migration_status == "blocked"
     assert tests["Functional.nosource"].migration_class == "source-unavailable"
     assert tests["Functional.broken"].migration_status == "blocked"
     assert tests["Functional.broken"].migration_class == "malformed"
     assert "malformed metadata" in tests["Functional.broken"].migration_reasons[0]
+    assert tests["Functional.incomplete"].migration_status == "blocked"
+    assert tests["Functional.incomplete"].migration_class == "incomplete"
+    assert "no test definition" in tests["Functional.incomplete"].migration_reasons[0]
     assert tests["Functional.ospf6d"].migration_status == "ready"
 
     summary = summarize(inventory)
-    assert summary["ready"] == 5
-    assert summary["needs_framework"] == 1
+    assert summary["ready"] == 6
+    assert summary["needs_framework"] == 0
     assert summary["deferred"] == 4
-    assert summary["blocked"] == 2
+    assert summary["blocked"] == 3
     backlog = render(inventory, "backlog")
+    assert "## Ready (6)" in backlog
     assert "## Deferred (4)" in backlog
-    assert "## Blocked (2)" in backlog
+    assert "## Blocked (3)" in backlog
     assert "Functional.ospf6d" in backlog
 
 
