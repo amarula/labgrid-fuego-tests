@@ -717,6 +717,17 @@ packages:
       - util/raw2gif
       - util/rgb2gif
       - util/text2gif
+  netperf:
+    fuego_name: Benchmark.netperf
+    category: benchmark
+    upstream: https://github.com/HewlettPackard/netperf
+    version: "2.7.0"
+    url: https://github.com/HewlettPackard/netperf/archive/refs/tags/netperf-2.7.0.tar.gz
+    sha256: 4569bafa4cca3d548eb96a486755af40bd9ceb6ab7c6abd81cc6aa4875007c4e
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, network, throughput]
+    artifacts: [src/netperf]
   iperf:
     fuego_name: Benchmark.iperf
     category: benchmark

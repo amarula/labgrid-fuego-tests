@@ -1,0 +1,34 @@
+#!/bin/sh
+
+# Benchmarking various metrics
+#   $1 - destination IP (default: 127.0.0.1)
+
+[ -n "$1" ] && DST=$1 || DST="127.0.0.1"
+
+# Default options are good enough for quick verification.
+# CPU utilization is also of interest.
+# -l 15 is added to run longer than HW watchdog timeout (13-15 seconds)
+
+# Test ports are dynamically allocated. Therefore, it is not possible to
+# open iptables hole based on particular port numbers.
+
+# open hole
+#iptables -I INPUT -s $DST -j ACCEPT
+#iptables -I OUTPUT -d $DST -j ACCEPT
+
+# TX
+./netperf -t TCP_STREAM -H $DST -Cc -l 15
+
+# RX
+./netperf -t TCP_MAERTS -H $DST -Cc -l 15
+
+# XXX DNW in 2.4.5 version of netperf
+#./netperf -t UDP_STREAM -H $DST -Cc
+
+# XXX add proper graphs support for tps-based results before enabling the tests
+#./netperf -t TCP_CRR -H $DST -Cc
+#./netperf -t UDP_RR -H $DST -Cc
+
+# close hole
+#iptables -D INPUT 1
+#iptables -D OUTPUT 1
