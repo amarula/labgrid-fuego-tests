@@ -254,7 +254,11 @@ class BuildContext:
         if target_root.exists():
             shutil.rmtree(target_root)
         target_root.mkdir(parents=True, exist_ok=True)
-        source_root = extract_archive(archive, target_root, strip_root=True)
+        if package.source_type == "file":
+            source_root = target_root
+            shutil.copy2(archive, source_root / archive.name)
+        else:
+            source_root = extract_archive(archive, target_root, strip_root=True)
         if package.patches:
             if patch_root is None:
                 root = None

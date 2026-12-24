@@ -10,6 +10,7 @@
 #     version: 1.2.3
 #     url: https://example.org/project-1.2.3.tar.gz
 #     sha256: <64 hex characters>
+#     source_type: archive     # archive or file
 #     build_system: make       # make, autotools, cmake, custom, none
 #     patches:
 #       - path: example.patch
@@ -83,3 +84,16 @@ packages:
     fuego_package_version: "5.9"
     source_file: stream.c
     source_commit: 6703f7504a38a8da96b353cadafa64d3c2d7a2d3
+  whetstone:
+    fuego_name: Benchmark.Whetstone
+    category: benchmark
+    upstream: https://netlib.org/benchmark/whetstone.c
+    version: "1.2"
+    url: https://netlib.org/benchmark/whetstone.c
+    sha256: 333e4ceca042c146f63eec605573d16ae8b07166cbc44a17bec1ea97c6f1efbf
+    source_type: file
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, cpu, numerical]
+    fuego_package_version: "1"
+    source_file: whetstone.c

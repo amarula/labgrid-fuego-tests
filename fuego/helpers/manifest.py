@@ -17,6 +17,7 @@ _KNOWN_FIELDS = {
     "version",
     "url",
     "sha256",
+    "source_type",
     "build_system",
     "patches",
     "toolchain_required",
@@ -52,6 +53,7 @@ class PackageSpec:
     version: str
     url: str | None = None
     sha256: str | None = None
+    source_type: str = "archive"
     category: str = "functional"
     fuego_name: str | None = None
     upstream: str | None = None
@@ -96,6 +98,11 @@ def _parse_package(name: str, data: Any) -> PackageSpec:
     if not isinstance(version, str) or not version.strip():
         raise ManifestError(f"Package {name!r}: version is required")
     build_system = str(data.get("build_system", "make"))
+    source_type = str(data.get("source_type", "archive"))
+    if source_type not in {"archive", "file"}:
+        raise ManifestError(
+            f"Package {name!r}: source_type must be 'archive' or 'file'"
+        )
     url = data.get("url")
     sha256 = data.get("sha256")
     if build_system != "none":
@@ -124,6 +131,7 @@ def _parse_package(name: str, data: Any) -> PackageSpec:
         version=version,
         url=url,
         sha256=sha256,
+        source_type=source_type,
         category=str(data.get("category", "functional")),
         fuego_name=data.get("fuego_name"),
         upstream=data.get("upstream"),

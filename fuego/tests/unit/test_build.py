@@ -183,6 +183,29 @@ def test_build_context_prepare_and_build(tmp_path: Path) -> None:
     assert staged[0].read_text().startswith(toolchain.require("CC"))
 
 
+def test_build_context_prepare_single_file_source(tmp_path: Path) -> None:
+    source_file = tmp_path / "whetstone.c"
+    source_file.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    digest = hashlib.sha256(source_file.read_bytes()).hexdigest()
+    spec = PackageSpec(
+        name="whetstone",
+        version="1.2",
+        url=f"file://{source_file}",
+        sha256=digest,
+        source_type="file",
+        build_system="custom",
+    )
+    context = BuildContext(
+        workdir=tmp_path / "work",
+        source_cache=SourceCache(tmp_path / "cache"),
+    )
+
+    source = context.prepare(spec)
+
+    assert source == tmp_path / "work" / "src"
+    assert (source / "whetstone.c").read_text() == source_file.read_text()
+
+
 def test_build_context_run_failure_and_missing_artifact(tmp_path: Path) -> None:
     context = BuildContext(workdir=tmp_path / "work")
     with pytest.raises(BuildError, match="exit code 3"):

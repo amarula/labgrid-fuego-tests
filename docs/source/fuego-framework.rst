@@ -65,6 +65,7 @@ upstream release:
         version: 2.2.0
         url: https://example.org/dhrystone-2.2.0.tar.gz
         sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        source_type: archive     # archive or file
         build_system: make       # make, autotools, cmake, custom, none
         patches:
           - path: fix.patch
@@ -75,8 +76,10 @@ upstream release:
 Helpers
 -------
 
-- ``SourceCache.fetch()`` downloads and verifies pinned archives, using
-  ``FUEGO_SRC_CACHE`` for caching.
+- ``SourceCache.fetch()`` downloads and verifies pinned archives or single
+  source files, using ``FUEGO_SRC_CACHE`` for caching.
+- ``BuildContext.prepare()`` extracts archives by default, or copies a single
+  pinned source file when the manifest sets ``source_type: file``.
 - ``extract_archive()`` safely extracts tar/zip archives and can strip the
   single top-level source directory.
 - ``apply_patch()`` applies patches with a configurable strip level.
@@ -163,6 +166,15 @@ Migrated tests
   parses the Copy, Scale, Add and Triad rates, and evaluates the migrated
   Fuego reference thresholds (each rate ``>= 1`` MB/s). It also rejects
   STREAM validation failures. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.Whetstone`` — ``fuego/benchmark/test_whetstone.py``. Uses the
+  pinned upstream Netlib Whetstone 1.2 source (single-file
+  ``source_type: file``), cross-compiles it with ``-DTIME`` and ``-lm`` using
+  the SDK toolchain, runs the Fuego ``default`` spec (``LOOPS=100000``) on the
+  DUT, parses the ``C Converted Double Precision Whetstones`` score, and
+  evaluates the migrated Fuego criteria (``Score >= 1`` and
+  ``min_pass: 1``). On fast CPUs where the 1-second timer reports
+  ``Insufficient duration``, it retries with larger LOOPS values and records
+  the auto-scaling. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

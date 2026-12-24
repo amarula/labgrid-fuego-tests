@@ -43,6 +43,7 @@ packages:
 
     spec = packages["dhrystone"]
     assert spec.version == "2.2.0"
+    assert spec.source_type == "archive"
     assert spec.fuego_name == "Benchmark.Dhrystone"
     assert spec.category == "benchmark"
     assert spec.expected_arch == "aarch64"
@@ -89,6 +90,29 @@ def test_invalid_sha256_rejected(tmp_path: Path, digest: str) -> None:
         f"packages:\n  demo:\n    version: '1.0'\n    url: https://example.org/a.tar.gz\n    sha256: '{digest}'\n",
     )
     with pytest.raises(ManifestError, match="sha256"):
+        load_manifest(path)
+
+
+def test_single_file_source_type(tmp_path: Path) -> None:
+    path = _write_manifest(
+        tmp_path,
+        f"packages:\n  demo:\n    version: '1.0'\n"
+        f"    url: https://example.org/demo.c\n    sha256: {_DIGEST}\n"
+        "    source_type: file\n    build_system: custom\n",
+    )
+    spec = load_manifest(path)["demo"]
+    assert spec.source_type == "file"
+    assert spec.build_system == "custom"
+
+
+def test_invalid_source_type_rejected(tmp_path: Path) -> None:
+    path = _write_manifest(
+        tmp_path,
+        f"packages:\n  demo:\n    version: '1.0'\n"
+        f"    url: https://example.org/demo.tar.gz\n    sha256: {_DIGEST}\n"
+        "    source_type: directory\n",
+    )
+    with pytest.raises(ManifestError, match="source_type"):
         load_manifest(path)
 
 
@@ -177,3 +201,16 @@ def test_default_manifest_is_valid() -> None:
         "/archive/6703f7504a38a8da96b353cadafa64d3c2d7a2d3.tar.gz"
     )
     assert stream.metadata["source_file"] == "stream.c"
+
+    whetstone = packages["whetstone"]
+    assert whetstone.fuego_name == "Benchmark.Whetstone"
+    assert whetstone.category == "benchmark"
+    assert whetstone.version == "1.2"
+    assert whetstone.source_type == "file"
+    assert whetstone.build_system == "custom"
+    assert whetstone.toolchain_required is True
+    assert whetstone.sha256 == (
+        "333e4ceca042c146f63eec605573d16ae8b07166cbc44a17bec1ea97c6f1efbf"
+    )
+    assert whetstone.url == "https://netlib.org/benchmark/whetstone.c"
+    assert whetstone.metadata["source_file"] == "whetstone.c"
