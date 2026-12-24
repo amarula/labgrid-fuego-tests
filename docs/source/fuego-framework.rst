@@ -959,6 +959,11 @@ Migrated tests
   Skips because it requires a prebuilt LTP target tree and selected LTP test.
 
 
+- ``Functional.autopkgtest`` — ``fuego/functional/test_autopkgtest.py``. Runs
+  configured Debian autopkgtest packages on the DUT; skips unless the package
+  list and autopkgtest tools are configured.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

@@ -1508,3 +1508,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, large-suite]
+  functional_autopkgtest:
+    fuego_name: Functional.autopkgtest
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, large-suite]
