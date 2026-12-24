@@ -1380,3 +1380,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, serial]
+  functional_arch_timer:
+    fuego_name: Functional.arch_timer
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, irq]

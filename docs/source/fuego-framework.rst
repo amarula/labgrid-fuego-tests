@@ -890,6 +890,10 @@ Migrated tests
   configuration.
 
 
+- ``Functional.arch_timer`` — ``fuego/functional/test_arch_timer.py``. Skips
+  unless the board provides ARCH_TIMER_NAME and ARCH_TIMER_ID configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
