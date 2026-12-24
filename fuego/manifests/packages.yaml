@@ -896,3 +896,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, packages, rpm]
+  samba:
+    fuego_name: Functional.samba
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.00"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, samba]

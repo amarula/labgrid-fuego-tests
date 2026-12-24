@@ -606,6 +606,9 @@ Migrated tests
 - ``Functional.rpm`` — ``fuego/functional/test_rpm.py``. Deploys the Fuego
   rpm test scripts and sample RPM package, runs the three query and install cases, and validates the parsed status results. Skips if ``rpm`` is not installed on the DUT.
 
+- ``Functional.samba`` — ``fuego/functional/test_samba.py``. Deploys the Fuego
+  Samba test scripts, board helper, and configuration data, runs the six DUT and test-host Samba cases, and validates the parsed status results. Skips if ``samba``, ``expect``, ``smbclient``, or ``sed`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
