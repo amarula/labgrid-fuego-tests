@@ -427,6 +427,12 @@ Migrated tests
   patch, builds ``crashme`` with the shared ``build_make`` recipe, deploys
   it, and runs the Fuego ``default`` workload. It validates the ``0 ...  3000``
   exit-status summary marker. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.bsdiff`` — ``fuego/functional/test_bsdiff.py``. Uses the pinned
+  upstream bsdiff 4.3 source, builds ``bsdiff`` and ``bspatch`` with the SDK
+  toolchain and libbz2, deploys them with the migrated Fuego data files, and
+  runs the create/patch/compare cases. It validates the three
+  ``TEST-N OK/FAIL`` status results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
