@@ -977,6 +977,12 @@ Migrated tests
   because the upstream Fuego test definition is incomplete.
 
 
+- ``Functional.apertis_sanity_check`` —
+  ``fuego/functional/test_apertis_sanity_check.py``. Skips because it fetches
+  the Apertis test repository at build time and requires an Apertis target
+  environment with systemd/dbus sanity-check prerequisites.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
