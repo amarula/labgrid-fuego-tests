@@ -157,3 +157,14 @@ packages:
     tags: [functional, example]
     fuego_package_version: "1"
     artifacts: [hello]
+  himeno:
+    fuego_name: Benchmark.himeno
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "2.0"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.himeno/himeno.tar.bz2
+    sha256: 4ab68b6d982dfbd192a68ef4c603edb1504f2c49f9b19d2cf8ef16e7fba5c5fa
+    build_system: make
+    toolchain_required: true
+    tags: [benchmark, cpu, numerical]
+    artifacts: [bmt]

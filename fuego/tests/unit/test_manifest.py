@@ -253,3 +253,12 @@ def test_default_manifest_is_valid() -> None:
         "e1c8a92990ae0800fd49a3c8c2af43bef43f96621483aae30f234d160ecc75cc"
     )
     assert hello.metadata["artifacts"] == ["hello"]
+    himeno = packages["himeno"]
+    assert himeno.fuego_name == "Benchmark.himeno"
+    assert himeno.category == "benchmark"
+    assert himeno.version == "2.0"
+    assert himeno.build_system == "make"
+    assert himeno.sha256 == (
+        "4ab68b6d982dfbd192a68ef4c603edb1504f2c49f9b19d2cf8ef16e7fba5c5fa"
+    )
+    assert himeno.metadata["artifacts"] == ["bmt"]

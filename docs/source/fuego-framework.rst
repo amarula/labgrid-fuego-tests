@@ -269,6 +269,11 @@ Migrated tests
   ``build_make`` recipe, deploys it, and runs all Fuego specs
   (``default``, ``hello-fail``, ``hello-random``) with the corresponding
   result expectations. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.himeno`` — ``fuego/benchmark/test_himeno.py``. Uses the pinned
+  Fuego himeno 2.0 source archive, builds ``bmt`` with the shared
+  ``build_custom`` recipe and SDK toolchain, runs the benchmark on the DUT,
+  parses ``MFLOPS measured``, and evaluates the migrated Fuego reference
+  threshold (``himeno >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------
