@@ -725,6 +725,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, network, iperf3]
+  kmod:
+    fuego_name: Functional.kmod
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, kernel, kmod]
   functional_linaro:
     fuego_name: Functional.linaro
     category: functional

@@ -549,6 +549,12 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.kmod`` — ``fuego/functional/test_kmod.py``. Runs the Fuego
+  ``insmod``, ``lsmod``, ``modinfo``, ``rmmod``, ``depmod``, ``modprobe``, and
+  ``kmod list`` checks against the ``rfcomm`` module, validates nine status
+  results, and restores the previous module load state. Skips if the kmod
+  programs are missing, ``rfcomm`` is not a loadable module file (for example
+  when built in), or the kernel modules directory is read-only.
 - ``Functional.iperf3_server`` — ``fuego/functional/test_iperf3_server.py``.
   Deploys the Fuego localhost iperf3 server/client script suite, runs its
   eight help, version, TCP, UDP, and port cases on the DUT, and validates the
