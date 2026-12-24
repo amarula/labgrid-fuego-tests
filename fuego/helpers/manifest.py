@@ -10,6 +10,7 @@ from typing import Any
 import yaml
 
 _SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_GIT_COMMIT_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 _KNOWN_FIELDS = {
     "category",
     "fuego_name",
@@ -18,6 +19,8 @@ _KNOWN_FIELDS = {
     "url",
     "sha256",
     "source_type",
+    "git_ref",
+    "git_commit",
     "build_system",
     "patches",
     "toolchain_required",
@@ -54,6 +57,8 @@ class PackageSpec:
     url: str | None = None
     sha256: str | None = None
     source_type: str = "archive"
+    git_ref: str | None = None
+    git_commit: str | None = None
     category: str = "functional"
     fuego_name: str | None = None
     upstream: str | None = None
@@ -99,18 +104,46 @@ def _parse_package(name: str, data: Any) -> PackageSpec:
         raise ManifestError(f"Package {name!r}: version is required")
     build_system = str(data.get("build_system", "make"))
     source_type = str(data.get("source_type", "archive"))
-    if source_type not in {"archive", "file"}:
+    if source_type not in {"archive", "file", "git"}:
         raise ManifestError(
-            f"Package {name!r}: source_type must be 'archive' or 'file'"
+            f"Package {name!r}: source_type must be 'archive', 'file', or 'git'"
         )
     url = data.get("url")
     sha256 = data.get("sha256")
+    git_ref = data.get("git_ref")
+    git_commit = data.get("git_commit")
+    if git_commit is not None and (
+        not isinstance(git_commit, str) or not _GIT_COMMIT_RE.match(git_commit)
+    ):
+        raise ManifestError(
+            f"Package {name!r}: git_commit must be a 40-character hex digest"
+        )
+    if git_ref is not None and (
+        not isinstance(git_ref, str)
+        or not git_ref.strip()
+        or git_ref.startswith("-")
+        or any(char.isspace() for char in git_ref)
+    ):
+        raise ManifestError(
+            f"Package {name!r}: git_ref must be a ref without whitespace"
+        )
     if build_system != "none":
         if not isinstance(url, str) or not url.strip():
             raise ManifestError(f"Package {name!r}: url is required for build_system {build_system!r}")
-        if not isinstance(sha256, str) or not _SHA256_RE.match(sha256):
+        if source_type == "git":
+            if git_commit is None:
+                raise ManifestError(
+                    f"Package {name!r}: git source requires git_commit"
+                )
+        elif not isinstance(sha256, str) or not _SHA256_RE.match(sha256):
             raise ManifestError(f"Package {name!r}: sha256 must be a 64-character hex digest")
+    elif source_type == "git" and git_commit is None:
+        raise ManifestError(f"Package {name!r}: git source requires git_commit")
     elif sha256 is not None and (not isinstance(sha256, str) or not _SHA256_RE.match(sha256)):
+        raise ManifestError(f"Package {name!r}: sha256 must be a 64-character hex digest")
+    if source_type == "git" and sha256 is not None and (
+        not isinstance(sha256, str) or not _SHA256_RE.match(sha256)
+    ):
         raise ManifestError(f"Package {name!r}: sha256 must be a 64-character hex digest")
 
     tags = data.get("tags", ())
@@ -132,6 +165,8 @@ def _parse_package(name: str, data: Any) -> PackageSpec:
         url=url,
         sha256=sha256,
         source_type=source_type,
+        git_ref=git_ref,
+        git_commit=git_commit.lower() if isinstance(git_commit, str) else None,
         category=str(data.get("category", "functional")),
         fuego_name=data.get("fuego_name"),
         upstream=data.get("upstream"),

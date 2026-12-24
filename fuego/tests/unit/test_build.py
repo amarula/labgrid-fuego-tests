@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import io
+import os
+import subprocess
 import tarfile
 import zipfile
 from pathlib import Path
@@ -38,6 +40,44 @@ def _create_bad_tar(path: Path) -> Path:
         data.size = len(content)
         archive.addfile(data, io.BytesIO(content))
     return path
+
+
+def _run_git(cwd: Path, *args: str) -> str:
+    env = os.environ.copy()
+    env.update(
+        {
+            "GIT_AUTHOR_NAME": "Fuego Test",
+            "GIT_AUTHOR_EMAIL": "fuego@example.org",
+            "GIT_COMMITTER_NAME": "Fuego Test",
+            "GIT_COMMITTER_EMAIL": "fuego@example.org",
+        }
+    )
+    completed = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return completed.stdout.strip()
+
+
+def _create_git_repo(tmp_path: Path, *, symlink_escape: bool = False) -> tuple[Path, str]:
+    repo = tmp_path / "upstream"
+    repo.mkdir()
+    _run_git(repo, "init", "--quiet")
+    (repo / "hello.txt").write_text("old\n", encoding="utf-8")
+    script = repo / "run.sh"
+    script.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+    script.chmod(0o755)
+    if symlink_escape:
+        (repo / "escape").symlink_to("/etc/passwd")
+    _run_git(repo, "add", ".")
+    _run_git(repo, "commit", "--quiet", "-m", "initial")
+    commit = _run_git(repo, "rev-parse", "HEAD")
+    _run_git(repo, "tag", "-a", "v1.0", "-m", "release 1.0")
+    return repo, commit
 
 
 def _fake_toolchain(tmp_path: Path) -> ToolchainEnvironment:
@@ -243,3 +283,77 @@ def test_prepare_requires_source_for_unknown_build(tmp_path: Path) -> None:
     spec = PackageSpec(name="busybox", version="1", build_system="none")
     with pytest.raises(BuildError, match="has no source"):
         context.prepare(spec)
+
+
+def test_source_cache_fetch_git_tag_and_prepare(tmp_path: Path) -> None:
+    repo, commit = _create_git_repo(tmp_path)
+    url = str(repo)
+    cache = SourceCache(tmp_path / "cache")
+    checkout = cache.fetch_git(url, commit, ref="v1.0")
+
+    assert (checkout / ".git").is_dir()
+    assert _run_git(checkout, "rev-parse", "HEAD^{commit}") == commit
+    assert (checkout / "hello.txt").read_text() == "old\n"
+    assert os.access(checkout / "run.sh", os.X_OK)
+
+    moved = tmp_path / "upstream-moved"
+    repo.rename(moved)
+    assert cache.fetch_git(url, commit, ref="v1.0") == checkout
+
+    patch = tmp_path / "fix.patch"
+    patch.write_text(
+        "--- a/hello.txt\n+++ b/hello.txt\n@@ -1 +1 @@\n-old\n+new\n",
+        encoding="utf-8",
+    )
+    spec = PackageSpec(
+        name="demo",
+        version="1.0",
+        url=url,
+        source_type="git",
+        git_commit=commit,
+        git_ref="v1.0",
+        build_system="custom",
+        patches=(PatchSpec("fix.patch", 1),),
+    )
+    context = BuildContext(
+        workdir=tmp_path / "work",
+        source_cache=cache,
+    )
+
+    source = context.prepare(spec, patch_root=tmp_path)
+
+    assert source == tmp_path / "work" / "src"
+    assert (source / ".git").is_dir()
+    assert (source / "hello.txt").read_text() == "new\n"
+
+
+def test_source_cache_fetch_git_commit_without_ref(tmp_path: Path) -> None:
+    repo, commit = _create_git_repo(tmp_path)
+    cache = SourceCache(tmp_path / "cache")
+
+    checkout = cache.fetch_git(f"file://{repo}", commit)
+
+    assert _run_git(checkout, "rev-parse", "HEAD^{commit}") == commit
+
+
+def test_source_cache_fetch_git_rejects_ref_mismatch(tmp_path: Path) -> None:
+    repo, _commit = _create_git_repo(tmp_path)
+    cache = SourceCache(tmp_path / "cache")
+
+    with pytest.raises(BuildError, match="resolves to"):
+        cache.fetch_git(str(repo), "0" * 40, ref="v1.0")
+
+
+def test_source_cache_fetch_git_rejects_invalid_commit(tmp_path: Path) -> None:
+    cache = SourceCache(tmp_path / "cache")
+    with pytest.raises(BuildError, match="Invalid git commit"):
+        cache.fetch_git("https://example.org/demo.git", "short")
+
+
+def test_source_cache_fetch_git_rejects_symlink_escape(tmp_path: Path) -> None:
+    repo, commit = _create_git_repo(tmp_path, symlink_escape=True)
+    cache = SourceCache(tmp_path / "cache")
+
+    with pytest.raises(BuildError, match="escapes destination"):
+        cache.fetch_git(str(repo), commit, ref="v1.0")
+    assert not any((cache.cache_dir / "git").iterdir())

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -19,6 +20,7 @@ from fuego.helpers.manifest import PackageSpec
 from fuego.helpers.toolchain import ToolchainEnvironment
 
 _CHUNK_SIZE = 1024 * 1024
+_GIT_COMMIT_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 
 
 class BuildError(RuntimeError):
@@ -97,6 +99,188 @@ class SourceCache:
             temp_path.unlink(missing_ok=True)
             raise BuildError(f"Failed to fetch source from {url}: {exc}") from exc
         return destination
+
+    def fetch_git(
+        self,
+        url: str,
+        commit: str,
+        *,
+        ref: str | None = None,
+    ) -> Path:
+        """Clone, verify, and cache a pinned git commit."""
+        if not isinstance(commit, str) or not _GIT_COMMIT_RE.match(commit):
+            raise BuildError(f"Invalid git commit digest for {url}: {commit!r}")
+        if not isinstance(url, str) or not url.strip() or url.startswith("-"):
+            raise BuildError(f"Invalid git repository URL: {url!r}")
+        if ref is not None and (
+            not isinstance(ref, str)
+            or not ref.strip()
+            or ref.startswith("-")
+            or any(char.isspace() for char in ref)
+        ):
+            raise BuildError(f"Invalid git ref {ref!r} for {url}")
+        expected = commit.lower()
+        parent = self.cache_dir / "git"
+        cache_name = _git_cache_name(url, expected)
+        destination = parent / cache_name
+        if destination.exists():
+            head = _git_rev_parse(destination, "HEAD^{commit}")
+            if head != expected:
+                raise BuildError(
+                    f"Cached git source {destination} is at {head}, expected {expected}"
+                )
+            return destination
+
+        parent.mkdir(parents=True, exist_ok=True)
+        temp_root = Path(
+            tempfile.mkdtemp(prefix=f".{cache_name}.", dir=parent)
+        )
+        checkout = temp_root / cache_name
+        try:
+            if ref is not None:
+                _run_git(
+                    [
+                        "git",
+                        "clone",
+                        "--quiet",
+                        "--depth",
+                        "1",
+                        "--branch",
+                        ref,
+                        "--no-checkout",
+                        "--",
+                        url,
+                        str(checkout),
+                    ],
+                    timeout=self.timeout,
+                )
+                resolved = _git_rev_parse(checkout, "HEAD^{commit}")
+                if resolved != expected:
+                    raise BuildError(
+                        f"Git ref {ref!r} for {url} resolves to {resolved}, "
+                        f"expected {expected}"
+                    )
+            else:
+                _run_git(
+                    ["git", "init", "--quiet", str(checkout)],
+                    timeout=self.timeout,
+                )
+                _run_git(
+                    ["git", "-C", str(checkout), "remote", "add", "origin", url],
+                    timeout=self.timeout,
+                )
+                _run_git(
+                    [
+                        "git",
+                        "-C",
+                        str(checkout),
+                        "fetch",
+                        "--quiet",
+                        "--depth",
+                        "1",
+                        "origin",
+                        expected,
+                    ],
+                    timeout=self.timeout,
+                )
+                resolved = _git_rev_parse(checkout, "FETCH_HEAD^{commit}")
+                if resolved != expected:
+                    raise BuildError(
+                        f"Git repository {url} resolved to {resolved}, "
+                        f"expected {expected}"
+                    )
+            _run_git(
+                [
+                    "git",
+                    "-C",
+                    str(checkout),
+                    "checkout",
+                    "--quiet",
+                    "--detach",
+                    expected,
+                ],
+                timeout=self.timeout,
+            )
+            head = _git_rev_parse(checkout, "HEAD^{commit}")
+            if head != expected:
+                raise BuildError(
+                    f"Git checkout {checkout} is at {head}, expected {expected}"
+                )
+            _validate_git_checkout(checkout)
+            try:
+                checkout.rename(destination)
+            except FileExistsError:
+                head = _git_rev_parse(destination, "HEAD^{commit}")
+                if head != expected:
+                    raise BuildError(
+                        f"Cached git source {destination} is at {head}, "
+                        f"expected {expected}"
+                    ) from None
+            return destination
+        except OSError as exc:
+            raise BuildError(f"Failed to fetch git source {url}: {exc}") from exc
+        finally:
+            if temp_root.exists():
+                shutil.rmtree(temp_root)
+
+
+def _git_cache_name(url: str, commit: str) -> str:
+    base = (_filename_from_url(url) or "repo").removesuffix(".git")
+    sanitized = re.sub(r"[^A-Za-z0-9._-]+", "_", base).strip("._") or "repo"
+    url_hash = hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
+    return f"{sanitized}-{url_hash}-{commit}"
+
+
+def _run_git(args: Sequence[str], *, timeout: float) -> subprocess.CompletedProcess[str]:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    try:
+        completed = subprocess.run(
+            [str(arg) for arg in args],
+            capture_output=True,
+            text=True,
+            timeout=max(timeout, 300.0),
+            env=env,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise BuildError(f"Git command failed to run: {' '.join(args)}: {exc}") from exc
+    if completed.returncode != 0:
+        raise BuildError(
+            f"Git command failed with exit code {completed.returncode}: "
+            f"{' '.join(args)}\nstdout:\n{completed.stdout}\nstderr:\n{completed.stderr}"
+        )
+    return completed
+
+
+def _git_rev_parse(repository: Path, revision: str) -> str:
+    try:
+        completed = _run_git(
+            ["git", "-C", str(repository), "rev-parse", revision],
+            timeout=60.0,
+        )
+    except BuildError as exc:
+        raise BuildError(
+            f"Git repository {repository} is invalid or missing revision {revision!r}"
+        ) from exc
+    return completed.stdout.strip()
+
+
+def _validate_git_checkout(checkout: Path) -> None:
+    root = checkout.resolve()
+    for directory, dirnames, filenames in os.walk(checkout, followlinks=False):
+        if ".git" in dirnames:
+            dirnames.remove(".git")
+        for name in (*dirnames, *filenames):
+            entry = Path(directory) / name
+            if not entry.is_symlink():
+                continue
+            target = entry.resolve()
+            if not _is_within(target, root):
+                relative = entry.relative_to(checkout)
+                raise BuildError(
+                    f"Git checkout symlink escapes destination: {relative!r}"
+                )
 
 
 def _filename_from_url(url: str) -> str:
@@ -245,25 +429,42 @@ class BuildContext:
         source_dir: str | Path | None = None,
     ) -> Path:
         """Fetch, extract, and patch source for ``package``."""
-        if package.build_system == "none" or not package.url or not package.sha256:
+        if package.build_system == "none" or not package.url:
             raise BuildError(
                 f"Package {package.name!r} (build_system={package.build_system!r}) has no source"
             )
-        archive = self.source_cache.fetch(package.url, package.sha256)
         target_root = Path(source_dir) if source_dir is not None else self.workdir / "src"
         if target_root.exists():
             shutil.rmtree(target_root)
-        target_root.mkdir(parents=True, exist_ok=True)
-        if package.source_type == "file":
-            source_root = target_root
-            source_name = str(package.metadata.get("source_filename", archive.name))
-            if Path(source_name).name != source_name or source_name in {"", ".", ".."}:
+        if package.source_type == "git":
+            if not package.git_commit:
                 raise BuildError(
-                    f"Package {package.name!r}: invalid source_filename {source_name!r}"
+                    f"Package {package.name!r}: git source requires git_commit"
                 )
-            shutil.copy2(archive, source_root / source_name)
+            repository = self.source_cache.fetch_git(
+                package.url,
+                package.git_commit,
+                ref=package.git_ref,
+            )
+            shutil.copytree(repository, target_root, symlinks=True)
+            source_root = target_root
         else:
-            source_root = extract_archive(archive, target_root, strip_root=True)
+            if not package.sha256:
+                raise BuildError(
+                    f"Package {package.name!r} (build_system={package.build_system!r}) has no source"
+                )
+            archive = self.source_cache.fetch(package.url, package.sha256)
+            target_root.mkdir(parents=True, exist_ok=True)
+            if package.source_type == "file":
+                source_root = target_root
+                source_name = str(package.metadata.get("source_filename", archive.name))
+                if Path(source_name).name != source_name or source_name in {"", ".", ".."}:
+                    raise BuildError(
+                        f"Package {package.name!r}: invalid source_filename {source_name!r}"
+                    )
+                shutil.copy2(archive, source_root / source_name)
+            else:
+                source_root = extract_archive(archive, target_root, strip_root=True)
         if package.patches:
             if patch_root is None:
                 root = None

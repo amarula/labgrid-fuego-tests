@@ -67,7 +67,7 @@ upstream release and lists build artifacts used by the generic recipes:
         version: 2.2.0
         url: https://example.org/dhrystone-2.2.0.tar.gz
         sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-        source_type: archive     # archive or file
+        source_type: archive     # archive, file, or git
         build_system: make       # make, autotools, cmake, custom, none
         artifacts: [demo]
         patches:
@@ -81,10 +81,18 @@ Helpers
 
 - ``SourceCache.fetch()`` downloads and verifies pinned archives or single
   source files, using ``FUEGO_SRC_CACHE`` for caching.
-- ``BuildContext.prepare()`` extracts archives by default, or copies a single
-  pinned source file when the manifest sets ``source_type: file``. The
-  ``source_filename`` metadata field can rename the fetched file before
-  patches are applied.
+- ``SourceCache.fetch_git()`` clones a git repository at a pinned full commit
+  (``source_type: git`` with required ``git_commit`` and optional
+  ``git_ref``), checks that the requested ref resolves to that commit, and
+  caches the verified checkout under ``FUEGO_SRC_CACHE/git``. Manifest entries
+  using ``source_type: git`` specify ``url`` and ``git_commit`` instead of
+  ``sha256``; ``git_ref`` documents the human-readable tag or branch used for
+  the pin. Checkout symlinks that escape the source tree are rejected.
+- ``BuildContext.prepare()`` extracts archives by default, copies a single
+  pinned source file when the manifest sets ``source_type: file``, or copies
+  a cached git checkout (including ``.git``) when it sets
+  ``source_type: git``. The ``source_filename`` metadata field can rename the
+  fetched file before patches are applied.
 - ``extract_archive()`` safely extracts tar/zip archives and can strip the
   single top-level source directory.
 - ``apply_patch()`` applies patches with a configurable strip level.

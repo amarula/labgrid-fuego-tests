@@ -8,6 +8,7 @@ import pytest
 from fuego.helpers.manifest import ManifestError, PatchSpec, load_manifest
 
 _DIGEST = "a" * 64
+_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 
 
 def _write_manifest(tmp_path: Path, text: str) -> Path:
@@ -113,6 +114,61 @@ def test_invalid_source_type_rejected(tmp_path: Path) -> None:
         "    source_type: directory\n",
     )
     with pytest.raises(ManifestError, match="source_type"):
+        load_manifest(path)
+
+
+def test_git_source_type(tmp_path: Path) -> None:
+    path = _write_manifest(
+        tmp_path,
+        f"packages:\n  demo:\n    version: '2026.09.02'\n"
+        "    url: https://example.org/demo.git\n"
+        f"    git_commit: {_COMMIT.upper()}\n"
+        "    git_ref: v2026.09.02\n"
+        "    source_type: git\n    build_system: custom\n",
+    )
+    spec = load_manifest(path)["demo"]
+    assert spec.source_type == "git"
+    assert spec.url == "https://example.org/demo.git"
+    assert spec.sha256 is None
+    assert spec.git_commit == _COMMIT
+    assert spec.git_ref == "v2026.09.02"
+
+
+def test_git_source_requires_commit(tmp_path: Path) -> None:
+    path = _write_manifest(
+        tmp_path,
+        "packages:\n  demo:\n    version: '1.0'\n"
+        "    url: https://example.org/demo.git\n"
+        "    source_type: git\n    build_system: custom\n",
+    )
+    with pytest.raises(ManifestError, match="git_commit"):
+        load_manifest(path)
+
+
+@pytest.mark.parametrize("commit", ["short", "z" * 40, ""])
+def test_invalid_git_commit_rejected(tmp_path: Path, commit: str) -> None:
+    path = _write_manifest(
+        tmp_path,
+        f"packages:\n  demo:\n    version: '1.0'\n"
+        "    url: https://example.org/demo.git\n"
+        f"    git_commit: '{commit}'\n"
+        "    source_type: git\n    build_system: custom\n",
+    )
+    with pytest.raises(ManifestError, match="git_commit"):
+        load_manifest(path)
+
+
+@pytest.mark.parametrize("ref", ["-bad", "bad ref", ""])
+def test_invalid_git_ref_rejected(tmp_path: Path, ref: str) -> None:
+    path = _write_manifest(
+        tmp_path,
+        f"packages:\n  demo:\n    version: '1.0'\n"
+        "    url: https://example.org/demo.git\n"
+        f"    git_commit: {_COMMIT}\n"
+        f"    git_ref: '{ref}'\n"
+        "    source_type: git\n    build_system: custom\n",
+    )
+    with pytest.raises(ManifestError, match="git_ref"):
         load_manifest(path)
 
 
