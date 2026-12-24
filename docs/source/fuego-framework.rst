@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.iputils`` — ``fuego/functional/test_iputils.py``. Runs the six
+  Fuego IPv6 route, ``traceroute6``, ``clockdiff``, ``ping``, and
+  ``tracepath`` checks and validates the parsed results. The test requires
+  all iputils programs and external hostnames, so it skips before mutating
+  the DUT route when any required program is missing.
 - ``Functional.iptables`` — ``fuego/functional/test_iptables.py``. Runs the
   nine Fuego iptables filter, mangle, raw, chain, and save checks on the DUT,
   validating the parsed results. Rules are saved before the run and restored
