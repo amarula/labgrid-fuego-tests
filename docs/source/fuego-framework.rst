@@ -422,6 +422,11 @@ Migrated tests
   ``build_make`` recipe, deploys it, and runs the Fuego ``default`` 100-task,
   100-VMA workload in a temporary DUT directory. Skips when
   ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.crashme`` — ``fuego/functional/test_crashme.py``. Uses the
+  pinned Fuego crashme 2.4 source, applies the migrated 2.4-9 portability
+  patch, builds ``crashme`` with the shared ``build_make`` recipe, deploys
+  it, and runs the Fuego ``default`` workload. It validates the ``0 ...  3000``
+  exit-status summary marker. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

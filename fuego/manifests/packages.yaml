@@ -470,6 +470,20 @@ packages:
     toolchain_required: true
     tags: [functional, memory, stress]
     artifacts: [rmap-test]
+  crashme:
+    fuego_name: Functional.crashme
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "2.4"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.crashme/crashme_2.4.tar.bz2
+    sha256: d45c071ea1d4ba4068d48ce44157de4a6478d4eb79d8da82b7176323155c8c5f
+    build_system: make
+    patches:
+      - path: crashme_2.4-9.patch
+        strip: 1
+    toolchain_required: true
+    tags: [functional, stability, stress]
+    artifacts: [crashme]
   tiff:
     fuego_name: Functional.tiff
     category: functional
