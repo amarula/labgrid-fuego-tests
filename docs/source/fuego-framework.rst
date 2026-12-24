@@ -399,6 +399,10 @@ Migrated tests
   ``time``, parses the elapsed ``real`` time, and evaluates the migrated Fuego
   reference threshold (``< 60`` seconds). Skips if ``dd`` is not installed on
   the DUT.
+- ``Functional.fixesproto`` — ``fuego/functional/test_fixesproto.py``.
+  Deploys the Fuego fixesproto check script, verifies the XFixes headers and
+  ``fixesproto.pc`` pkg-config file on the DUT, and validates the three
+  ``TEST-N OK/FAIL`` status results.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
