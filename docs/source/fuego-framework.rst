@@ -921,6 +921,10 @@ Migrated tests
   because it requires NuttX/Spresense board tooling and kernel build support.
 
 
+- ``Functional.raspi_kinstall`` — ``fuego/functional/test_raspi_kinstall.py``.
+  Skips because it requires Raspberry Pi kernel build and installation support.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
