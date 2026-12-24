@@ -240,3 +240,8 @@ def test_default_manifest_is_valid() -> None:
     assert linpack.url == "https://netlib.org/benchmark/linpackc.new"
     assert linpack.metadata["source_filename"] == "linpack.c"
     assert linpack.patches == (PatchSpec("linpack.c.patch", 0),)
+
+    assert packages["tar"].fuego_name == "Functional.tar"
+    assert packages["tar"].build_system == "none"
+    assert packages["year2038"].fuego_name == "Functional.year2038"
+    assert packages["year2038"].build_system == "none"

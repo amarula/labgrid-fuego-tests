@@ -137,3 +137,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, archive]
+  year2038:
+    fuego_name: Functional.year2038
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, time]

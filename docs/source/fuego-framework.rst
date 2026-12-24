@@ -260,6 +260,10 @@ Migrated tests
   tar command test scripts and data files, deploys them to the DUT, runs the
   10 create/extract/list/help cases, and validates the parsed status results.
   Skips if ``tar`` is not installed on the DUT.
+- ``Functional.year2038`` — ``fuego/functional/test_year2038.py``. Deploys and
+  runs the Fuego perl time-conversion script on the DUT and reproduces the
+  ``test_processing`` check limiting ``1901`` occurrences to at most one.
+  Skips if ``perl`` is not installed on the DUT.
 
 Running framework tests
 -----------------------
