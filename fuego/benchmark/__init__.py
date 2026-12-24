@@ -1,0 +1,1 @@
+"""Migrated Fuego benchmark tests."""

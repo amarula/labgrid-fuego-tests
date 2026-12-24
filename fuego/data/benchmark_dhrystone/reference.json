@@ -1,0 +1,22 @@
+{
+    "test_sets": [
+        {
+            "name": "default",
+            "test_cases": [
+                {
+                    "name": "Dhrystone",
+                    "measurements": [
+                        {
+                            "name": "Score",
+                            "unit": "Dhrystones/s"
+                        },
+                        {
+                            "name": "microseconds_for_one_run",
+                            "unit": "us"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -10,7 +10,7 @@
 #     version: 1.2.3
 #     url: https://example.org/project-1.2.3.tar.gz
 #     sha256: <64 hex characters>
-#     build_system: make       # make, autotools, cmake, none
+#     build_system: make       # make, autotools, cmake, custom, none
 #     patches:
 #       - path: example.patch
 #         strip: 1
@@ -27,3 +27,16 @@ packages:
     toolchain_required: false
     tags: [functional, example]
     fuego_package_version: "0.6"
+  dhrystone:
+    fuego_name: Benchmark.Dhrystone
+    category: benchmark
+    upstream: https://github.com/Keith-S-Thompson/dhrystone
+    version: "2.2"
+    url: https://github.com/Keith-S-Thompson/dhrystone/archive/66bb9df1a5dea67f33437b856bf68ae52bd5c90f.tar.gz
+    sha256: d853a151fda4955c199ea54c66262b15472905b1861bd210d5edcc22aeaf1c41
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, cpu, numerical]
+    fuego_package_version: "2.1"
+    source_file: v2.2/dry.c
+    source_commit: 66bb9df1a5dea67f33437b856bf68ae52bd5c90f

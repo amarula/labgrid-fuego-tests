@@ -23,6 +23,7 @@ Layout
     │   └── criteria.py         # Fuego criteria evaluation
     ├── tools/
     │   └── inventory.py        # scan and classify fuego-core tests
+    ├── benchmark/              # migrated Benchmark tests
     ├── functional/             # migrated Functional tests
     ├── data/                   # patches and migrated test data
     └── tests/unit/             # framework unit tests
@@ -64,7 +65,7 @@ upstream release:
         version: 2.2.0
         url: https://example.org/dhrystone-2.2.0.tar.gz
         sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-        build_system: make
+        build_system: make       # make, autotools, cmake, custom, none
         patches:
           - path: fix.patch
             strip: 1
@@ -126,6 +127,19 @@ Migrated tests
   (``default``, ``bc-add``, ``bc-mult``, ``bc-by2``), deploys the device script
   and verifies ``OK``/``FAIL`` output. Skips if ``bc`` is not installed on the
   DUT.
+- ``Benchmark.Dhrystone`` — ``fuego/benchmark/test_dhrystone.py``. Uses the
+  pinned upstream Dhrystone 2.2 source (``v2.2/dry.c``, commit
+  ``66bb9df1a5dea67f33437b856bf68ae52bd5c90f``), cross-compiles the two-pass
+  ``-DTIME``/``-DPASS2`` recipe with the SDK toolchain from
+  ``FUEGO_TOOLCHAIN_ENV``, deploys the binary, and runs the Fuego specs
+  (``default``, ``100M``, ``500M``, ``2000M``; the last two are marked
+  ``slow``). It parses ``microseconds_for_one_run`` and ``Score`` and
+  evaluates the migrated Fuego criteria (``Score > 0`` and ``min_pass: 1``).
+  Dhrystone 2.2 automatically retries with more loops when the message
+  ``Measured time too small to obtain meaningful results`` appears, so the
+  test records that auto-scaling and validates the final metrics instead of
+  treating the retry message as a failure. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

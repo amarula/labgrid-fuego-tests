@@ -123,3 +123,18 @@ def test_default_manifest_is_valid() -> None:
     assert packages["bc"].fuego_name == "Functional.bc"
     assert packages["bc"].build_system == "none"
     assert packages["bc"].toolchain_required is False
+
+    dhrystone = packages["dhrystone"]
+    assert dhrystone.fuego_name == "Benchmark.Dhrystone"
+    assert dhrystone.category == "benchmark"
+    assert dhrystone.version == "2.2"
+    assert dhrystone.build_system == "custom"
+    assert dhrystone.toolchain_required is True
+    assert dhrystone.sha256 == (
+        "d853a151fda4955c199ea54c66262b15472905b1861bd210d5edcc22aeaf1c41"
+    )
+    assert dhrystone.url is not None
+    assert dhrystone.url.endswith(
+        "/archive/66bb9df1a5dea67f33437b856bf68ae52bd5c90f.tar.gz"
+    )
+    assert dhrystone.metadata["source_file"] == "v2.2/dry.c"
