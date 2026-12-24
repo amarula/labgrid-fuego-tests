@@ -115,6 +115,11 @@ Helpers
   ``check_suite_output()`` validates `` -> name: TEST-PASS/FAIL`` results,
   ``require_programs()`` skips when DUT programs are missing, and
   ``deploy_command_suite()`` stages the scripts and supporting assets.
+- ``host_peer.py`` provides host-side peer helpers for network benchmarks:
+  ``discover_host_ip()`` resolves the host address visible to the DUT
+  (overridable with ``FUEGO_HOST_IP``), ``peer_server()`` manages a local
+  server process with readiness checks and cleanup, and
+  ``run_host_command()`` builds or runs host peer tools.
 
 Pytest fixtures
 ---------------
