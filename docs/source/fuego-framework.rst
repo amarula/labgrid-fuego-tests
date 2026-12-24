@@ -282,6 +282,13 @@ Migrated tests
   (``default`` with ``min_pass: 10``). The SDK sysroot must provide glib-2.0
   and libxml-2.0 development files. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Functional.libspeex`` — ``fuego/functional/test_speex.py``. Uses the pinned
+  upstream Speex 1.2.1 source, builds static ``speexenc`` and ``speexdec``
+  binaries with the shared ``build_autotools`` recipe, stages the required
+  ``libogg`` and ``libspeexdsp`` runtime libraries from the SDK sysroot, and
+  deploys them with the migrated ``1.wav`` test input. It runs the Fuego
+  encode/decode cases and evaluates the migrated Fuego criteria (``default``
+  with ``min_pass: 2``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

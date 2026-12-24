@@ -188,3 +188,16 @@ packages:
       - tests/.libs/test5
       - tests/.libs/test6
       - src/.libs/libcroco-0.6.so.3
+  speex:
+    fuego_name: Functional.libspeex
+    category: functional
+    upstream: https://www.xiph.org/speex/
+    version: "1.2.1"
+    url: https://downloads.xiph.org/releases/speex/speex-1.2.1.tar.gz
+    sha256: 4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, audio, codec]
+    artifacts:
+      - src/speexenc
+      - src/speexdec

@@ -270,3 +270,11 @@ def test_default_manifest_is_valid() -> None:
         "767ec234ae7aa684695b3a735548224888132e063f92db585759b422570621d4"
     )
     assert "src/.libs/libcroco-0.6.so.3" in croco.metadata["artifacts"]
+    speex = packages["speex"]
+    assert speex.fuego_name == "Functional.libspeex"
+    assert speex.version == "1.2.1"
+    assert speex.build_system == "autotools"
+    assert speex.sha256 == (
+        "4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea"
+    )
+    assert speex.metadata["artifacts"] == ["src/speexenc", "src/speexdec"]
