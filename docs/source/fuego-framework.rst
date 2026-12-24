@@ -594,6 +594,9 @@ Migrated tests
 - ``Functional.lvm`` — ``fuego/functional/test_lvm.py``. Deploys the Fuego
   lvm test scripts and board helper, runs the eight LVM command and service cases, and validates the parsed status results. Skips if ``lvm`` is not installed on the DUT.
 
+- ``Functional.mcelog`` — ``fuego/functional/test_mcelog.py``. Deploys the Fuego
+  mcelog test scripts, runs the two machine-check decoding cases, and validates the parsed status results. Skips if ``mcelog`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
