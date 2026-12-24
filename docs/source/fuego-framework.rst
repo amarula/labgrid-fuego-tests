@@ -256,6 +256,10 @@ Migrated tests
   runs the benchmark on the DUT, averages the KFLOPS rows as the Fuego parser
   does, and evaluates the migrated Fuego reference threshold
   (``linpack >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.tar`` — ``fuego/functional/test_tar.py``. Migrates the Fuego
+  tar command test scripts and data files, deploys them to the DUT, runs the
+  10 create/extract/list/help cases, and validates the parsed status results.
+  Skips if ``tar`` is not installed on the DUT.
 
 Running framework tests
 -----------------------
