@@ -637,6 +637,24 @@ packages:
     toolchain_required: true
     tags: [benchmark, storage, filesystem]
     artifacts: [bonnie++]
+  libpcap:
+    fuego_name: Functional.libpcap
+    category: functional
+    upstream: https://www.tcpdump.org/
+    version: "1.11.1"
+    url: https://www.tcpdump.org/release/libpcap-1.11.1.tar.xz
+    sha256: ac3b1ee6c6b3a52f77d530b4b54d08f8adcb9929c2c47ac5bfd3db70e73df6da
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, network, capture]
+    artifacts:
+      - testprogs/capturetest
+      - testprogs/filtertest
+      - testprogs/findalldevstest
+      - testprogs/opentest
+      - testprogs/reactivatetest
+      - testprogs/selpolltest
+      - testprogs/valgrindtest
   tiff:
     fuego_name: Functional.tiff
     category: functional

@@ -496,6 +496,13 @@ Migrated tests
   workload in a configurable disk-backed DUT directory. It parses the latest
   bonnie++ CSV result line and evaluates the migrated Fuego criteria. Skips
   when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.libpcap`` — ``fuego/functional/test_libpcap.py``. Uses the
+  pinned upstream libpcap 1.11.1 source, builds a static library and the Fuego
+  test programs with the shared ``build_autotools`` recipe, and deploys them
+  with an adapted test script that handles the latest testprog options
+  (``capturetest``/``selpolltest`` run until signalled). It validates the
+  seven ``TEST-N OK/FAILED`` results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
