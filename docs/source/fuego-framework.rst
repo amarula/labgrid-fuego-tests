@@ -555,6 +555,10 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.openct`` — ``fuego/functional/test_openct.py``. Deploys the
+  Fuego openct script, tests, and board helper, runs the help and status
+  cases, and validates the parsed results. Skips if ``openct-control`` or
+  ``openct-tool`` is missing on the DUT.
 - ``Functional.nfs`` — ``fuego/functional/test_nfs.py``. Deploys the Fuego
   NFS script, tests, and board helper, runs the nfsstat, nfsiostat, and
   server daemon process cases, and validates the parsed results. Skips if
