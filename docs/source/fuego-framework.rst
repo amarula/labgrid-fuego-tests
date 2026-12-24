@@ -473,6 +473,10 @@ Migrated tests
   rotation, size and status checks on the DUT, and validates the parsed
   status results. Skips if ``logrotate`` or ``date`` is not installed on the
   DUT.
+- ``Functional.curl`` — ``fuego/functional/test_curl.py``. Runs the Fuego
+  curl command tests (downloads, range request, verbose, version, speed-limit
+  and quiet options) on the DUT and validates the six status results. Skips
+  if ``curl`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
