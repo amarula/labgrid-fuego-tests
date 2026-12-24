@@ -489,6 +489,13 @@ Migrated tests
   ``ssd-test.fio`` and ``fsx.fio`` profiles in a configurable disk-backed DUT
   directory. It parses the six bandwidth metrics and evaluates the migrated
   Fuego criteria. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.bonnie`` — ``fuego/benchmark/test_bonnie.py``. Uses the pinned
+  upstream bonnie++ 2.00a source, applies the migrated configure
+  cross-compile patch, builds ``bonnie++`` with the shared
+  ``build_autotools`` recipe, and runs the migrated ``default`` 32 MiB
+  workload in a configurable disk-backed DUT directory. It parses the latest
+  bonnie++ CSV result line and evaluates the migrated Fuego criteria. Skips
+  when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

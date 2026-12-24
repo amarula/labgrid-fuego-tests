@@ -623,6 +623,20 @@ packages:
     toolchain_required: true
     tags: [benchmark, storage, filesystem]
     artifacts: [fio]
+  bonnie:
+    fuego_name: Benchmark.bonnie
+    category: benchmark
+    upstream: https://deb.debian.org/debian/pool/main/b/bonnie++/
+    version: "2.00a"
+    url: https://deb.debian.org/debian/pool/main/b/bonnie++/bonnie++_2.00a.tar.gz
+    sha256: a8d33bbd81bc7eb559ce5bf6e584b9b53faea39ccfb4ae92e58f27257e468f0e
+    build_system: autotools
+    patches:
+      - path: bonnie-configure-cross.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, storage, filesystem]
+    artifacts: [bonnie++]
   tiff:
     fuego_name: Functional.tiff
     category: functional
