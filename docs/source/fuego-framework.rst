@@ -620,6 +620,14 @@ Migrated tests
   Fuego acpid script, tests, data, and board helper, runs the help, logfile,
   ps, reload, and socketfile cases, and validates the parsed results. Skips if
   ``acpid`` is not installed on the DUT.
+- ``Functional.expat`` — ``fuego/functional/test_expat.py``. Pins the Fuego
+  Expat 2.0.0 source and XML conformance suite because the migrated Fuego
+  criteria (at least 1768 ``.xml passed.`` and at most 41 ``.xml failed.``)
+  depend on that release and the 2008 suite. Applies the three migrated
+  patches, cross-compiles static Expat, ``xmlwf``, and ``runtestspp``,
+  deploys the XML suite, and validates the combined test output. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset or the target lacks the required shell and
+  archive tools.
 - ``Functional.fuse`` — ``fuego/functional/test_fuse.py``. Uses upstream
   libfuse 2.9.9, the last 2.x release with the Fuego example filesystems
   (``hello``, ``fioc``, ``fsel``), applies the three Fuego build patches plus

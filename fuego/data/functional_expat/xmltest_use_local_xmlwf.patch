@@ -1,0 +1,20 @@
+Put xmlwf inside the test directory
+
+xmlwf was not being cleaned up properly after the test.
+Put the directory and executable inside the test
+directory so it gets automatically cleaned up.
+
+Author: Tim Bird <tim.bird@sony.com>
+
+diff -pruN a/tests/xmltest.sh b/tests/xmltest.sh
+--- a/tests/xmltest.sh	2017-10-03 22:13:11.752058094 +0000
++++ b/tests/xmltest.sh	2017-10-03 22:25:47.504066833 +0000
+@@ -23,7 +23,7 @@
+ MYDIR="`dirname \"$0\"`"
+ cd "$MYDIR"
+ MYDIR="`pwd`"
+-XMLWF="`dirname \"$MYDIR\"`/xmlwf/xmlwf"
++XMLWF="$MYDIR/xmlwf/xmlwf"
+ # XMLWF=/usr/local/bin/xmlwf
+ TS="$MYDIR/XML-Test-Suite"
+ # OUTPUT must terminate with the directory separator.

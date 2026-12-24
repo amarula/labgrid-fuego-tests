@@ -680,6 +680,27 @@ packages:
     toolchain_required: false
     tags: [functional, filesystem, baseline]
   # 4.1.6 is the last upstream release that ships the full legacy util/ set.
+  expat:
+    fuego_name: Functional.expat
+    category: functional
+    upstream: https://libexpat.github.io/
+    version: "2.0.0"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.expat/expat-2.0.0.tar.gz
+    sha256: c4280eb80fa8e14b3f204b1d0ec67af66fa04c4f9dae9c78a1a8ee4c6f485ddd
+    build_system: custom
+    patches:
+      - path: xmltest.sh.patch
+        strip: 1
+      - path: xmltest_use_local_xmlwf.patch
+        strip: 1
+      - path: int_cast_fix.patch
+        strip: 1
+    toolchain_required: true
+    tags: [functional, xml, expat]
+    artifacts:
+      - runtestspp
+      - xmlwf
+      - xmltest.sh
   fuse:
     fuego_name: Functional.fuse
     category: functional
