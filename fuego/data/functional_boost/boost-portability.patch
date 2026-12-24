@@ -1,0 +1,30 @@
+--- a/boost-thread.c	2016-10-27 10:03:41.000000000 +0200
++++ b/boost-thread.c	2026-12-24 15:07:28.965945289 +0100
+@@ -6,17 +6,17 @@
+ using namespace boost;
+ using namespace std;
+ 
+-mutex iomutex;
++boost::mutex iomutex;
+ 
+ void runChild(const int n)
+ {
+     {
+-        mutex::scoped_lock lock(iomutex);
++        boost::mutex::scoped_lock lock(iomutex);
+         cout << "This is " << n << "thread." << endl;
+     }
+ 
+     {
+-        mutex::scoped_lock lock(iomutex);
++        boost::mutex::scoped_lock lock(iomutex);
+         cout << "thread" << n << "exit." << endl;
+      }
+ }
+--- a/boost-timer.c	2016-10-28 07:59:00.000000000 +0200
++++ b/boost-timer.c	2026-12-24 15:07:28.966022385 +0100
+@@ -1,3 +1,4 @@
++#define BOOST_TIMER_ENABLE_DEPRECATED 1
+ #include <boost/progress.hpp>  
+ #include <fstream>  
+ #include <string>  

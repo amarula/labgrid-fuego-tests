@@ -508,6 +508,13 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.boost`` — ``fuego/functional/test_boost.py``. Uses the pinned
+  Fuego Boost example sources, applies the migrated Boost 1.84 portability
+  patch, cross-compiles the 16 example programs with the SDK ``CXX`` and
+  Boost libraries, stages the required Boost and compression runtime
+  libraries from the SDK sysroot, and runs all 16 examples on the DUT with
+  ``LD_LIBRARY_PATH``. It validates the 16 ``TEST-N OK/FAILED`` results.
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.lwip`` — ``fuego/functional/test_lwip.py``. Uses the pinned
   upstream lwIP 2.2.1 source, builds the static lwIP stack with the migrated
   functional test applications (``httpd_test``, ``tftpd_test``,

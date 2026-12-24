@@ -663,6 +663,36 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, busybox, utilities]
+  boost:
+    fuego_name: Functional.boost
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.boost/boost.tar.gz
+    sha256: 35f9a967e556a7d9952ec626d9facb3a022b6fda2e3b0962a8484ef426980463
+    build_system: custom
+    patches:
+      - path: boost-portability.patch
+        strip: 1
+    toolchain_required: true
+    tags: [functional, cpp, boost]
+    artifacts:
+      - boost-chrono
+      - boost-timer
+      - boost-date-time
+      - boost-random
+      - boost-thread
+      - boost-graph
+      - boost-filesystem
+      - boost-iostream
+      - boost-program-option
+      - boost-regex
+      - boost-signal
+      - boost-atomic
+      - boost-serialization
+      - boost-system
+      - boost-test
+      - boost-log
   lwip:
     fuego_name: Functional.lwip
     category: functional
