@@ -512,6 +512,12 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.check_mounts`` — ``fuego/functional/test_check_mounts.py``.
+  Migrates the default and ``save_baseline`` modes on the DUT. Snapshots
+  from ``mount`` are stored persistently under ``fuego-baselines`` in the
+  configurable DUT data directory via ``resolve_baseline_dir()``; the first
+  default run saves a warning-marked baseline and fails as in Fuego, and the
+  ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
 - ``Functional.giflib`` — ``fuego/functional/test_giflib.py``. Uses upstream
   giflib 4.1.6, the last release that ships the complete legacy ``util/``
   tool set required by the Fuego test. It cross-compiles the 26 utilities
