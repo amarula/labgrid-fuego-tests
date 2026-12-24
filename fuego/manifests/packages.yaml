@@ -520,6 +520,17 @@ packages:
     toolchain_required: true
     tags: [benchmark, storage, filesystem]
     artifacts: [fs_mark]
+  ffsb:
+    fuego_name: Benchmark.ffsb
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "6.0-rc2"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.ffsb/ffsb-6.0-rc2.tar.bz2
+    sha256: e5867692aae8c9bfbcdc774599022289c4d89c1d90f4dd7101fb9865ac773c71
+    build_system: autotools
+    toolchain_required: true
+    tags: [benchmark, storage, filesystem]
+    artifacts: [ffsb]
   tiff:
     fuego_name: Functional.tiff
     category: functional

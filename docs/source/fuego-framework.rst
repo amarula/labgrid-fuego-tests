@@ -445,6 +445,12 @@ Migrated tests
   the final fs_mark statistics row and evaluates the migrated Fuego
   ``FS_Mark > 15`` files/sec criterion. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Benchmark.ffsb`` — ``fuego/benchmark/test_ffsb.py``. Uses the pinned
+  Fuego ffsb 6.0-rc2 source, refreshes the autotools config scripts, builds
+  ``ffsb`` with the shared ``build_autotools`` recipe, and runs the migrated
+  ``profile_everything`` workload in a temporary DUT directory. It parses the
+  operation, throughput and syscall latency metrics and evaluates the migrated
+  Fuego criteria document. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
