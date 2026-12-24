@@ -946,6 +946,10 @@ Migrated tests
   host and DUT serial devices and baud-rate configuration.
 
 
+- ``Functional.serial_tx`` — ``fuego/functional/test_serial_tx.py``. Skips
+  because it requires a serial transmit peer and board serial configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
