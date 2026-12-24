@@ -1348,3 +1348,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, network, vlan]
+  benchmark_bf_power_test:
+    fuego_name: Benchmark.BF_power_test
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [benchmark, hardware]

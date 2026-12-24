@@ -870,6 +870,11 @@ Migrated tests
 - ``Functional.vconfig`` — ``fuego/functional/test_vconfig.py``. Deploys the Fuego
   vconfig test scripts, runs the six VLAN add, remove, flag, tag, and help cases, and validates the parsed status results. Skips if ``vconfig``, ``tcpdump``, or ``ping`` is not installed on the DUT.
 
+- ``Benchmark.BF_power_test`` — ``fuego/benchmark/test_bf_power_test.py``.
+  Skips because it requires board-farm power measurement support and the target
+  stress workload.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
