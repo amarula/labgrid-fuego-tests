@@ -555,6 +555,13 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.initscripts`` — ``fuego/functional/test_initscripts.py``.
+  Deploys the Fuego initscripts scripts, runs the ``halt``, ``ifdown_ifup``,
+  and ``sendsigs`` checks, and preserves Fuego ``PASS``/``SKIP``/``FAIL``
+  results. Loopback is restored in ``finally``. On Voyager
+  ``/etc/init.d/halt`` and ``/etc/init.d/sendsigs`` are missing and
+  ``ifdown lo`` needs ``/etc/network/interfaces``, so all three cases fail;
+  skips if ``ifup``, ``ifdown``, or ``ifconfig`` is missing.
 - ``Functional.perl-xml-simple`` —
   ``fuego/functional/test_perl_xml_simple.py``. Deploys the Fuego Perl
   XML::Simple script, test, and data, and validates the single
