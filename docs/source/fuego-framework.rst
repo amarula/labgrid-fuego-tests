@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.at`` — ``fuego/functional/test_at.py``. Deploys the Fuego at
+  daemon script, tests, data, and board helper, runs the ten allow/deny,
+  atq, atrm, job, pidfile, ps, and syslog cases, and validates the parsed
+  results. Skips if ``at``, ``atq``, ``atrm``, ``useradd``, or ``userdel``
+  is not installed on the DUT.
 - ``Functional.acpid`` — ``fuego/functional/test_acpid.py``. Deploys the
   Fuego acpid script, tests, data, and board helper, runs the help, logfile,
   ps, reload, and socketfile cases, and validates the parsed results. Skips if
