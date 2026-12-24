@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Benchmark.Java`` — ``fuego/benchmark/test_java.py``. Fetches the pinned
+  Fuego ``java_perf.tar`` SciMark2 and DaCapo 9.12-bach jars from the source
+  cache, deploys them, runs the six Java benchmark commands, parses the
+  SciMark and DaCapo metrics, and evaluates the migrated ``reference.log``
+  thresholds. Skips before fetching when ``java`` is missing on the DUT.
 - ``Functional.protobuf`` — ``fuego/functional/test_protobuf.py``. Deploys
   the migrated protobuf example schema and ``protoc`` code-generation script,
   runs the C++, Java, and Python generation checks, and validates the four

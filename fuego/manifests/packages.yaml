@@ -741,6 +741,19 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  benchmark_java:
+    fuego_name: Benchmark.Java
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "9.12-bach"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.Java/java_perf.tar
+    sha256: 0b3baa8e9ad7d862a6538187d6891f25aac867bc36372d308716ffed74f595c2
+    build_system: custom
+    toolchain_required: false
+    tags: [benchmark, java, performance]
+    artifacts:
+      - scimark2lib.jar
+      - dacapo-9.12-bach.jar
   protobuf:
     fuego_name: Functional.protobuf
     category: functional
