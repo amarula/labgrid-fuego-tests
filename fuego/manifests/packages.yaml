@@ -848,3 +848,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, dns, bind]
+  libxml:
+    fuego_name: Functional.libxml
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, xml, libxml]

@@ -588,6 +588,9 @@ Migrated tests
 - ``Functional.bind`` — ``fuego/functional/test_bind.py``. Deploys the Fuego
   bind scripts, tests, and data, runs the 18 named/dig/chroot cases, and validates the parsed status results. Skips if required bind tools are not installed on the DUT.
 
+- ``Functional.libxml`` — ``fuego/functional/test_libxml.py``. Deploys the Fuego
+  xmlcatalog/xmllint test scripts, runs the seven cases, and validates the parsed status results. Skips if ``xmlcatalog`` or ``xmllint`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
