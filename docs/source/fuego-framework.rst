@@ -299,6 +299,11 @@ Migrated tests
   ``libtar.so.0``. It runs the Fuego archive create/list/extract cases and
   evaluates the migrated Fuego criteria (``default`` with ``min_pass: 3``).
   Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.ebizzy`` — ``fuego/benchmark/test_ebizzy.py``. Uses the pinned
+  Fuego ebizzy 0.3 source, builds ``ebizzy`` with the shared ``build_custom``
+  recipe, runs the Fuego default spec on the DUT, parses the records/s
+  result, and evaluates the migrated Fuego reference threshold
+  (``ebizzy >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

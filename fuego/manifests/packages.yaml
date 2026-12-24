@@ -228,6 +228,17 @@ packages:
     artifacts:
       - libtar/.libs/libtar
       - lib/.libs/libtar.so.0
+  ebizzy:
+    fuego_name: Benchmark.ebizzy
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "0.3"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.ebizzy/ebizzy-0.3.tar.gz
+    sha256: 77286029d6348f3d9b3f04eae1feadb5ad1ad07b9f688f4d9f002960862467f2
+    build_system: make
+    toolchain_required: true
+    tags: [benchmark, cpu, memory]
+    artifacts: [ebizzy]
   nbench_byte:
     fuego_name: Benchmark.nbench_byte
     category: benchmark

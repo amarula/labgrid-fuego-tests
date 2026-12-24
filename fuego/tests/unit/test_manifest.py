@@ -290,6 +290,13 @@ def test_default_manifest_is_valid() -> None:
         "3152fc61cf03c82efbf99645596efdadba297eac3e85a52ae189902a072c9a16"
     )
     assert "lib/.libs/libtar.so.0" in libtar.metadata["artifacts"]
+    ebizzy = packages["ebizzy"]
+    assert ebizzy.fuego_name == "Benchmark.ebizzy"
+    assert ebizzy.version == "0.3"
+    assert ebizzy.sha256 == (
+        "77286029d6348f3d9b3f04eae1feadb5ad1ad07b9f688f4d9f002960862467f2"
+    )
+    assert ebizzy.metadata["artifacts"] == ["ebizzy"]
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"
