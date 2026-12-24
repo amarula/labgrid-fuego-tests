@@ -145,3 +145,15 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, time]
+  hello_world:
+    fuego_name: Functional.hello_world
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.hello_world/hello-test-1.1.tgz
+    sha256: e1c8a92990ae0800fd49a3c8c2af43bef43f96621483aae30f234d160ecc75cc
+    build_system: make
+    toolchain_required: true
+    tags: [functional, example]
+    fuego_package_version: "1"
+    artifacts: [hello]

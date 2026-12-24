@@ -245,3 +245,11 @@ def test_default_manifest_is_valid() -> None:
     assert packages["tar"].build_system == "none"
     assert packages["year2038"].fuego_name == "Functional.year2038"
     assert packages["year2038"].build_system == "none"
+    hello = packages["hello_world"]
+    assert hello.fuego_name == "Functional.hello_world"
+    assert hello.version == "1.1"
+    assert hello.build_system == "make"
+    assert hello.sha256 == (
+        "e1c8a92990ae0800fd49a3c8c2af43bef43f96621483aae30f234d160ecc75cc"
+    )
+    assert hello.metadata["artifacts"] == ["hello"]

@@ -264,6 +264,11 @@ Migrated tests
   runs the Fuego perl time-conversion script on the DUT and reproduces the
   ``test_processing`` check limiting ``1901`` occurrences to at most one.
   Skips if ``perl`` is not installed on the DUT.
+- ``Functional.hello_world`` — ``fuego/functional/test_hello_world.py``. Uses
+  the pinned Fuego hello-test 1.1 archive, builds ``hello`` through the shared
+  ``build_make`` recipe, deploys it, and runs all Fuego specs
+  (``default``, ``hello-fail``, ``hello-random``) with the corresponding
+  result expectations. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------
