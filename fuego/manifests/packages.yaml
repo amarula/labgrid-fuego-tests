@@ -416,6 +416,17 @@ packages:
     toolchain_required: true
     tags: [benchmark, scheduler, latency, deadline]
     artifacts: [deadline_test]
+  functional_pi_tests:
+    fuego_name: Functional.pi_tests
+    category: functional
+    upstream: https://git.kernel.org/pub/scm/utils/rt-tests/rt-tests.git
+    version: "2.11"
+    url: https://www.kernel.org/pub/linux/utils/rt-tests/rt-tests-2.11.tar.xz
+    sha256: c01ce99d4b86a99ef83fb75ddc97ddd7669eb85996a2c35bc9ad9e83ecad47bc
+    build_system: custom
+    toolchain_required: true
+    tags: [functional, scheduler, realtime, priority-inheritance]
+    artifacts: [pi_stress]
   dd:
     fuego_name: Benchmark.dd
     category: benchmark

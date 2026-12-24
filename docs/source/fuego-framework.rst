@@ -642,6 +642,13 @@ Migrated tests
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
   ImageMagick programs is missing; they are absent on Voyager.
+- ``Functional.pi_tests`` — ``fuego/functional/test_pi_tests.py``. Uses the
+  shared latest stable rt-tests 2.11 source and build helper to cross-compile
+  ``pi_stress``, deploys it, temporarily adjusts RT bandwidth when required,
+  runs the default ``--duration=60`` priority-inversion workload as root on
+  the DUT, and validates the migrated Fuego criteria: no ``ERROR:`` lines, no
+  deadlock report, and a ``Total inversion performed`` summary. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.lmbench2`` — ``fuego/benchmark/test_lmbench2.py``. Uses the
   pinned Fuego lmbench3 source and eight patches, including the migrated
   automatic ``config-run`` prompts, memory cap, shortened benchmark tries, a
@@ -1006,9 +1013,8 @@ The remaining non-migrated tests require package or dependency builds:
   feasible or keep the test deferred.
 - ``deferred/large-suite``: ``Benchmark.kselftest_size``, ``Functional.LTP``,
   ``Functional.kselftest``, and ``Functional.kselftest_compile_install``.
-- ``deferred/hardware``: ``Benchmark.backfire`` and ``Functional.pi_tests``,
-  which build rt-tests components and need kernel-module or realtime
-  privileges.
+- ``deferred/hardware``: ``Benchmark.backfire``, which builds an rt-tests
+  kernel module workload and needs kernel-module privileges.
 - ``deferred/privileged``: ``Functional.glibc``, which modifies
   ``/etc/nsswitch.conf`` and creates users and therefore needs a writable root
   filesystem.
