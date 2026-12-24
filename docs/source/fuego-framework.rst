@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.atmtcp`` — ``fuego/functional/test_atmtcp.py``. Deploys the
+  Fuego atmtcp script and tests, runs the help and virtual cases, cleans up
+  the daemon and module load state, and validates the parsed results. Skips
+  if ``atmtcp``, ``lsmod``, or ``modprobe`` is missing or the ``atmtcp``
+  kernel module is unavailable.
 - ``Functional.trousers`` — ``fuego/functional/test_trousers.py``. Deploys
   the Fuego trousers script, tests, and board helper, runs the help and start
   cases, and validates the parsed results. Skips if ``tcsd`` is missing on
