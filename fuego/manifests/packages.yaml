@@ -432,6 +432,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, x11]
+  xorg_macros:
+    fuego_name: Functional.xorg-macros
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, x11]
   tiff:
     fuego_name: Functional.tiff
     category: functional

@@ -403,6 +403,10 @@ Migrated tests
   Deploys the Fuego fixesproto check script, verifies the XFixes headers and
   ``fixesproto.pc`` pkg-config file on the DUT, and validates the three
   ``TEST-N OK/FAIL`` status results.
+- ``Functional.xorg-macros`` — ``fuego/functional/test_xorg_macros.py``.
+  Deploys the Fuego xorg-macros check script, verifies the X.Org autoconf
+  macros and pkg-config file on the DUT, and validates the two
+  ``TEST-N OK/FAIL`` status results.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
