@@ -451,6 +451,11 @@ Migrated tests
   ``profile_everything`` workload in a temporary DUT directory. It parses the
   operation, throughput and syscall latency metrics and evaluates the migrated
   Fuego criteria document. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.pixman`` — ``fuego/functional/test_pixman.py``. Uses the
+  pinned upstream pixman 0.46.4 source, generates a Meson cross file from the
+  SDK toolchain, builds the 30 Fuego test binaries statically, deploys them
+  with the migrated test script, and validates all ``TEST-N OK/FAILED``
+  results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

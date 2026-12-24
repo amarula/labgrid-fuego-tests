@@ -531,6 +531,47 @@ packages:
     toolchain_required: true
     tags: [benchmark, storage, filesystem]
     artifacts: [ffsb]
+  pixman:
+    fuego_name: Functional.pixman
+    category: functional
+    upstream: https://www.cairographics.org/releases/
+    version: "0.46.4"
+    url: https://www.cairographics.org/releases/pixman-0.46.4.tar.xz
+    sha256: a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239
+    build_system: custom
+    toolchain_required: true
+    tags: [functional, graphics]
+    artifacts:
+      - a1-trap-test
+      - alpha-loop
+      - alphamap
+      - affine-test
+      - blitters-test
+      - composite-traps-test
+      - glyph-test
+      - matrix-test
+      - rotate-test
+      - check-formats
+      - pixel-test
+      - prng-test
+      - combiner-test
+      - composite
+      - oob-test
+      - pdf-op-test
+      - fetch-test
+      - radial-perf-test
+      - gradient-crash-test
+      - region-contains-test
+      - region-test
+      - region-translate-test
+      - scaling-crash-test
+      - scaling-helpers-test
+      - scaling-test
+      - thread-test
+      - stress-test
+      - trap-crasher
+      - infinite-loop
+      - lowlevel-blt-bench
   tiff:
     fuego_name: Functional.tiff
     category: functional
