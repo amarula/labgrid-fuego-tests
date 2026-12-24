@@ -404,3 +404,14 @@ def test_default_manifest_is_valid() -> None:
         "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69"
     )
     assert "tools/tiff2bw" in tiff.metadata["artifacts"]
+    linaro = packages["functional_linaro"]
+    assert linaro.fuego_name == "Functional.linaro"
+    assert linaro.category == "functional"
+    assert linaro.version == "2026.09.02"
+    assert linaro.url == "https://github.com/Linaro/test-definitions.git"
+    assert linaro.source_type == "git"
+    assert linaro.git_ref == "2026.09.02"
+    assert linaro.git_commit == "b8dff53b93a905353ef61e1ad2358e1c7dc280a5"
+    assert linaro.sha256 is None
+    assert linaro.build_system == "custom"
+    assert linaro.toolchain_required is False

@@ -541,6 +541,18 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.linaro`` — ``fuego/functional/test_linaro.py``. Fetches the
+  pinned Linaro test-definitions git checkout (tag ``2026.09.02``) through
+  the git source support, stages the checkout and pure-Python runner
+  dependencies on the DUT through Labgrid, and runs the upstream
+  ``test-runner`` in local mode as root. It parses the generated
+  ``result.json`` statuses and validates the default smoke test definition
+  and the ``smoke`` spec (``TESTS=pwd``). The default smoke definition checks
+  ``lsb_release``; on targets where it is not installed and upstream package
+  installation skips the unsupported distribution, that case reports
+  ``lsb_release=FAIL`` as in Fuego. Skips when host ``pexpect``,
+  ``ptyprocess``, or PyYAML is missing, or the DUT lacks root or the
+  required ``python3``, ``git``, ``sed``, ``awk``, and ``egrep`` programs.
 - ``Functional.netperf`` — ``fuego/functional/test_netperf.py``. Reuses the
   netperf 2.7.0 build for the DUT and host netserver, runs the migrated
   random UDP_RR stress workload with 50 concurrent tests for five

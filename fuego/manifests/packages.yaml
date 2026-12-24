@@ -717,6 +717,19 @@ packages:
       - util/raw2gif
       - util/rgb2gif
       - util/text2gif
+  functional_linaro:
+    fuego_name: Functional.linaro
+    category: functional
+    upstream: https://github.com/Linaro/test-definitions
+    version: "2026.09.02"
+    url: https://github.com/Linaro/test-definitions.git
+    source_type: git
+    git_ref: "2026.09.02"
+    git_commit: b8dff53b93a905353ef61e1ad2358e1c7dc280a5
+    build_system: custom
+    toolchain_required: false
+    tags: [functional, linaro]
+    artifacts: [automated/bin/test-runner]
   functional_netperf:
     fuego_name: Functional.netperf
     category: functional
