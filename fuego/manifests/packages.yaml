@@ -904,3 +904,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, services, samba]
+  sysvinit:
+    fuego_name: Functional.sysvinit
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.00"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, sysvinit]

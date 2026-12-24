@@ -609,6 +609,9 @@ Migrated tests
 - ``Functional.samba`` — ``fuego/functional/test_samba.py``. Deploys the Fuego
   Samba test scripts, board helper, and configuration data, runs the six DUT and test-host Samba cases, and validates the parsed status results. Skips if ``samba``, ``expect``, ``smbclient``, or ``sed`` is not installed on the DUT.
 
+- ``Functional.sysvinit`` — ``fuego/functional/test_sysvinit.py``. Deploys the Fuego
+  sysvinit test scripts, runs the seven halt, last, mesg, shutdown, sulogin, utmpdump, and wall cases, and validates the parsed status results. Skips if required tools such as ``expect`` are not installed on the DUT.
+
 Running framework tests
 -----------------------
 
