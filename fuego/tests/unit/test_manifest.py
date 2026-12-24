@@ -287,3 +287,11 @@ def test_default_manifest_is_valid() -> None:
     )
     assert nbench.metadata["artifacts"] == ["nbench"]
     assert nbench.patches == (PatchSpec("nbench.Makefile.patch", 0),)
+    tiff = packages["tiff"]
+    assert tiff.fuego_name == "Functional.tiff"
+    assert tiff.version == "4.7.1"
+    assert tiff.build_system == "autotools"
+    assert tiff.sha256 == (
+        "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69"
+    )
+    assert "tools/tiff2bw" in tiff.metadata["artifacts"]

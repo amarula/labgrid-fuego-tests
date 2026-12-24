@@ -295,6 +295,12 @@ Migrated tests
   ``build_custom`` recipe, and runs the benchmark on the DUT. It parses the
   nbench indexes and per-test new-index scores and evaluates the migrated
   Fuego reference thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
+  upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
+  the SDK toolchain, and deploys them with the migrated Fuego TIFF test
+  images. It runs the 12 Fuego convert/inspect/transform cases and evaluates
+  the migrated Fuego criteria (``default`` with ``min_pass: 12``). Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------
