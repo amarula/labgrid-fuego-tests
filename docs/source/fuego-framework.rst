@@ -612,6 +612,9 @@ Migrated tests
 - ``Functional.sysvinit`` — ``fuego/functional/test_sysvinit.py``. Deploys the Fuego
   sysvinit test scripts, runs the seven halt, last, mesg, shutdown, sulogin, utmpdump, and wall cases, and validates the parsed status results. Skips if required tools such as ``expect`` are not installed on the DUT.
 
+- ``Functional.vconfig`` — ``fuego/functional/test_vconfig.py``. Deploys the Fuego
+  vconfig test scripts, runs the six VLAN add, remove, flag, tag, and help cases, and validates the parsed status results. Skips if ``vconfig``, ``tcpdump``, or ``ping`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
