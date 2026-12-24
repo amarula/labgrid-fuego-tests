@@ -572,6 +572,14 @@ packages:
       - trap-crasher
       - infinite-loop
       - lowlevel-blt-bench
+  ethtool:
+    fuego_name: Functional.ethtool
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, network]
   tiff:
     fuego_name: Functional.tiff
     category: functional

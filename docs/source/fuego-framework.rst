@@ -456,6 +456,10 @@ Migrated tests
   SDK toolchain, builds the 30 Fuego test binaries statically, deploys them
   with the migrated test script, and validates all ``TEST-N OK/FAILED``
   results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.ethtool`` — ``fuego/functional/test_ethtool.py``. Deploys the
+  Fuego ethtool test scripts and board helper library, runs the ``help``,
+  ``show`` and ``driver`` checks on the DUT, and validates the parsed status
+  results. Skips if ``ethtool`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
