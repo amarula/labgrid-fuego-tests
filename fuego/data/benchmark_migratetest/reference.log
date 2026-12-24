@@ -1,0 +1,8 @@
+[max_interval|le]
+30000
+
+[min_interval|le]
+30000
+
+[avg_interval|le]
+30000

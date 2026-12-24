@@ -159,6 +159,29 @@ def parse_latency_metrics(
     }
 
 
+def parse_interval_metrics(
+    output: str,
+    *,
+    max_pattern: str,
+    min_pattern: str,
+    avg_pattern: str,
+) -> dict[str, float]:
+    """Parse max/min/avg interval rows and aggregate them as Fuego does."""
+    max_values = re.findall(max_pattern, output, re.MULTILINE)
+    min_values = re.findall(min_pattern, output, re.MULTILINE)
+    avg_values = re.findall(avg_pattern, output, re.MULTILINE)
+    if not max_values or not min_values or not avg_values:
+        raise ValueError(f"interval rows not found in output:\n{output}")
+    maxima = [float(value) for value in max_values]
+    minima = [float(value) for value in min_values]
+    averages = [float(value) for value in avg_values]
+    return {
+        "max_interval": max(maxima),
+        "min_interval": min(minima),
+        "avg_interval": sum(averages) / len(averages),
+    }
+
+
 def check_latency_output(
     output: str,
     *,

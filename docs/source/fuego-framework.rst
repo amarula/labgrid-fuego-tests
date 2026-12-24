@@ -382,6 +382,12 @@ Migrated tests
   final receiver summary is captured. It aggregates the latencies and
   evaluates the migrated Fuego reference thresholds (each ``<= 100``). Skips
   when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.migratetest`` — ``fuego/benchmark/test_migratetest.py``. Uses
+  the pinned upstream rt-tests 2.11 source, builds ``rt-migrate-test`` through
+  the shared rt-tests helper, and runs the Fuego ``default`` ``-l 10`` spec on
+  the DUT. It aggregates the per-task interval metrics and evaluates the
+  migrated Fuego reference thresholds (each ``<= 30000``). Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
