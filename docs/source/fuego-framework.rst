@@ -929,6 +929,10 @@ Migrated tests
   reboot testing requires board reboot and power-control support.
 
 
+- ``Functional.scifab`` — ``fuego/functional/test_scifab.py``. Skips unless the
+  board provides SCI_NAME configuration for the serial interrupt check.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
