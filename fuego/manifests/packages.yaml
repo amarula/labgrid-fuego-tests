@@ -815,6 +815,21 @@ packages:
       - scripts
       - bin
       - libtirpc.so.3
+  openssl:
+    fuego_name: Benchmark.OpenSSL
+    category: benchmark
+    upstream: https://github.com/openssl/openssl
+    version: "4.1.1"
+    url: https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz
+    sha256: cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, network, security, performance]
+    artifacts:
+      - apps/openssl
+      - libcrypto.so.4
+      - libssl.so.4
+      - providers/legacy.so
   aim7:
     fuego_name: Benchmark.aim7
     category: benchmark
