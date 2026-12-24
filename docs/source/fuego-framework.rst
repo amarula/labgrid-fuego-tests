@@ -659,6 +659,15 @@ Migrated tests
   ``openssl speed md5 aes-192-cbc sha512`` on the DUT, parses the five Fuego
   sizes for those algorithms, and evaluates the migrated 15 reference
   thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.OpenSSL`` — ``fuego/functional/test_openssl.py``. Reuses the
+  shared OpenSSL 4.1.1 build helper with test binaries enabled, stages the
+  selected modern test programs, EVP SHA data, shared libraries, and legacy
+  provider, and runs them on the DUT. It preserves the migrated Fuego
+  criterion requiring at least 169 ``passed|ok`` markers while additionally
+  checking command exit status and TAP ``not ok`` failures. Programs retired
+  from the old OpenSSL 1.0.0 suite are documented in the test module; modern
+  ``sha_test``, ``mdc2test``, ``rand_status_test``, and ``evp_test``
+  replacements are included. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.aim7`` — ``fuego/benchmark/test_aim7.py``. Uses the pinned
   Fuego AIM7 7.0.1.13 source, applies the migrated NSIG printf patch, builds
   ``reaim`` with ``-fcommon`` and libaio, stages the SDK ``libaio.so.1``
@@ -880,9 +889,9 @@ are triaged as follows:
 - ``deferred/privileged``: ``Functional.glibc``, which modifies
   ``/etc/nsswitch.conf`` and creates users and therefore needs a writable root
   filesystem.
-- ``needs-framework/shared-source``: ``Functional.OpenSSL`` remains to be
-  migrated using the shared ``fuego/helpers/openssl.py`` recipe introduced for
-  ``Benchmark.OpenSSL``.
+- ``needs-framework/shared-source``: no remaining tests; the former shared
+  ``../OpenSSL/openssl.sh`` pair is migrated using the shared
+  ``fuego/helpers/openssl.py`` recipe pinned to OpenSSL 4.1.1.
 
 Running framework tests
 -----------------------

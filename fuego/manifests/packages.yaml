@@ -970,6 +970,22 @@ packages:
     tags: [functional, network, throughput]
     artifacts: [src/netperf]
     tested_package: netperf
+  functional_openssl:
+    fuego_name: Functional.OpenSSL
+    category: functional
+    upstream: https://github.com/openssl/openssl
+    version: "4.1.1"
+    url: https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz
+    sha256: cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
+    build_system: custom
+    toolchain_required: true
+    tags: [functional, security, crypto]
+    artifacts:
+      - apps/openssl
+      - libcrypto.so.4
+      - libssl.so.4
+      - providers/legacy.so
+    tested_package: openssl
   netperf:
     fuego_name: Benchmark.netperf
     category: benchmark
