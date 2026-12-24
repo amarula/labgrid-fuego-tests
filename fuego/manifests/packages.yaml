@@ -1005,6 +1005,14 @@ packages:
       - tools/tiffsplit
       - tools/tiffcp
       - tools/tiffcrop
+  nfs:
+    fuego_name: Functional.nfs
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, nfs]
   net_snmp:
     fuego_name: Functional.net-snmp
     category: functional

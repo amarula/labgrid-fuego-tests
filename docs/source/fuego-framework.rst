@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.nfs`` — ``fuego/functional/test_nfs.py``. Deploys the Fuego
+  NFS script, tests, and board helper, runs the nfsstat, nfsiostat, and
+  server daemon process cases, and validates the parsed results. Skips if
+  ``nfsstat``, ``nfsiostat``, ``rpc.nfsd``, ``rpc.statd``, or ``rpc.mountd``
+  is missing on the DUT.
 - ``Functional.net-snmp`` — ``fuego/functional/test_net_snmp.py``. Deploys
   the Fuego net-snmp script, tests, data, and board helper, runs the 13
   ``snmpd``/``snmptrapd`` cases, and validates the parsed results. The target
