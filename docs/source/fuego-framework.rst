@@ -585,6 +585,9 @@ Migrated tests
   the migrated Fuego criteria (``default`` with ``min_pass: 12``). Skips when
   ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
+- ``Functional.bind`` — ``fuego/functional/test_bind.py``. Deploys the Fuego
+  bind scripts, tests, and data, runs the 18 named/dig/chroot cases, and validates the parsed status results. Skips if required bind tools are not installed on the DUT.
+
 Running framework tests
 -----------------------
 
