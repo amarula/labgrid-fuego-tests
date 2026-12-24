@@ -917,6 +917,10 @@ Migrated tests
   NuttX/Spresense board tooling and kernel build support.
 
 
+- ``Functional.nuttx_prime`` — ``fuego/functional/test_nuttx_prime.py``. Skips
+  because it requires NuttX/Spresense board tooling and kernel build support.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
