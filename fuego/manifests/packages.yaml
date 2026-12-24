@@ -440,6 +440,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, x11]
+  pam:
+    fuego_name: Functional.pam
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, pam, security]
   tiff:
     fuego_name: Functional.tiff
     category: functional

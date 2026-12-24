@@ -407,6 +407,10 @@ Migrated tests
   Deploys the Fuego xorg-macros check script, verifies the X.Org autoconf
   macros and pkg-config file on the DUT, and validates the two
   ``TEST-N OK/FAIL`` status results.
+- ``Functional.pam`` — ``fuego/functional/test_pam.py``. Deploys the Fuego
+  PAM test scripts, runs ``pam_timestamp_check -k`` on the DUT, and validates
+  the parsed status result. Skips if ``pam_timestamp_check`` is not installed
+  on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
