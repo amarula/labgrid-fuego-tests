@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from fuego.helpers.architecture import iozone_target
 from fuego.helpers.build import BuildContext
 from fuego.helpers.criteria import evaluate_criteria
 from fuego.helpers.deploy import Deployer
@@ -63,16 +64,7 @@ def load_criteria(path: str | Path = CRITERIA_PATH) -> dict[str, Any]:
 
 def iozone_make_target(toolchain: ToolchainEnvironment) -> str:
     """Select the IOzone makefile target for the SDK architecture."""
-    arch = (toolchain.get("ARCH") or "").lower()
-    if not arch:
-        arch = toolchain.dump_machine().lower()
-    if "aarch64" in arch or arch == "arm64":
-        return "linux-aarch64"
-    if arch.startswith("arm"):
-        return "linux-arm"
-    if arch in {"x86_64", "amd64"}:
-        return "linux-AMD64"
-    raise ValueError(f"Unsupported IOzone architecture: {arch!r}")
+    return iozone_target(toolchain)
 
 
 def parse_iozone_output(output: str) -> dict[str, float]:

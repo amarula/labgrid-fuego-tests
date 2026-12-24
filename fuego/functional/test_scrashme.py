@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 
+from fuego.helpers.architecture import target_arch
 from fuego.helpers.build import BuildContext
 from fuego.helpers.deploy import Deployer
 from fuego.helpers.manifest import PackageSpec
@@ -68,6 +69,9 @@ def scrashme_build(
     fuego_manifest: dict[str, PackageSpec],
     fuego_build_factory,
 ) -> ScrashmeBuild:
+    arch = target_arch(fuego_toolchain)
+    if arch not in {"aarch64", "x86_64", "i686"}:
+        pytest.skip(f"scrashme has no syscall table for architecture {arch!r}")
     package = fuego_manifest["scrashme"]
     context = fuego_build_factory("scrashme", toolchain=fuego_toolchain)
     return build_scrashme(context, package)

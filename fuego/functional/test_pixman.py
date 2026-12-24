@@ -10,6 +10,11 @@ from typing import Any
 
 import pytest
 
+from fuego.helpers.architecture import (
+    pixman_cpu_family,
+    target_cpu,
+    target_endian,
+)
 from fuego.helpers.build import BuildContext, BuildError
 from fuego.helpers.deploy import Deployer
 from fuego.helpers.manifest import PackageSpec
@@ -99,10 +104,9 @@ def _write_cross_file(context: BuildContext, path: Path) -> None:
     if cflags:
         c_args.extend(shlex.split(cflags))
     ar = toolchain.get("AR") or f"{toolchain.require('CROSS_COMPILE')}ar"
-    machine = toolchain.dump_machine()
-    cpu_family = machine.split("-")[0]
-    aliases = {"arm64": "aarch64", "armv7l": "arm", "armv7": "arm"}
-    cpu_family = aliases.get(cpu_family, cpu_family)
+    cpu_family = pixman_cpu_family(toolchain)
+    cpu = target_cpu(toolchain) or cpu_family
+    endian = target_endian(toolchain)
     lines = [
         "[binaries]",
         f"c = {compiler!r}",
@@ -126,8 +130,8 @@ def _write_cross_file(context: BuildContext, path: Path) -> None:
             "[host_machine]",
             "system = 'linux'",
             f"cpu_family = {cpu_family!r}",
-            f"cpu = {cpu_family!r}",
-            "endian = 'little'",
+            f"cpu = {cpu!r}",
+            f"endian = {endian!r}",
             "",
         ]
     )

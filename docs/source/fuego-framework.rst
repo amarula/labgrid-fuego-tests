@@ -48,7 +48,11 @@ architecture.
 
 Buildroot requires an SDK compiled with the host environment and providing an
 ``environment-setup`` script (for example built with ``make sdk`` and
-relocated). Yocto SDKs provide ``environment-setup-*`` scripts. Raw toolchain
+relocated). Yocto SDKs provide ``environment-setup-*`` scripts. The migrated
+tests derive target mappings from the SDK compiler's machine triple rather
+than assuming aarch64, covering aarch64, arm/armv7, x86_64, i686, and
+riscv32/riscv64 where the individual package supports them; architecture- or
+hardware-specific requirements skip explicitly. Raw toolchain
 trees without a sourceable environment script are not supported.
 
 Package manifest
@@ -824,7 +828,7 @@ Migrated tests
 - ``Benchmark.IOzone`` — ``fuego/benchmark/test_iozone.py``. Uses the pinned
   upstream IOzone 3.511 source, builds ``iozone``, ``fileop``, and
   ``pit_server`` with the SDK toolchain (selecting the makefile architecture
-  target such as ``linux-aarch64``), and runs the Fuego ``default`` 2M
+  target for aarch64, arm, x86_64, or i686), and runs the Fuego ``default`` 2M
   filesystem benchmark in a configurable disk-backed DUT directory (see
   ``resolve_target_data_dir()``). It parses the ten Excel-text report metrics
   and evaluates the migrated Fuego criteria. Skips when ``FUEGO_TOOLCHAIN_ENV``

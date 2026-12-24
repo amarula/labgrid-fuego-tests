@@ -1,6 +1,8 @@
 """Migrated Fuego Functional.bind test."""
 from __future__ import annotations
 
+import os
+import platform
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
@@ -66,15 +68,19 @@ def test_bind(
     record_property: Any,
 ) -> None:
     """Run the Fuego bind command tests on the DUT."""
+    target_arch = (
+        os.environ.get("FUEGO_TARGET_ARCH", "").strip()
+        or platform.machine()
+    )
     result = bind_runner.run(
         f"sh {SCRIPT_NAME}",
         cwd=deployed_bind,
         timeout=120.0,
-    env={
-        "tst_bind_file": "246.168.192.in-addr.arpa.db",
-        "test_target_conf": "arm64",
-        "remotehost": "192.168.246.1",
-    },
+        env={
+            "tst_bind_file": "246.168.192.in-addr.arpa.db",
+            "test_target_conf": target_arch,
+            "remotehost": "192.168.246.1",
+        },
     )
     assert result.ok, f"{SCRIPT_NAME} failed: {result.output}"
     results = check_bind_output(result.output)

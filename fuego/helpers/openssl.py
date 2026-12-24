@@ -5,6 +5,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
+from fuego.helpers.architecture import openssl_target
 from fuego.helpers.build import BuildContext, BuildError
 from fuego.helpers.manifest import PackageSpec
 from fuego.helpers.toolchain import ToolchainEnvironment
@@ -72,17 +73,18 @@ def build_openssl(
     *,
     with_tests: bool = False,
 ) -> OpenSslBuild:
-    """Cross-compile OpenSSL 4.x for aarch64 and stage runtime artifacts."""
+    """Cross-compile OpenSSL 4.x for the target architecture."""
     source_dir = context.prepare(package)
     toolchain = context.toolchain
     if toolchain is None:
         raise BuildError("OpenSSL build requires a toolchain environment")
-    machine = toolchain.dump_machine().lower()
-    if not machine.startswith("aarch64"):
-        raise BuildError(f"OpenSSL build expects an aarch64 toolchain, got {machine!r}")
+    try:
+        configure_target = openssl_target(toolchain)
+    except ValueError as exc:
+        raise BuildError(str(exc)) from exc
 
     configure_args = [
-        "linux-aarch64",
+        configure_target,
         "--prefix=/usr/local",
         "--openssldir=/etc/ssl",
         "shared",
