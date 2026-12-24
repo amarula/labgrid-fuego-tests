@@ -642,6 +642,16 @@ Migrated tests
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
   ImageMagick programs is missing; they are absent on Voyager.
+- ``Benchmark.lmbench2`` — ``fuego/benchmark/test_lmbench2.py``. Uses the
+  pinned Fuego lmbench3 source and eight patches, including the migrated
+  automatic ``config-run`` prompts, memory cap, shortened benchmark tries, a
+  libtirpc portability patch for the modern SDK, and a ``getsummary`` anchor
+  fix to avoid matching mount-option ``size=16...`` lines instead of
+  ``lat_ctx`` output. It stages the scripts, binaries, and ``libtirpc.so.3``
+  runtime, runs ``config-run``, ``results``, and ``getsummary`` in a temporary
+  DUT data directory, parses the 47 lmbench metrics from the summary tables,
+  and evaluates the migrated reference thresholds. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.aim7`` — ``fuego/benchmark/test_aim7.py``. Uses the pinned
   Fuego AIM7 7.0.1.13 source, applies the migrated NSIG printf patch, builds
   ``reaim`` with ``-fcommon`` and libaio, stages the SDK ``libaio.so.1``
@@ -851,7 +861,7 @@ After migrating ``Functional.fuse``, ``Functional.expat``,
 ``Benchmark.sysbench``, and ``Benchmark.dbench3``, the remaining build tests
 are triaged as follows:
 
-- Ready for future work: ``Benchmark.aim7`` and ``Benchmark.lmbench2``.
+- Ready for future work: none.
 - ``deferred/external-deps``: ``Benchmark.GLMark``, ``Benchmark.gtkperf``,
   ``Benchmark.x11perf``, ``Benchmark.blobsallad``, ``Functional.commonAPI_C++``,
   ``Functional.commonAPI_Dbus``, ``Functional.commonAPI_SomeIp``,

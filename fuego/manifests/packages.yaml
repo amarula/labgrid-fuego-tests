@@ -784,6 +784,37 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  lmbench2:
+    fuego_name: Benchmark.lmbench2
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "3.0"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.lmbench2/lmbench3.tar.gz
+    sha256: 5265013bfde00d74866e80ebc17ce5f6ef9f30cb724191c12e5387003a268003
+    build_system: custom
+    patches:
+      - path: lmbench3.config-run.patch
+        strip: 1
+      - path: lmbench.patch
+        strip: 1
+      - path: lmbench3.mem64.patch
+        strip: 1
+      - path: bench.h.patch
+        strip: 1
+      - path: fix-undefined-reference-llseek.patch
+        strip: 1
+      - path: fix-build-param-quoting.patch
+        strip: 1
+      - path: lmbench-tirpc.patch
+        strip: 1
+      - path: getsummary-size-anchor.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, cpu, memory, ipc, performance]
+    artifacts:
+      - scripts
+      - bin
+      - libtirpc.so.3
   aim7:
     fuego_name: Benchmark.aim7
     category: benchmark

@@ -1,0 +1,11 @@
+diff -pruN -pruN a/scripts/build b/scripts/build
+--- a/scripts/build	2005-08-22 18:19:54.000000000 -0600
++++ b/scripts/build	2021-10-26 17:13:34.215364205 -0600
+@@ -37,6 +37,6 @@ else
+ # check for IA64 HP-UX w/ HP's ANSI compiler; may need pointer swizzling
+ arch=`echo $OS | awk -F- '{print $1;}'`
+-if [ X$CC = "Xcc" -a X$arch = "Xia64" ]
++if [ "X$CC" = "Xcc" -a "X$arch" = "Xia64" ]
+ then
+ 	echo "#include <stdlib.h>" > ${BASE}$$.c
+ 	echo "main(int ac, char *av[])" >> ${BASE}$$.c

@@ -1,0 +1,24 @@
+--- a/src/disk.c	2021-08-02 23:59:04.976884974 +0530
++++ b/src/disk.c	2021-08-03 00:01:11.952696624 +0530
+@@ -7,6 +7,10 @@
+  * Bits of this are derived from work by Ethan Solomita.
+  */
+ 
++#ifdef __linux__
++#define _LARGEFILE64_SOURCE
++#endif
++
+ #include	<stdio.h>
+ #include	<sys/types.h>
+ #include	<unistd.h>
+@@ -289,9 +293,7 @@
+ seekto(int fd, uint64 off)
+ {
+ #ifdef	__linux__
+-	extern	loff_t llseek(int, loff_t, int);
+-
+-	if (llseek(fd, (loff_t)off, SEEK_SET) == (loff_t)-1) {
++	if (lseek64(fd, (off64_t)off, SEEK_SET) == (off64_t)-1) {
+ 		return(-1);
+ 	}
+ 	return (0);
