@@ -600,6 +600,9 @@ Migrated tests
 - ``Functional.multipathd`` — ``fuego/functional/test_multipathd.py``. Deploys the Fuego
   multipathd test scripts and board helper, runs the four service, pidfile, and show cases, and validates the parsed status results. Skips if ``multipathd`` is not installed on the DUT.
 
+- ``Functional.nscd`` — ``fuego/functional/test_nscd.py``. Deploys the Fuego
+  nscd test scripts and board helper, runs the three service, pidfile, and syslog cases, and validates the parsed status results. Skips if ``nscd`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
