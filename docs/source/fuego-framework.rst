@@ -597,6 +597,9 @@ Migrated tests
 - ``Functional.mcelog`` — ``fuego/functional/test_mcelog.py``. Deploys the Fuego
   mcelog test scripts, runs the two machine-check decoding cases, and validates the parsed status results. Skips if ``mcelog`` is not installed on the DUT.
 
+- ``Functional.multipathd`` — ``fuego/functional/test_multipathd.py``. Deploys the Fuego
+  multipathd test scripts and board helper, runs the four service, pidfile, and show cases, and validates the parsed status results. Skips if ``multipathd`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
