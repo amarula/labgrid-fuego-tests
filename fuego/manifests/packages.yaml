@@ -1356,3 +1356,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [benchmark, hardware]
+  benchmark_nuttx_prime_power:
+    fuego_name: Benchmark.nuttx_prime_power
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [benchmark, hardware]

@@ -875,6 +875,11 @@ Migrated tests
   stress workload.
 
 
+- ``Benchmark.nuttx_prime_power`` —
+  ``fuego/benchmark/test_nuttx_prime_power.py``. Skips because it requires
+  NuttX/Spresense board tooling and kernel build support.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
