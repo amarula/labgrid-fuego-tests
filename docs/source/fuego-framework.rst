@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.net-tools`` — ``fuego/functional/test_net_tools.py``. Runs the
+  Fuego net-tools command checks (``arp``, ``hostname``, ``ifconfig``,
+  ``ipmaddr``, ``iptunnel``, ``netstat``, and ``route``) and validates the
+  seven results. On Voyager ``arp``, ``ipmaddr``, and ``iptunnel`` are
+  missing, so those three cases fail while the other four pass.
 - ``Functional.iputils`` — ``fuego/functional/test_iputils.py``. Runs the six
   Fuego IPv6 route, ``traceroute6``, ``clockdiff``, ``ping``, and
   ``tracepath`` checks and validates the parsed results. The test requires
