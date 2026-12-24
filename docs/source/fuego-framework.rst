@@ -394,6 +394,11 @@ Migrated tests
   the DUT. It aggregates the per-thread interval metrics and evaluates the
   migrated Fuego reference thresholds (each ``<= 50000``). Skips when
   ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.dd`` — ``fuego/benchmark/test_dd.py``. Detects the root
+  filesystem block device on the DUT, runs the Fuego 1 GB ``dd`` read with
+  ``time``, parses the elapsed ``real`` time, and evaluates the migrated Fuego
+  reference threshold (``< 60`` seconds). Skips if ``dd`` is not installed on
+  the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

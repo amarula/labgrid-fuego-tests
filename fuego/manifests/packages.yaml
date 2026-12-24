@@ -416,6 +416,14 @@ packages:
     toolchain_required: true
     tags: [benchmark, scheduler, latency, deadline]
     artifacts: [deadline_test]
+  dd:
+    fuego_name: Benchmark.dd
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [benchmark, storage]
   tiff:
     fuego_name: Functional.tiff
     category: functional
