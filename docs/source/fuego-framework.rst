@@ -925,6 +925,10 @@ Migrated tests
   Skips because it requires Raspberry Pi kernel build and installation support.
 
 
+- ``Functional.reboot`` — ``fuego/functional/test_reboot.py``. Skips because
+  reboot testing requires board reboot and power-control support.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
