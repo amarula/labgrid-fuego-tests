@@ -5,6 +5,7 @@ import pytest
 
 from fuego.helpers.target import (
     TARGET_DATA_DIR_ENV,
+    resolve_baseline_dir,
     resolve_target_data_dir,
 )
 
@@ -74,3 +75,12 @@ def test_target_data_dir_falls_back_to_tmp(
     runner = _FakeRemoteRunner("", writable={"/tmp"})
 
     assert resolve_target_data_dir(runner) == "/tmp"
+
+
+def test_baseline_dir_follows_target_data_dir(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv(TARGET_DATA_DIR_ENV, "/data")
+    runner = _FakeRemoteRunner("", writable={"/data"})
+
+    assert resolve_baseline_dir(runner) == "/data/fuego-baselines"

@@ -106,7 +106,11 @@ Helpers
   data. Set ``FUEGO_TARGET_DATA_DIR`` to an existing writable DUT directory to
   override discovery; otherwise writable non-pseudo filesystem mount points
   (preferring ``/data``, ``/mnt``, ``/media``) are tried before ``/var/tmp``
-  and ``/tmp``.
+  and ``/tmp``. ``resolve_baseline_dir()`` returns the persistent
+  ``fuego-baselines`` subdirectory under that data directory.
+- ``baselines.py`` provides persistent DUT baseline helpers
+  (``write_baseline()``, ``read_baseline()``, ``format_diff()``, and
+  ``check_ok_output()``) used by the stateful snapshot tests.
 
 Pytest fixtures
 ---------------

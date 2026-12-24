@@ -8,6 +8,7 @@ import shlex
 from fuego.helpers.run import RemoteRunner
 
 TARGET_DATA_DIR_ENV = "FUEGO_TARGET_DATA_DIR"
+BASELINE_DIR_NAME = "fuego-baselines"
 
 _PSEUDO_FILESYSTEMS = frozenset(
     {
@@ -105,3 +106,9 @@ def resolve_target_data_dir(
         if _is_writable_dir(runner, candidate):
             return candidate
     return "/tmp"
+
+
+def resolve_baseline_dir(runner: RemoteRunner) -> str:
+    """Return the persistent DUT directory used for baseline snapshots."""
+    data_dir = resolve_target_data_dir(runner)
+    return f"{data_dir.rstrip('/')}/{BASELINE_DIR_NAME}"
