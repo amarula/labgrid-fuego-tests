@@ -483,6 +483,12 @@ Migrated tests
   curl command tests (downloads, range request, verbose, version, speed-limit
   and quiet options) on the DUT and validates the six status results. Skips
   if ``curl`` is not installed on the DUT.
+- ``Benchmark.fio`` — ``fuego/benchmark/test_fio.py``. Uses the pinned
+  upstream fio 3.43 source, cross-compiles ``fio`` with the SDK toolchain,
+  stages the SDK ``libaio.so.1`` runtime library, and runs the migrated
+  ``ssd-test.fio`` and ``fsx.fio`` profiles in a configurable disk-backed DUT
+  directory. It parses the six bandwidth metrics and evaluates the migrated
+  Fuego criteria. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

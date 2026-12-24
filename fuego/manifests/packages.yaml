@@ -612,6 +612,17 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, network]
+  fio:
+    fuego_name: Benchmark.fio
+    category: benchmark
+    upstream: https://github.com/axboe/fio
+    version: "3.43"
+    url: https://github.com/axboe/fio/archive/refs/tags/fio-3.43.tar.gz
+    sha256: efa49b3f36eda9adf29294f27a87d7e457747d676cd0f73996d6365357832cfe
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, storage, filesystem]
+    artifacts: [fio]
   tiff:
     fuego_name: Functional.tiff
     category: functional
