@@ -503,6 +503,11 @@ Migrated tests
   (``capturetest``/``selpolltest`` run until signalled). It validates the
   seven ``TEST-N OK/FAILED`` results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Functional.busybox`` — ``fuego/functional/test_busybox.py``. Deploys the
+  Fuego busybox test scripts and data assets, generates the Fuego skiplist
+  from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
+  the wget fixture locally, and validates the busybox command test statuses.
+  Skips if ``busybox`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

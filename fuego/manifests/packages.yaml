@@ -655,6 +655,14 @@ packages:
       - testprogs/reactivatetest
       - testprogs/selpolltest
       - testprogs/valgrindtest
+  busybox:
+    fuego_name: Functional.busybox
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, busybox, utilities]
   tiff:
     fuego_name: Functional.tiff
     category: functional
