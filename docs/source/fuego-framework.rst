@@ -620,6 +620,15 @@ Migrated tests
   Fuego acpid script, tests, data, and board helper, runs the help, logfile,
   ps, reload, and socketfile cases, and validates the parsed results. Skips if
   ``acpid`` is not installed on the DUT.
+- ``Functional.fuse`` — ``fuego/functional/test_fuse.py``. Uses upstream
+  libfuse 2.9.9, the last 2.x release with the Fuego example filesystems
+  (``hello``, ``fioc``, ``fsel``), applies the three Fuego build patches plus
+  a closefrom portability patch for newer glibc, and cross-compiles the
+  library, examples, and ``fusermount``. It deploys the
+  built library in a writable temporary directory with ``LD_LIBRARY_PATH``
+  rather than installing into ``/usr/lib``, runs the seven TAP cases, cleans
+  up any remaining mounts, and skips if ``/dev/fuse`` or the archive/mount
+  tools are unavailable. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.imagemagick`` — ``fuego/functional/test_imagemagick.py``.
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
