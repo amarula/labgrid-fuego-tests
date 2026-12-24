@@ -1524,3 +1524,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, large-suite]
+  functional_fsfuzz:
+    fuego_name: Functional.fsfuzz
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, incomplete]

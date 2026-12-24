@@ -969,6 +969,10 @@ Migrated tests
   unavailable.
 
 
+- ``Functional.fsfuzz`` — ``fuego/functional/test_fsfuzz.py``. Skips because
+  the upstream Fuego test definition is incomplete.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
