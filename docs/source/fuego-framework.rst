@@ -955,6 +955,10 @@ Migrated tests
   root clock-setting permission and host time synchronization.
 
 
+- ``Functional.LTP_one_test`` — ``fuego/functional/test_ltp_one_test.py``.
+  Skips because it requires a prebuilt LTP target tree and selected LTP test.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

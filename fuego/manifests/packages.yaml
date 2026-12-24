@@ -1500,3 +1500,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, time]
+  functional_ltp_one_test:
+    fuego_name: Functional.LTP_one_test
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, large-suite]
