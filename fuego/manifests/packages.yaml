@@ -733,6 +733,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, kmod]
+  module_init_tools:
+    fuego_name: Functional.module_init_tools
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, kernel, modules]
   iptables:
     fuego_name: Functional.iptables
     category: functional

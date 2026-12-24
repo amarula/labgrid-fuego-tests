@@ -549,6 +549,12 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.module_init_tools`` —
+  ``fuego/functional/test_module_init_tools.py``. Deploys the Fuego
+  module-init-tools scripts and board helper, migrates the ``default``
+  (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
+  ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
+  module tools are missing or the selected module is not available on the DUT.
 - ``Functional.iptables`` — ``fuego/functional/test_iptables.py``. Runs the
   nine Fuego iptables filter, mangle, raw, chain, and save checks on the DUT,
   validating the parsed results. Rules are saved before the run and restored
