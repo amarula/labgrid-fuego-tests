@@ -17,4 +17,13 @@
 #     toolchain_required: true
 #     expected_arch: aarch64
 #     tags: [functional]
-packages: {}
+packages:
+  bc:
+    fuego_name: Functional.bc
+    category: functional
+    upstream: https://ftp.gnu.org/gnu/bc/
+    version: "1.08.2"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, example]
+    fuego_package_version: "0.6"

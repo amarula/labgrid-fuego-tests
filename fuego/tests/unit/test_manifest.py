@@ -118,4 +118,8 @@ def test_empty_manifest(tmp_path: Path) -> None:
 
 def test_default_manifest_is_valid() -> None:
     manifest = Path(__file__).resolve().parents[2] / "manifests" / "packages.yaml"
-    assert load_manifest(manifest) == {}
+    packages = load_manifest(manifest)
+    assert "bc" in packages
+    assert packages["bc"].fuego_name == "Functional.bc"
+    assert packages["bc"].build_system == "none"
+    assert packages["bc"].toolchain_required is False

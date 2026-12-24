@@ -21,7 +21,10 @@ Layout
     │   ├── run.py              # execute commands on the DUT
     │   ├── parser.py           # metric/log parsing
     │   └── criteria.py         # Fuego criteria evaluation
-    ├── data/patches/           # patches still required for latest versions
+    ├── tools/
+    │   └── inventory.py        # scan and classify fuego-core tests
+    ├── functional/             # migrated Functional tests
+    ├── data/                   # patches and migrated test data
     └── tests/unit/             # framework unit tests
 
 Toolchain environment
@@ -115,6 +118,14 @@ criteria, patches, specs, and manifest migration status:
 
 Formats: ``summary``, ``yaml``, ``json``, or ``markdown``. Use ``--output`` to
 write the report to a file.
+
+Migrated tests
+--------------
+
+- ``Functional.bc`` — ``fuego/functional/test_bc.py``. Runs all Fuego specs
+  (``default``, ``bc-add``, ``bc-mult``, ``bc-by2``), deploys the device script
+  and verifies ``OK``/``FAIL`` output. Skips if ``bc`` is not installed on the
+  DUT.
 
 Running framework tests
 -----------------------

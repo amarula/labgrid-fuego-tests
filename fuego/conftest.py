@@ -23,18 +23,51 @@ DEFAULT_MANIFEST = Path(__file__).parent / "manifests" / "packages.yaml"
 
 
 @pytest.fixture(scope="session")
-def fuego_command(target: Target) -> CommandProtocol:
+def fuego_place() -> str:
+    """Return the Labgrid place used for Fuego tests."""
+    place = os.environ.get("FUEGO_PLACE") or os.environ.get("labgridPlace")
+    if not place:
+        pytest.skip("Set FUEGO_PLACE or labgridPlace to run Fuego tests against a DUT")
+    return place
+
+
+@pytest.fixture(scope="session")
+def fuego_resource_lock(fuego_place: str):
+    """Acquire and release the configured Labgrid place for the session."""
+    from common.com_helpers.manager_resource_helpers import labgrid_acquire_release
+
+    coordinator = os.environ.get("labgridCoordinatorHost") or os.environ.get("LG_COORDINATOR")
+    if coordinator:
+        os.environ.setdefault("labgridCoordinatorHost", coordinator)
+    os.environ.setdefault("labgridPlace", fuego_place)
+    with labgrid_acquire_release(fuego_place):
+        yield
+
+
+@pytest.fixture(scope="session")
+def fuego_command(fuego_resource_lock: None, target: Target) -> CommandProtocol:
     """Return a CommandProtocol for the DUT.
 
     The Labgrid driver can be overridden with ``FUEGO_COMMAND_DRIVER`` (default:
-    ``ShellDriver``). ``FUEGO_COMMAND_PROTOCOL_NAME`` selects a named
-    CommandProtocol driver if needed.
+    ``ShellDriver``). ``FUEGO_COMMAND_DRIVER_NAME`` selects a named driver and
+    ``FUEGO_COMMAND_PROTOCOL_NAME`` selects a named CommandProtocol driver.
     """
     from common.com_helpers.driver_helpers import get_command_protocol
 
     driver_name = os.environ.get("FUEGO_COMMAND_DRIVER", "ShellDriver")
+    driver_filter = os.environ.get("FUEGO_COMMAND_DRIVER_NAME")
     protocol_name = os.environ.get("FUEGO_COMMAND_PROTOCOL_NAME")
-    return get_command_protocol(target, driver_name, protocol_name=protocol_name)
+    if not driver_filter:
+        return get_command_protocol(target, driver_name, protocol_name=protocol_name)
+
+    driver = target.get_driver(driver_name, name=driver_filter)
+    target.activate(driver)
+    protocol_name = protocol_name or driver_filter
+    command = target.get_driver("CommandProtocol", name=protocol_name)
+    if not hasattr(command, "run"):
+        msg = f"{driver_name} CommandProtocol does not provide 'run'"
+        raise RuntimeError(msg)
+    return command
 
 
 @pytest.fixture(scope="session")
