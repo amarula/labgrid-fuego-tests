@@ -512,6 +512,12 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.filesystem_compare`` —
+  ``fuego/functional/test_filesystem_compare.py``. Migrates the
+  ``save_baseline`` and ``default`` modes on the DUT. It stores the
+  ``ls -l /bin`` baseline persistently under ``fuego-baselines`` in the
+  configurable DUT data directory, fails when the baseline is missing, and
+  compares subsequent snapshots against it.
 - ``Functional.check_mounts`` — ``fuego/functional/test_check_mounts.py``.
   Migrates the default and ``save_baseline`` modes on the DUT. Snapshots
   from ``mount`` are stored persistently under ``fuego-baselines`` in the

@@ -671,6 +671,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, filesystem, baseline]
+  filesystem_compare:
+    fuego_name: Functional.filesystem_compare
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, filesystem, baseline]
   # 4.1.6 is the last upstream release that ships the full legacy util/ set.
   giflib:
     fuego_name: Functional.giflib
