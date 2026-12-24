@@ -464,6 +464,10 @@ Migrated tests
   ``file`` command test scripts, runs the help and bash-script detection
   checks on the DUT, and validates the parsed status results. Skips if
   ``file`` is not installed on the DUT.
+- ``Functional.ltrace`` — ``fuego/functional/test_ltrace.py``. Deploys the
+  Fuego ltrace test scripts, runs the count, help, output, syscall and time
+  checks on the DUT, and validates the parsed status results. Skips if
+  ``ltrace`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

@@ -588,6 +588,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, utilities]
+  ltrace:
+    fuego_name: Functional.ltrace
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, tracing]
   tiff:
     fuego_name: Functional.tiff
     category: functional
