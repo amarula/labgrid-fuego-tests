@@ -468,6 +468,11 @@ Migrated tests
   Fuego ltrace test scripts, runs the count, help, output, syscall and time
   checks on the DUT, and validates the parsed status results. Skips if
   ``ltrace`` is not installed on the DUT.
+- ``Functional.logrotate`` — ``fuego/functional/test_logrotate.py``. Deploys
+  the Fuego logrotate test scripts and data files, runs the config, help,
+  rotation, size and status checks on the DUT, and validates the parsed
+  status results. Skips if ``logrotate`` or ``date`` is not installed on the
+  DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

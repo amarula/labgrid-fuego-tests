@@ -596,6 +596,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, tracing]
+  logrotate:
+    fuego_name: Functional.logrotate
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, logrotate]
   tiff:
     fuego_name: Functional.tiff
     category: functional

@@ -1,0 +1,9 @@
+/var/log/testlog {
+        create 600 root root
+        maxsize 50k
+        ifempty
+        weekly
+        nocompress
+        missingok
+        rotate 1
+}
