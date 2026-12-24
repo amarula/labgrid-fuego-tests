@@ -313,6 +313,11 @@ Migrated tests
   ``shlibsign --help`` usage check on the DUT and validates the migrated
   ``nss`` test-case status. Skips if ``shlibsign`` is not installed on the
   DUT.
+- ``Functional.linus_stress`` — ``fuego/functional/test_linus_stress.py``.
+  Builds the pinned Fuego linus_stress source with the shared ``build_make``
+  recipe, sets and restores the dirty-ratio sysctls on the DUT as the Fuego
+  script does, runs the mmap stress test, and rejects reported chunk
+  corruption. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

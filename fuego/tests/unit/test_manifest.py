@@ -306,6 +306,13 @@ def test_default_manifest_is_valid() -> None:
     assert stress.metadata["artifacts"] == ["src/stress"]
     assert packages["nss"].fuego_name == "Functional.nss"
     assert packages["nss"].build_system == "none"
+    linus_stress = packages["linus_stress"]
+    assert linus_stress.fuego_name == "Functional.linus_stress"
+    assert linus_stress.version == "1"
+    assert linus_stress.sha256 == (
+        "7c0d3137fc55582b40e3d6e42f37bf375f276f6e7eb4e83a5b367d087dc1a566"
+    )
+    assert linus_stress.metadata["artifacts"] == ["linus_stress"]
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"

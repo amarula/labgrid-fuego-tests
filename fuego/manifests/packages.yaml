@@ -258,6 +258,17 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional]
+  linus_stress:
+    fuego_name: Functional.linus_stress
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.linus_stress/linus_stress.tar.gz
+    sha256: 7c0d3137fc55582b40e3d6e42f37bf375f276f6e7eb4e83a5b367d087dc1a566
+    build_system: make
+    toolchain_required: true
+    tags: [functional, memory]
+    artifacts: [linus_stress]
   nbench_byte:
     fuego_name: Benchmark.nbench_byte
     category: benchmark
