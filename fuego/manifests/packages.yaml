@@ -269,6 +269,20 @@ packages:
     toolchain_required: true
     tags: [functional, memory]
     artifacts: [linus_stress]
+  tiobench:
+    fuego_name: Benchmark.tiobench
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "0.3.3"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.tiobench/tiobench-0.3.3.tar.gz
+    sha256: 8ad011059a35ac70cdb5e3d3999ceee44a8e8e9078926844b0685b7ea9db2bcc
+    build_system: make
+    patches:
+      - path: tiobench-fix-conflicting-types.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, io]
+    artifacts: [tiotest]
   nbench_byte:
     fuego_name: Benchmark.nbench_byte
     category: benchmark

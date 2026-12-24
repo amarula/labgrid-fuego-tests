@@ -1,0 +1,17 @@
+# Automatically generated on fuego by thresholds.awk based on [613, 801] build range
+[Read.Sequential|ge]
+0
+[Read.Sequential_Random|ge]
+0
+[Read.Synchronous|ge]
+0
+[Read.Synchronous_Random|ge]
+0
+[Write.Sequential|ge]
+0
+[Write.Sequential_Random|ge]
+0
+[Write.Synchronous|ge]
+0
+[Write.Synchronous_Random|ge]
+0

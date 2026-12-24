@@ -318,6 +318,12 @@ Migrated tests
   recipe, sets and restores the dirty-ratio sysctls on the DUT as the Fuego
   script does, runs the mmap stress test, and rejects reported chunk
   corruption. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.tiobench`` — ``fuego/benchmark/test_tiobench.py``. Uses the
+  pinned Fuego tiobench 0.3.3 source, applies the Fuego conflicting-types
+  patch, builds ``tiotest`` with the shared ``build_custom`` recipe and
+  ``-std=gnu89``, runs the ``-S`` and ``-W`` workloads in a temporary DUT
+  directory, parses the eight rates, and evaluates the migrated Fuego
+  reference thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

@@ -313,6 +313,15 @@ def test_default_manifest_is_valid() -> None:
         "7c0d3137fc55582b40e3d6e42f37bf375f276f6e7eb4e83a5b367d087dc1a566"
     )
     assert linus_stress.metadata["artifacts"] == ["linus_stress"]
+    tiobench = packages["tiobench"]
+    assert tiobench.fuego_name == "Benchmark.tiobench"
+    assert tiobench.version == "0.3.3"
+    assert tiobench.sha256 == (
+        "8ad011059a35ac70cdb5e3d3999ceee44a8e8e9078926844b0685b7ea9db2bcc"
+    )
+    assert tiobench.patches == (
+        PatchSpec("tiobench-fix-conflicting-types.patch", 1),
+    )
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"
