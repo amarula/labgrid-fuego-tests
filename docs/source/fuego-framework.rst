@@ -908,6 +908,10 @@ Migrated tests
   missing.
 
 
+- ``Functional.ipmi`` — ``fuego/functional/test_ipmi.py``. Checks for openipmi-
+  helper and skips when IPMI hardware support is unavailable.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

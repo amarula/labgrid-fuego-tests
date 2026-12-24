@@ -1412,3 +1412,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, bluetooth]
+  functional_ipmi:
+    fuego_name: Functional.ipmi
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, ipmi]
