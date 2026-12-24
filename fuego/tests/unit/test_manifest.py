@@ -214,3 +214,15 @@ def test_default_manifest_is_valid() -> None:
     )
     assert whetstone.url == "https://netlib.org/benchmark/whetstone.c"
     assert whetstone.metadata["source_file"] == "whetstone.c"
+
+    jpeg = packages["jpeg"]
+    assert jpeg.fuego_name == "Functional.jpeg"
+    assert jpeg.category == "functional"
+    assert jpeg.version == "10"
+    assert jpeg.build_system == "autotools"
+    assert jpeg.toolchain_required is True
+    assert jpeg.sha256 == (
+        "8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5"
+    )
+    assert jpeg.url == "https://www.ijg.org/files/jpegsrc.v10.tar.gz"
+    assert "testorig.jpg" in jpeg.metadata["test_files"]

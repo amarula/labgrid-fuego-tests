@@ -175,6 +175,13 @@ Migrated tests
   ``min_pass: 1``). On fast CPUs where the 1-second timer reports
   ``Insufficient duration``, it retries with larger LOOPS values and records
   the auto-scaling. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.jpeg`` — ``fuego/functional/test_jpeg.py``. Uses the pinned
+  upstream IJG JPEG 10 source, cross-compiles ``cjpeg``, ``djpeg`` and
+  ``jpegtran`` with the SDK toolchain, and deploys them with the upstream test
+  images and the migrated device test script. It runs the 12 Fuego
+  encode/decode/transform and ``cmp`` test cases and evaluates the migrated
+  Fuego criteria (``default`` with ``min_pass: 12``). Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

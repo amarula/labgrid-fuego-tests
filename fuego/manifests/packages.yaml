@@ -97,3 +97,20 @@ packages:
     tags: [benchmark, cpu, numerical]
     fuego_package_version: "1"
     source_file: whetstone.c
+  jpeg:
+    fuego_name: Functional.jpeg
+    category: functional
+    upstream: https://www.ijg.org/
+    version: "10"
+    url: https://www.ijg.org/files/jpegsrc.v10.tar.gz
+    sha256: 8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, image, jpeg]
+    test_files:
+      - testorig.jpg
+      - testimg.ppm
+      - testimg.bmp
+      - testimg.jpg
+      - testprog.jpg
+      - testimgp.jpg
