@@ -717,6 +717,17 @@ packages:
       - util/raw2gif
       - util/rgb2gif
       - util/text2gif
+  iperf:
+    fuego_name: Benchmark.iperf
+    category: benchmark
+    upstream: https://sourceforge.net/projects/iperf2/
+    version: "2.2.2"
+    url: https://downloads.sourceforge.net/project/iperf2/iperf-2.2.2.tar.gz
+    sha256: 4008e1dc7cdeb68605747e11e954a5b25f4646ab6d71207d979acec5de7d385a
+    build_system: custom
+    toolchain_required: true
+    tags: [benchmark, network, throughput]
+    artifacts: [src/iperf]
   iperf3:
     fuego_name: Benchmark.iperf3
     category: benchmark

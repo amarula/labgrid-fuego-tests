@@ -533,6 +533,12 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Benchmark.iperf`` — ``fuego/benchmark/test_iperf.py``. Uses the pinned
+  upstream iperf 2.2.2 source, builds iperf for both the DUT and test host,
+  runs the migrated unidirectional and bidirectional TCP tests against the
+  host peer, and evaluates the migrated ``reference.log`` thresholds. The
+  host address can be overridden with ``FUEGO_HOST_IP``. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.iperf3`` — ``fuego/benchmark/test_iperf3.py``. Uses the pinned
   upstream iperf 3.22.2 source, builds iperf3 for both the DUT and test host,
   runs the migrated default, zerocopy, and UDP specs against the host peer,

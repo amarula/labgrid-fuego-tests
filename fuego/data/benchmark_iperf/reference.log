@@ -1,0 +1,8 @@
+# Automatically generated on fuego host by thresholds.awk based on
+# 25 results of 0\.18\.04\. firmware regexp crossed with [880, 905] build range
+[tcp.bi_rx|ge]
+1
+[tcp.bi_tx|ge]
+1
+[tcp.tx|ge]
+1
