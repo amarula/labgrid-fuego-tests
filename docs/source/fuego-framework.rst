@@ -555,6 +555,10 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.dovecot`` — ``fuego/functional/test_dovecot.py``. Deploys the
+  Fuego dovecot script, tests, and board helper, runs the listen, logfile,
+  pidfile, and ps cases, and validates the parsed results. Skips if
+  ``dovecot`` is not installed on the DUT.
 - ``Functional.cryptsetup`` — ``fuego/functional/test_cryptsetup.py``.
   Deploys the Fuego cryptsetup script and tests, runs the help and create
   cases, and validates the parsed results. Skips if ``cryptsetup`` or
