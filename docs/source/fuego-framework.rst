@@ -508,6 +508,16 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Benchmark.Interbench`` — ``fuego/benchmark/test_interbench.py``. Uses the
+  pinned upstream interbench v0.31 source, applies the migrated Fuego source
+  patch and a Makefile fix for the cross link, builds ``interbench`` with the
+  shared ``build_custom`` recipe, and runs the Fuego ``default``
+  ``-L 1`` workload in a configurable disk-backed DUT directory (see
+  ``resolve_target_data_dir()``). It parses the 26 group/load maximum
+  latencies and evaluates the migrated Fuego ``reference.log`` thresholds.
+  The optional ``FUEGO_INTERBENCH_RAM_KB`` environment variable passes ``-M``
+  to limit the simulated RAM file size on targets with small disks. Skips
+  when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.IOzone`` — ``fuego/benchmark/test_iozone.py``. Uses the pinned
   upstream IOzone 3.511 source, builds ``iozone``, ``fileop``, and
   ``pit_server`` with the SDK toolchain (selecting the makefile architecture

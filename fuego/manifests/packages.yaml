@@ -663,6 +663,22 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, busybox, utilities]
+  interbench:
+    fuego_name: Benchmark.Interbench
+    category: benchmark
+    upstream: https://github.com/ckolivas/interbench
+    version: "0.31"
+    url: https://github.com/ckolivas/interbench/archive/refs/tags/v0.31.tar.gz
+    sha256: eb838f89a95ba0bffde06c86f6bda565ef234e6165ab86df4e187933ac779151
+    build_system: make
+    patches:
+      - path: interbench.c.patch
+        strip: 0
+      - path: interbench-makefile.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, scheduling, interactivity]
+    artifacts: [interbench]
   iozone:
     fuego_name: Benchmark.IOzone
     category: benchmark
