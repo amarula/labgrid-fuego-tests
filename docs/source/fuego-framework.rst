@@ -508,6 +508,14 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.lwip`` — ``fuego/functional/test_lwip.py``. Uses the pinned
+  upstream lwIP 2.2.1 source, builds the static lwIP stack with the migrated
+  functional test applications (``httpd_test``, ``tftpd_test``,
+  ``mdns_test``, ``snmp_test``, ``sntp_test``) through a CMake project and
+  the SDK toolchain, and deploys them with the adapted test script and TFTP
+  fixture. It validates the seven ``TEST-N OK/FAIL`` results. The test skips
+  if the DUT lacks ``/dev/net/tun``, ``/sbin/ifconfig``, ``wget`` or
+  ``tftp``. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.Interbench`` — ``fuego/benchmark/test_interbench.py``. Uses the
   pinned upstream interbench v0.31 source, applies the migrated Fuego source
   patch and a Makefile fix for the cross link, builds ``interbench`` with the

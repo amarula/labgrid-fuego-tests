@@ -1,0 +1,3 @@
+# Fixture file served by the lwIP TFTP server test.
+all:
+	@true
