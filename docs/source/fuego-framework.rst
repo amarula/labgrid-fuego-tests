@@ -274,6 +274,14 @@ Migrated tests
   ``build_custom`` recipe and SDK toolchain, runs the benchmark on the DUT,
   parses ``MFLOPS measured``, and evaluates the migrated Fuego reference
   threshold (``himeno >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.croco`` — ``fuego/functional/test_croco.py``. Uses the pinned
+  upstream libcroco 0.6.13 source, builds it with the shared
+  ``build_autotools`` recipe, stages ``csslint-0.6``, the ``test0``-``test6``
+  binaries, libcroco shared library, and upstream CSS inputs, and runs the 10
+  Fuego parser/csslint cases. It evaluates the migrated Fuego criteria
+  (``default`` with ``min_pass: 10``). The SDK sysroot must provide glib-2.0
+  and libxml-2.0 development files. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 
 Running framework tests
 -----------------------

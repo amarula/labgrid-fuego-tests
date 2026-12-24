@@ -1,0 +1,9 @@
+{
+    "schema_version": "1.0",
+    "criteria": [
+        {
+            "tguid": "default",
+            "min_pass": 10
+        }
+    ]
+}

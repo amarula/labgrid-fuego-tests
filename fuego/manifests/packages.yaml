@@ -168,3 +168,23 @@ packages:
     toolchain_required: true
     tags: [benchmark, cpu, numerical]
     artifacts: [bmt]
+  croco:
+    fuego_name: Functional.croco
+    category: functional
+    upstream: https://download.gnome.org/sources/libcroco/
+    version: "0.6.13"
+    url: https://download.gnome.org/sources/libcroco/0.6/libcroco-0.6.13.tar.xz
+    sha256: 767ec234ae7aa684695b3a735548224888132e063f92db585759b422570621d4
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, css, xml]
+    artifacts:
+      - csslint/.libs/csslint-0.6
+      - tests/.libs/test0
+      - tests/.libs/test1
+      - tests/.libs/test2
+      - tests/.libs/test3
+      - tests/.libs/test4
+      - tests/.libs/test5
+      - tests/.libs/test6
+      - src/.libs/libcroco-0.6.so.3

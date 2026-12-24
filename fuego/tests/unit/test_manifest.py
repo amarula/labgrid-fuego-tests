@@ -262,3 +262,11 @@ def test_default_manifest_is_valid() -> None:
         "4ab68b6d982dfbd192a68ef4c603edb1504f2c49f9b19d2cf8ef16e7fba5c5fa"
     )
     assert himeno.metadata["artifacts"] == ["bmt"]
+    croco = packages["croco"]
+    assert croco.fuego_name == "Functional.croco"
+    assert croco.version == "0.6.13"
+    assert croco.build_system == "autotools"
+    assert croco.sha256 == (
+        "767ec234ae7aa684695b3a735548224888132e063f92db585759b422570621d4"
+    )
+    assert "src/.libs/libcroco-0.6.so.3" in croco.metadata["artifacts"]
