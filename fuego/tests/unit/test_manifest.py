@@ -297,6 +297,13 @@ def test_default_manifest_is_valid() -> None:
         "77286029d6348f3d9b3f04eae1feadb5ad1ad07b9f688f4d9f002960862467f2"
     )
     assert ebizzy.metadata["artifacts"] == ["ebizzy"]
+    stress = packages["stress"]
+    assert stress.fuego_name == "Functional.stress"
+    assert stress.version == "1.0.4"
+    assert stress.sha256 == (
+        "4e67b827a82e13b3d5f6ccd451d6d8bb1a12fa14c6865d1388c6eb69a7d67d22"
+    )
+    assert stress.metadata["artifacts"] == ["src/stress"]
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"

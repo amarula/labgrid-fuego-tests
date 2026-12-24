@@ -304,6 +304,11 @@ Migrated tests
   recipe, runs the Fuego default spec on the DUT, parses the records/s
   result, and evaluates the migrated Fuego reference threshold
   (``ebizzy >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.stress`` — ``fuego/functional/test_stress.py``. Uses the pinned
+  Fuego stress 1.0.4 source, builds ``src/stress`` with the shared
+  ``build_autotools`` recipe, runs the Fuego default stress workload on the
+  DUT, and checks the ``successful run completed in`` processing marker.
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

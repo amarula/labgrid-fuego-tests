@@ -239,6 +239,17 @@ packages:
     toolchain_required: true
     tags: [benchmark, cpu, memory]
     artifacts: [ebizzy]
+  stress:
+    fuego_name: Functional.stress
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.0.4"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.stress/stress-1.0.4.tar.gz
+    sha256: 4e67b827a82e13b3d5f6ccd451d6d8bb1a12fa14c6865d1388c6eb69a7d67d22
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, stress]
+    artifacts: [src/stress]
   nbench_byte:
     fuego_name: Benchmark.nbench_byte
     category: benchmark
