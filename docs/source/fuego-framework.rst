@@ -950,6 +950,11 @@ Migrated tests
   because it requires a serial transmit peer and board serial configuration.
 
 
+- ``Functional.sync_time_from_host`` —
+  ``fuego/functional/test_sync_time_from_host.py``. Skips because it requires
+  root clock-setting permission and host time synchronization.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

@@ -1492,3 +1492,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, serial]
+  functional_sync_time_from_host:
+    fuego_name: Functional.sync_time_from_host
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, time]
