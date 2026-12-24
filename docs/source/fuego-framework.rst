@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.bgpd`` — ``fuego/functional/test_bgpd.py``. Deploys the Fuego
+  bgpd script, tests, data, and board helper, applies configurable interface
+  and router values (``FUEGO_BGPD_IFETH``, ``FUEGO_BGPD_ROUTER``, and
+  ``FUEGO_BGPD_ROUTER_ID``), runs the logfile, pidfile, ps, and syslog cases,
+  and validates the parsed results. Skips if ``bgpd`` or ``zebra`` is missing.
 - ``Functional.at`` — ``fuego/functional/test_at.py``. Deploys the Fuego at
   daemon script, tests, data, and board helper, runs the ten allow/deny,
   atq, atrm, job, pidfile, ps, and syslog cases, and validates the parsed

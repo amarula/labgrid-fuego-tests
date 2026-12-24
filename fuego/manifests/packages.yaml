@@ -1005,6 +1005,14 @@ packages:
       - tools/tiffsplit
       - tools/tiffcp
       - tools/tiffcrop
+  bgpd:
+    fuego_name: Functional.bgpd
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.00"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, routing, bgpd]
   at:
     fuego_name: Functional.at
     category: functional
