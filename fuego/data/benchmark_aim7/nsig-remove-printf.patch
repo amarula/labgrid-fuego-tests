@@ -1,0 +1,12 @@
+diff -u a/lib/tst_sig.c b/lib/tst_sig.c
+--- a/lib/tst_sig.c	2004-10-20 17:31:33.000000000 -0600
++++ b/lib/tst_sig.c	2022-04-12 17:03:37.329717722 -0600
+@@ -111,7 +111,7 @@ tst_sig(int fork_flag, void (*handler)()
+ 	*/
+ 	if ( NSIG > 31 ) { 
+ 		tstsig = 31;
+-		printf ("NSIG is %d\n", NSIG );
++		/* printf ("NSIG is %d\n", NSIG ); */
+ 	} else {
+ 		tstsig = NSIG;
+ 	}

@@ -642,6 +642,14 @@ Migrated tests
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
   ImageMagick programs is missing; they are absent on Voyager.
+- ``Benchmark.aim7`` — ``fuego/benchmark/test_aim7.py``. Uses the pinned
+  Fuego AIM7 7.0.1.13 source, applies the migrated NSIG printf patch, builds
+  ``reaim`` with ``-fcommon`` and libaio, stages the SDK ``libaio.so.1``
+  runtime library, and runs the ``workfile.short`` and
+  ``workfile.all_utime`` workloads in a temporary directory under the
+  configurable DUT data directory. It parses both ``Max Jobs per Minute``
+  results and evaluates the migrated ``short`` and ``utime`` reference
+  thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.dbench3`` — ``fuego/benchmark/test_dbench3.py``. Applies the
   migrated startup-semaphore patch, cross-compiles dbench, and runs the
   migrated specs. The ``default`` and ``testdir`` specs use a temporary

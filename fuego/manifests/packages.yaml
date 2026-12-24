@@ -784,6 +784,22 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  aim7:
+    fuego_name: Benchmark.aim7
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "7.0.1.13"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.aim7/osdl-aim-7.0.1.13.tar.gz
+    sha256: 52d87bcb19fef6360d2e36274c2b5fe512e8427550eae04c5fa897ee77d34273
+    build_system: custom
+    patches:
+      - path: nsig-remove-printf.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, cpu, performance, aim7]
+    artifacts:
+      - reaim
+      - libaio.so.1
   dbench3:
     fuego_name: Benchmark.dbench3
     category: benchmark
