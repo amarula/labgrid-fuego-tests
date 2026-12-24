@@ -324,6 +324,13 @@ def test_default_manifest_is_valid() -> None:
     )
     assert packages["brctl"].fuego_name == "Functional.brctl"
     assert packages["brctl"].build_system == "none"
+    ipv6connect = packages["ipv6connect"]
+    assert ipv6connect.fuego_name == "Functional.ipv6connect"
+    assert ipv6connect.version == "1"
+    assert ipv6connect.sha256 == (
+        "253e7b16b2f260cb067cf50a243a0137277fa5db2105f268af82ec5e208ec407"
+    )
+    assert ipv6connect.metadata["artifacts"] == ["ipv6connect"]
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"

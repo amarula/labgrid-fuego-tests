@@ -277,6 +277,17 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, network]
+  ipv6connect:
+    fuego_name: Functional.ipv6connect
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.ipv6connect/ipv6connect.tar.gz
+    sha256: 253e7b16b2f260cb067cf50a243a0137277fa5db2105f268af82ec5e208ec407
+    build_system: make
+    toolchain_required: true
+    tags: [functional, network, ipv6]
+    artifacts: [ipv6connect]
   tiobench:
     fuego_name: Benchmark.tiobench
     category: benchmark

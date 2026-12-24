@@ -328,6 +328,11 @@ Migrated tests
   brctl test scripts, runs the 6 bridge add/delete/show/set cases, and
   validates the parsed status results. Skips if ``brctl`` is not installed on
   the DUT.
+- ``Functional.ipv6connect`` — ``fuego/functional/test_ipv6connect.py``. Uses
+  the pinned Fuego ipv6connect source, builds it with the shared
+  ``build_make`` recipe, deploys it, and runs the loopback IPv4/IPv6
+  connect/accept test on the DUT. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared
