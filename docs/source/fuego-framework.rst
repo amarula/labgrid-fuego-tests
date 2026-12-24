@@ -941,6 +941,11 @@ Migrated tests
   because it requires a serial receive peer and board serial configuration.
 
 
+- ``Functional.serial_rx_from_host`` —
+  ``fuego/functional/test_serial_rx_from_host.py``. Skips because it requires
+  host and DUT serial devices and baud-rate configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
