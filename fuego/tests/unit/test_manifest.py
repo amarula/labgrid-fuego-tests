@@ -150,3 +150,15 @@ def test_default_manifest_is_valid() -> None:
     )
     assert bzip2.url == "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
     assert "sample1.bz2" in bzip2.metadata["sample_files"]
+
+    zlib = packages["zlib"]
+    assert zlib.fuego_name == "Functional.zlib"
+    assert zlib.category == "functional"
+    assert zlib.version == "1.4"
+    assert zlib.build_system == "custom"
+    assert zlib.toolchain_required is True
+    assert zlib.sha256 == (
+        "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+    )
+    assert zlib.url == "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz"
+    assert zlib.metadata["binaries"] == ["example", "minigzip"]

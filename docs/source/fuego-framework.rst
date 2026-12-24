@@ -149,6 +149,13 @@ Migrated tests
   ``TEST-N OK/FAILED`` output and evaluates the migrated Fuego criteria
   (``default`` with ``min_pass: 11``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Functional.zlib`` — ``fuego/functional/test_zlib.py``. Uses the pinned
+  upstream zlib 1.4 source, cross-compiles the ``example`` and ``minigzip``
+  binaries with the SDK toolchain, and runs the Fuego zlib checks on the DUT:
+  a ``minigzip`` compress/decompress round-trip of ``hello world`` plus the
+  zlib ``example`` self-test. It parses the result lines and reproduces the
+  Fuego ``test_processing`` checks (one ``zlib test OK`` and no
+  ``zlib test FAILED``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

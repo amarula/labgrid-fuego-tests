@@ -57,3 +57,16 @@ packages:
       - sample1.bz2
       - sample2.bz2
       - sample3.bz2
+  zlib:
+    fuego_name: Functional.zlib
+    category: functional
+    upstream: https://zlib.net/
+    version: "1.4"
+    url: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+    sha256: 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+    build_system: custom
+    toolchain_required: true
+    tags: [functional, compression]
+    binaries:
+      - example
+      - minigzip
