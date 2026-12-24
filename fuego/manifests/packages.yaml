@@ -506,6 +506,20 @@ packages:
     toolchain_required: true
     tags: [functional, storage, aio]
     artifacts: [aiostress]
+  fs_mark:
+    fuego_name: Benchmark.fs_mark
+    category: benchmark
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "3.2"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.fs_mark/fs_mark-3.2.tgz
+    sha256: ff6cdb29f55d3ea9dfd0261faeb1f65e35ea7092605cb330e77f4b1d6bebd87b
+    build_system: make
+    patches:
+      - path: fs_mark-3.2-no-static.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, storage, filesystem]
+    artifacts: [fs_mark]
   tiff:
     fuego_name: Functional.tiff
     category: functional

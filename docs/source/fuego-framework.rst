@@ -438,6 +438,13 @@ Migrated tests
   ``build_custom`` recipe and SDK libaio, stages the SDK ``libaio.so.1``
   runtime library, and runs the Fuego ``default`` 20M workload in a temporary
   DUT directory. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.fs_mark`` — ``fuego/benchmark/test_fs_mark.py``. Uses the
+  pinned Fuego fs_mark 3.2 source, applies the migrated no-static link patch,
+  builds ``fs_mark`` with the shared ``build_make`` recipe, and runs the Fuego
+  ``default`` 1000-file, 1 MB workload in a temporary DUT directory. It parses
+  the final fs_mark statistics row and evaluates the migrated Fuego
+  ``FS_Mark > 15`` files/sec criterion. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
