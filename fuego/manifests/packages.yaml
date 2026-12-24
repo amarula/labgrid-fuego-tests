@@ -459,6 +459,17 @@ packages:
     toolchain_required: true
     tags: [functional, storage, sync]
     artifacts: [synctest]
+  rmaptest:
+    fuego_name: Functional.rmaptest
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.rmaptest/rmaptest.tar.gz
+    sha256: a3fd265035751f793a6ade21a30e505de738ce70619bd81dc43f45bba0e89ea4
+    build_system: make
+    toolchain_required: true
+    tags: [functional, memory, stress]
+    artifacts: [rmap-test]
   tiff:
     fuego_name: Functional.tiff
     category: functional

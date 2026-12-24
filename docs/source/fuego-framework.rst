@@ -417,6 +417,11 @@ Migrated tests
   temporary DUT directory. It validates the migrated ``PASS : sync
   interrupted`` processing marker. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Functional.rmaptest`` — ``fuego/functional/test_rmaptest.py``. Uses the
+  pinned Fuego rmaptest source, builds ``rmap-test`` with the shared
+  ``build_make`` recipe, deploys it, and runs the Fuego ``default`` 100-task,
+  100-VMA workload in a temporary DUT directory. Skips when
+  ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
