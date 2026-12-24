@@ -663,6 +663,20 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, busybox, utilities]
+  scrashme:
+    fuego_name: Functional.scrashme
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1.0"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.scrashme/scrashme.tar.bz2
+    sha256: 4741b3195b715bd4ca0be2117a5b05de8525803c7ecb9bf507394cf5544a2780
+    build_system: make
+    patches:
+      - path: scrashme-testfix-arm64.patch
+        strip: 2
+    toolchain_required: true
+    tags: [functional, syscalls, stability]
+    artifacts: [scrashme]
   fontconfig:
     fuego_name: Functional.fontconfig
     category: functional

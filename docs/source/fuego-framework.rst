@@ -508,6 +508,11 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.scrashme`` — ``fuego/functional/test_scrashme.py``. Uses the
+  pinned Fuego scrashme 1.0 source, applies the migrated aarch64 syscall-table
+  patch, builds ``scrashme`` with the shared ``build_custom`` recipe and SDK
+  toolchain, deploys it, and runs the Fuego ``default`` random mode with 100
+  syscalls. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.fontconfig`` — ``fuego/functional/test_fontconfig.py``. Fetches
   the pinned upstream fontconfig 2.16.0 source, extracts and adapts the
   upstream test script to use the DUT ``fc-list`` and ``fc-cache`` tools, and
