@@ -293,6 +293,12 @@ Migrated tests
   ``libogg`` test uses the same Speex source and encode/decode actions as
   ``Functional.libspeex``; migrates the duplicate test with its own manifest
   entry, data, and criteria checks.
+- ``Functional.libtar`` — ``fuego/functional/test_libtar.py``. Uses the pinned
+  libtar 1.2.20 source, runs ``autoreconf``, configures with ``-std=gnu89``
+  via the shared ``build_autotools`` recipe, and deploys ``libtar`` and
+  ``libtar.so.0``. It runs the Fuego archive create/list/extract cases and
+  evaluates the migrated Fuego criteria (``default`` with ``min_pass: 3``).
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

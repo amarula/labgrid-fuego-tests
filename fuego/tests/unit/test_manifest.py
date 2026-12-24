@@ -283,6 +283,13 @@ def test_default_manifest_is_valid() -> None:
     assert libogg.version == "1.2.1"
     assert libogg.sha256 == speex.sha256
     assert libogg.metadata["tested_package"] == "speex"
+    libtar = packages["libtar"]
+    assert libtar.fuego_name == "Functional.libtar"
+    assert libtar.version == "1.2.20"
+    assert libtar.sha256 == (
+        "3152fc61cf03c82efbf99645596efdadba297eac3e85a52ae189902a072c9a16"
+    )
+    assert "lib/.libs/libtar.so.0" in libtar.metadata["artifacts"]
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"
