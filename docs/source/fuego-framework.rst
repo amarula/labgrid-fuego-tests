@@ -555,6 +555,10 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.cryptsetup`` — ``fuego/functional/test_cryptsetup.py``.
+  Deploys the Fuego cryptsetup script and tests, runs the help and create
+  cases, and validates the parsed results. Skips if ``cryptsetup`` or
+  ``expect`` is missing on the DUT; both are absent on Voyager.
 - ``Functional.bgpd`` — ``fuego/functional/test_bgpd.py``. Deploys the Fuego
   bgpd script, tests, data, and board helper, applies configurable interface
   and router values (``FUEGO_BGPD_IFETH``, ``FUEGO_BGPD_ROUTER``, and

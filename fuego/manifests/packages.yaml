@@ -1005,6 +1005,14 @@ packages:
       - tools/tiffsplit
       - tools/tiffcp
       - tools/tiffcrop
+  cryptsetup:
+    fuego_name: Functional.cryptsetup
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, storage, cryptsetup]
   bgpd:
     fuego_name: Functional.bgpd
     category: functional
