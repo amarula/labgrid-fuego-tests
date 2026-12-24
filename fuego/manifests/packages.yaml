@@ -1396,3 +1396,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, audio]
+  functional_cmt:
+    fuego_name: Functional.cmt
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, irq]

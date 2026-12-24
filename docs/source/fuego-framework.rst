@@ -899,6 +899,10 @@ Migrated tests
   when audio playback hardware or board-farm transport is unavailable.
 
 
+- ``Functional.cmt`` — ``fuego/functional/test_cmt.py``. Skips because it
+  requires Renesas CMT hardware capability.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
