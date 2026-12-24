@@ -986,25 +986,35 @@ Migrated tests
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
-After migrating ``Functional.fuse``, ``Functional.expat``,
-``Benchmark.sysbench``, and ``Benchmark.dbench3``, the remaining build tests
-are triaged as follows:
+The 25 non-build entries that are not Fuego framework self-tests are migrated
+above as documented skips or target checks: hardware/board checks (19),
+large-suite target wrappers (3), incomplete upstream placeholders (2), and the
+Apertis sanity check (1). Fuego framework meta/self-tests (38 entries covering
+batch, fuego_*, criteria/plots, reports, and other Fuego host framework
+behavior) are dropped from this migration because they test the Fuego host
+framework rather than the Labgrid/pytest DUT test path.
 
-- Ready for future work: none.
+The remaining non-migrated tests require package or dependency builds:
+
 - ``deferred/external-deps``: ``Benchmark.GLMark``, ``Benchmark.gtkperf``,
   ``Benchmark.x11perf``, ``Benchmark.blobsallad``, ``Functional.commonAPI_C++``,
   ``Functional.commonAPI_Dbus``, ``Functional.commonAPI_SomeIp``,
   ``Functional.vsomeip``, ``Functional.thrift``, ``Functional.neon``,
   ``Functional.libwebsocket``, ``Functional.pppd``, ``Functional.librsvg``,
-  ``Functional.glib2``, and ``Functional.glib``. These require unavailable
-  display/SDL/GTK2 stacks, CommonAPI/vsomeip/thrift/neon libraries, target
-  pppd/chat, or legacy library stacks that need dedicated ports.
+  ``Functional.glib2``, and ``Functional.glib``. Prefer libraries already
+  present in the SDK/target; otherwise pin and cross-build a dependency if
+  feasible or keep the test deferred.
+- ``deferred/large-suite``: ``Benchmark.kselftest_size``, ``Functional.LTP``,
+  ``Functional.kselftest``, and ``Functional.kselftest_compile_install``.
+- ``deferred/hardware``: ``Benchmark.backfire`` and ``Functional.pi_tests``,
+  which build rt-tests components and need kernel-module or realtime
+  privileges.
 - ``deferred/privileged``: ``Functional.glibc``, which modifies
   ``/etc/nsswitch.conf`` and creates users and therefore needs a writable root
   filesystem.
-- ``needs-framework/shared-source``: no remaining tests; the former shared
-  ``../OpenSSL/openssl.sh`` pair is migrated using the shared
-  ``fuego/helpers/openssl.py`` recipe pinned to OpenSSL 4.1.1.
+- ``blocked/source-unavailable``: ``Benchmark.vuls`` and
+  ``Functional.ft2demos``; ``blocked/malformed``: ``Benchmark.dbench4`` and
+  ``Functional.kernel_build``.
 
 Running framework tests
 -----------------------
