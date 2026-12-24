@@ -411,6 +411,12 @@ Migrated tests
   PAM test scripts, runs ``pam_timestamp_check -k`` on the DUT, and validates
   the parsed status result. Skips if ``pam_timestamp_check`` is not installed
   on the DUT.
+- ``Functional.synctest`` — ``fuego/functional/test_synctest.py``. Uses the
+  pinned Fuego synctest source, builds ``synctest`` with the shared
+  ``build_make`` recipe, deploys it, and runs the Fuego ``default`` spec in a
+  temporary DUT directory. It validates the migrated ``PASS : sync
+  interrupted`` processing marker. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

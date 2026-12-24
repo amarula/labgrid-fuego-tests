@@ -448,6 +448,17 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, pam, security]
+  synctest:
+    fuego_name: Functional.synctest
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Functional.synctest/synctest.tar.gz
+    sha256: 11bcc1fc63989e07290fe0bb8dacd8a65f575a4a4cb3a7ceef7341f652df301e
+    build_system: make
+    toolchain_required: true
+    tags: [functional, storage, sync]
+    artifacts: [synctest]
   tiff:
     fuego_name: Functional.tiff
     category: functional
