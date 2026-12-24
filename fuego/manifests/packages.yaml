@@ -1404,3 +1404,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, irq]
+  functional_hciattach:
+    fuego_name: Functional.hciattach
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, bluetooth]

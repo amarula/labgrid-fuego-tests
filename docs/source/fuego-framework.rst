@@ -903,6 +903,11 @@ Migrated tests
   requires Renesas CMT hardware capability.
 
 
+- ``Functional.hciattach`` — ``fuego/functional/test_hciattach.py``. Runs
+  hciattach -l on the DUT and checks the TEST-1 result; skips if hciattach is
+  missing.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
