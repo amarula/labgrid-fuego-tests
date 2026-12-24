@@ -933,6 +933,10 @@ Migrated tests
   board provides SCI_NAME configuration for the serial interrupt check.
 
 
+- ``Functional.sdhi_0`` — ``fuego/functional/test_sdhi_0.py``. Skips unless the
+  board provides SDHI device and driver configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
