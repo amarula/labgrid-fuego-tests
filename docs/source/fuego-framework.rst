@@ -603,6 +603,9 @@ Migrated tests
 - ``Functional.nscd`` — ``fuego/functional/test_nscd.py``. Deploys the Fuego
   nscd test scripts and board helper, runs the three service, pidfile, and syslog cases, and validates the parsed status results. Skips if ``nscd`` is not installed on the DUT.
 
+- ``Functional.rpm`` — ``fuego/functional/test_rpm.py``. Deploys the Fuego
+  rpm test scripts and sample RPM package, runs the three query and install cases, and validates the parsed status results. Skips if ``rpm`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
