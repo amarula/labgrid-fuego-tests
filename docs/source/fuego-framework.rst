@@ -370,6 +370,12 @@ Migrated tests
   ``-q`` so only the final receiver summary is captured. It aggregates the
   latencies and evaluates the migrated Fuego reference thresholds (each
   ``<= 100``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.svsematest`` — ``fuego/benchmark/test_svsematest.py``. Uses
+  the pinned upstream rt-tests 2.11 source, builds ``svsematest`` through the
+  shared rt-tests helper, and runs the Fuego ``default`` spec with ``-q`` so
+  only the final receiver summary is captured. It aggregates the latencies
+  and evaluates the migrated Fuego reference thresholds (each ``<= 100``).
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
