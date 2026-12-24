@@ -20,9 +20,11 @@ Layout
     │   ├── deploy.py           # copy files/directories to the DUT
     │   ├── run.py              # execute commands on the DUT
     │   ├── parser.py           # metric/log parsing
-    │   └── criteria.py         # Fuego criteria evaluation
+    │   ├── criteria.py         # Fuego criteria evaluation
+    │   ├── recipes.py          # generic make/autotools/cmake/custom recipes
+    │   └── results.py          # shared TEST-N status parsing/checks
     ├── tools/
-    │   └── inventory.py        # scan and classify fuego-core tests
+    │   └── inventory.py        # scan, classify, and render migration backlog
     ├── benchmark/              # migrated Benchmark tests
     ├── functional/             # migrated Functional tests
     ├── data/                   # patches and migrated test data
@@ -53,7 +55,7 @@ Package manifest
 ----------------
 
 ``fuego/manifests/packages.yaml`` pins each package to the latest stable
-upstream release:
+upstream release and lists build artifacts used by the generic recipes:
 
 .. code-block:: yaml
 
@@ -67,6 +69,7 @@ upstream release:
         sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
         source_type: archive     # archive or file
         build_system: make       # make, autotools, cmake, custom, none
+        artifacts: [demo]
         patches:
           - path: fix.patch
             strip: 1
@@ -93,6 +96,12 @@ Helpers
   ``CommandProtocol``.
 - ``parser.py`` extracts metrics from logs with reusable regex rules.
 - ``criteria.py`` evaluates Fuego reference, count, and case criteria.
+- ``recipes.py`` provides generic ``build_make``, ``build_autotools``,
+  ``build_cmake``, and ``build_custom`` recipes plus ``stage_artifacts()``.
+  Artifacts are read from the manifest ``artifacts`` metadata list unless
+  passed explicitly.
+- ``results.py`` provides shared ``TEST-N OK/FAIL`` parsing,
+  ``check_status_results()``, expected-case validation, and property recording.
 
 Pytest fixtures
 ---------------
@@ -123,8 +132,64 @@ criteria, patches, specs, and manifest migration status:
     python -m fuego.tools.inventory ~/work/michael/fuego-core/tests \
         --manifest fuego/manifests/packages.yaml --format summary
 
-Formats: ``summary``, ``yaml``, ``json``, or ``markdown``. Use ``--output`` to
-write the report to a file.
+Formats: ``summary``, ``yaml``, ``json``, ``markdown``, or ``backlog``. Use
+``--output`` to write the report to a file. The ``backlog`` format lists tests
+in migration order grouped by status.
+
+Migration classification
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Every inventory entry receives a migration status, class, reasons, and
+priority:
+
+- ``migrated`` — already present in ``fuego/manifests/packages.yaml``.
+- ``ready`` — can be migrated with the current framework. Classes are
+  ``in-target``, ``simple-build``, ``patched-build``, and ``complex-build``.
+- ``needs-framework`` — blocked on a framework feature, currently
+  ``git-source``.
+- ``deferred`` — requires special infrastructure: ``fuego-meta``,
+  ``hardware``, ``network-peer``, or ``large-suite``.
+- ``blocked`` — malformed metadata or ``source-unavailable``.
+
+Ready entries are ordered by priority: in-target, simple build, patched build,
+then complex build. The inventory JSON/YAML includes all classification fields
+for automated batch selection.
+
+Migration templates
+-------------------
+
+New tests should reuse the shared recipes and result helpers. A typical
+manifest entry declares build artifacts:
+
+.. code-block:: yaml
+
+    packages:
+      demo:
+        fuego_name: Functional.demo
+        version: "1.0"
+        url: https://example.org/demo-1.0.tar.gz
+        sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        build_system: autotools
+        artifacts: [demo, test-data.txt]
+
+The test fixture builds and stages artifacts, while the run check uses the
+shared status parser:
+
+.. code-block:: python
+
+    from fuego.helpers.recipes import build_autotools
+    from fuego.helpers.results import (
+        check_status_results,
+        record_status_properties,
+    )
+
+    build = build_autotools(context, package)
+    results, _criteria = check_status_results(
+        result.output,
+        load_criteria(),
+        expected_cases=("test1", "test2"),
+    )
+    record_status_properties(record_property, results, prefix="demo")
 
 Migrated tests
 --------------

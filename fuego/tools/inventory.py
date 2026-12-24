@@ -29,6 +29,63 @@ _METADATA_FILES = ("fuego_test.sh", "spec.json", "test.yaml")
 _PATCH_SUFFIXES = (".patch", ".diff")
 _REFERENCE_FILES = ("reference.json", "reference.log")
 
+_MIGRATION_STATUSES = ("migrated", "ready", "needs-framework", "deferred", "blocked")
+_MIGRATION_PRIORITIES = {
+    "migrated": 0,
+    "in-target": 10,
+    "simple-build": 20,
+    "patched-build": 30,
+    "complex-build": 40,
+    "git-source": 90,
+    "fuego-meta": 100,
+    "hardware": 100,
+    "network-peer": 100,
+    "large-suite": 100,
+    "source-unavailable": 110,
+    "malformed": 120,
+}
+_FUEGO_META_PREFIXES = (
+    "Functional.fuego_",
+    "Functional.batch",
+    "Benchmark.fuego_",
+)
+_HARDWARE_NAME_PATTERNS = (
+    "serial",
+    "nuttx",
+    "raspi",
+    "pi_tests",
+    "reboot",
+    "sync_time",
+)
+_HARDWARE_NAMES = {
+    "Functional.audio_playback_test",
+    "Functional.arch_timer",
+    "Functional.BF_serial_tx",
+    "Functional.sdhi_0",
+    "Functional.hciattach",
+    "Functional.ipmi",
+}
+_NETWORK_NAME_PATTERNS = (
+    "from_host",
+    "iperf3_server",
+)
+_NETWORK_NAMES = {
+    "Benchmark.iperf",
+    "Benchmark.iperf3",
+    "Benchmark.netperf",
+    "Functional.netperf",
+}
+_LARGE_SUITE_NAMES = {
+    "Functional.LTP",
+    "Functional.LTP_one_test",
+    "Functional.kselftest",
+    "Functional.kselftest_compile_install",
+    "Benchmark.kselftest_size",
+    "Functional.kernel_build",
+    "Functional.ptest",
+    "Functional.autopkgtest",
+}
+
 
 @dataclass
 class InventoryEntry:
@@ -63,6 +120,10 @@ class InventoryEntry:
     manifest_package: str | None = None
     manifest_version: str | None = None
     migrated: bool = False
+    migration_status: str = "ready"
+    migration_class: str = "unknown"
+    migration_reasons: list[str] = field(default_factory=list)
+    migration_priority: int = 50
     errors: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -220,6 +281,84 @@ def _version_hint(tarballs: Iterable[str]) -> str | None:
     return None
 
 
+def _matches_any(values: set[str], names: set[str], patterns: tuple[str, ...] = ()) -> bool:
+    for name in names:
+        if name in values:
+            return True
+        lowered = name.lower()
+        if any(pattern in lowered for pattern in patterns):
+            return True
+    return False
+
+
+def classify_entry(entry: InventoryEntry) -> None:
+    """Assign migration status, class, reasons, and priority to an entry."""
+    names = {entry.name, Path(entry.path).name}
+    entry.migration_reasons = []
+
+    def set_state(status: str, migration_class: str, *reasons: str) -> None:
+        entry.migration_status = status
+        entry.migration_class = migration_class
+        entry.migration_priority = _MIGRATION_PRIORITIES[migration_class]
+        entry.migration_reasons = list(reasons)
+
+    if entry.migrated:
+        set_state("migrated", "migrated")
+        return
+    if entry.errors:
+        reason = entry.errors[0].splitlines()[0]
+        set_state("blocked", "malformed", f"malformed metadata: {reason}")
+        return
+    if any(
+        name.startswith(prefix)
+        for name in names
+        for prefix in _FUEGO_META_PREFIXES
+    ):
+        set_state("deferred", "fuego-meta", "Fuego meta or batch test")
+        return
+    if _matches_any(_HARDWARE_NAMES, names, _HARDWARE_NAME_PATTERNS):
+        set_state(
+            "deferred",
+            "hardware",
+            "requires board or hardware-specific support",
+        )
+        return
+    if _matches_any(_NETWORK_NAMES, names, _NETWORK_NAME_PATTERNS):
+        set_state(
+            "deferred",
+            "network-peer",
+            "requires a host peer or network service",
+        )
+        return
+    if _matches_any(_LARGE_SUITE_NAMES, names):
+        set_state("deferred", "large-suite", "large or external test suite")
+        return
+    if entry.git_repos:
+        set_state(
+            "needs-framework",
+            "git-source",
+            "git source support is not implemented",
+        )
+        return
+    if entry.toolchain_required and not (entry.tarballs or entry.source_urls):
+        set_state(
+            "blocked",
+            "source-unavailable",
+            "no source archive or repository declared",
+        )
+        return
+    if entry.build_system == "none" or not entry.toolchain_required:
+        set_state("ready", "in-target")
+        return
+    if len(entry.patches) >= 2 or len(entry.data_files) >= 5:
+        set_state("ready", "complex-build")
+        return
+    if entry.patches:
+        set_state("ready", "patched-build")
+        return
+    set_state("ready", "simple-build")
+
+
 def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
     """Scan one Fuego test directory."""
     test_name = path.name
@@ -260,7 +399,7 @@ def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
         category = category.split(".")[0]
 
     entry = InventoryEntry(
-        name=str(metadata.get("name") or spec.get("testName") or test_name),
+        name=test_name,
         path=str(path),
         category=category,
         fuego_type=metadata.get("type"),
@@ -295,6 +434,7 @@ def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
             entry.manifest_version = package.version
             entry.migrated = True
             break
+    classify_entry(entry)
     return entry
 
 
@@ -339,10 +479,14 @@ def summarize(inventory: Inventory) -> dict[str, Any]:
     entries = inventory.tests
     by_category = Counter(entry.category for entry in entries)
     by_build_system = Counter(entry.build_system for entry in entries)
+    by_status = Counter(entry.migration_status for entry in entries)
+    by_class = Counter(entry.migration_class for entry in entries)
     return {
         "total": len(entries),
         "by_category": dict(sorted(by_category.items())),
         "by_build_system": dict(sorted(by_build_system.items())),
+        "by_migration_status": dict(sorted(by_status.items())),
+        "by_migration_class": dict(sorted(by_class.items())),
         "toolchain_required": sum(1 for entry in entries if entry.toolchain_required),
         "in_target": sum(1 for entry in entries if entry.build_system == "none"),
         "uses_deploy": sum(1 for entry in entries if entry.uses_deploy),
@@ -351,6 +495,12 @@ def summarize(inventory: Inventory) -> dict[str, Any]:
         "with_criteria": sum(1 for entry in entries if entry.has_criteria),
         "with_patches": sum(1 for entry in entries if entry.patches),
         "migrated": sum(1 for entry in entries if entry.migrated),
+        "ready": sum(1 for entry in entries if entry.migration_status == "ready"),
+        "needs_framework": sum(
+            1 for entry in entries if entry.migration_status == "needs-framework"
+        ),
+        "deferred": sum(1 for entry in entries if entry.migration_status == "deferred"),
+        "blocked": sum(1 for entry in entries if entry.migration_status == "blocked"),
         "with_errors": sum(1 for entry in entries if entry.errors),
         "skipped_directories": len(inventory.skipped_directories),
     }
@@ -371,7 +521,15 @@ def render_summary(inventory: Inventory) -> str:
         f"With parser: {summary['with_parser']}",
         f"With criteria: {summary['with_criteria']}",
         f"With patches: {summary['with_patches']}",
+        "Migration status: "
+        + ", ".join(f"{k}={v}" for k, v in summary["by_migration_status"].items()),
+        "Migration classes: "
+        + ", ".join(f"{k}={v}" for k, v in summary["by_migration_class"].items()),
         f"Migrated: {summary['migrated']}",
+        f"Ready: {summary['ready']}",
+        f"Needs framework: {summary['needs_framework']}",
+        f"Deferred: {summary['deferred']}",
+        f"Blocked: {summary['blocked']}",
         f"With scan errors: {summary['with_errors']}",
         f"Skipped non-test directories: {summary['skipped_directories']}",
     ]
@@ -396,18 +554,52 @@ def render_markdown(inventory: Inventory) -> str:
         f"- In-target: {summary['in_target']}",
         f"- Toolchain required: {summary['toolchain_required']}",
         f"- Migrated: {summary['migrated']}",
+        f"- Ready: {summary['ready']}",
+        f"- Deferred: {summary['deferred']}",
+        f"- Blocked: {summary['blocked']}",
         "",
-        "| Test | Category | Build system | Toolchain | Specs | Parser | Criteria | Patches | Migrated |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Test | Category | Build system | Status | Class | Reasons | Toolchain | Specs | Parser | Criteria | Patches | Migrated |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for entry in inventory.tests:
+        reasons = "; ".join(entry.migration_reasons)
         lines.append(
             f"| {entry.name} | {entry.category} | {entry.build_system} | "
+            f"{entry.migration_status} | {entry.migration_class} | {reasons} | "
             f"{'yes' if entry.toolchain_required else 'no'} | {len(entry.specs)} | "
             f"{'yes' if entry.has_parser else 'no'} | {'yes' if entry.has_criteria else 'no'} | "
             f"{len(entry.patches)} | {'yes' if entry.migrated else 'no'} |"
         )
     return "\n".join(lines) + "\n"
+
+
+def render_backlog(inventory: Inventory) -> str:
+    """Render a migration backlog ordered by priority."""
+    lines = ["# Fuego migration backlog", ""]
+    sections = (
+        ("ready", "Ready"),
+        ("needs-framework", "Needs framework"),
+        ("deferred", "Deferred"),
+        ("blocked", "Blocked"),
+        ("migrated", "Migrated"),
+    )
+    for status, title in sections:
+        entries = sorted(
+            (entry for entry in inventory.tests if entry.migration_status == status),
+            key=lambda entry: (entry.migration_priority, entry.name),
+        )
+        lines.append(f"## {title} ({len(entries)})")
+        lines.append("")
+        for entry in entries:
+            reason = ""
+            if entry.migration_reasons:
+                reason = " — " + "; ".join(entry.migration_reasons)
+            lines.append(
+                f"- {entry.name} [{entry.migration_class}, priority "
+                f"{entry.migration_priority}]{reason}"
+            )
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def render(inventory: Inventory, fmt: str) -> str:
@@ -417,6 +609,7 @@ def render(inventory: Inventory, fmt: str) -> str:
         "yaml": render_yaml,
         "json": render_json,
         "markdown": render_markdown,
+        "backlog": render_backlog,
     }
     try:
         renderer = renderers[fmt]
@@ -440,7 +633,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--format",
-        choices=("summary", "yaml", "json", "markdown"),
+        choices=("summary", "yaml", "json", "markdown", "backlog"),
         default="summary",
         help="output format (default: %(default)s)",
     )

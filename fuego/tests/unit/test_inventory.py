@@ -147,19 +147,27 @@ def test_scan_fuego_tests(tmp_path: Path) -> None:
     assert sample.references == ["reference.json"]
     assert sample.has_chart
     assert sample.patches == ["fix.patch"]
+    assert sample.migration_status == "ready"
+    assert sample.migration_class == "in-target"
 
     benchmark = tests["Benchmark.sample"]
+    assert benchmark.migration_status == "ready"
+    assert benchmark.migration_class == "patched-build"
     assert benchmark.category == "Benchmark"
     assert benchmark.build_system == "autotools"
     assert benchmark.toolchain_required is True
     assert benchmark.source_version_hint == "1.2.3"
     assert benchmark.patches == ["0001-fix.patch"]
     assert benchmark.specs == ["default"]
+    assert benchmark.migration_priority == 30
 
     gitdemo = tests["Functional.gitdemo"]
     assert gitdemo.git_repos == ["https://example.org/repo.git"]
     assert gitdemo.build_system == "make"
     assert gitdemo.toolchain_required is True
+    assert gitdemo.migration_status == "needs-framework"
+    assert gitdemo.migration_class == "git-source"
+    assert "git source" in gitdemo.migration_reasons[0]
 
 
 def test_manifest_marks_migrated_tests(tmp_path: Path) -> None:
@@ -188,6 +196,9 @@ packages:
     assert sample.manifest_package == "sample"
     assert sample.manifest_version == "1.0"
     assert sample.migrated
+    assert sample.migration_status == "migrated"
+    assert sample.migration_class == "migrated"
+    assert sample.migration_priority == 0
 
 
 def test_summary_and_renderers(tmp_path: Path) -> None:
@@ -203,12 +214,131 @@ def test_summary_and_renderers(tmp_path: Path) -> None:
     assert summary["with_criteria"] == 1
     assert summary["with_patches"] == 2
     assert summary["migrated"] == 0
+    assert summary["ready"] == 2
+    assert summary["needs_framework"] == 1
+    assert summary["by_migration_status"] == {"needs-framework": 1, "ready": 2}
+    assert summary["by_migration_class"] == {
+        "git-source": 1,
+        "in-target": 1,
+        "patched-build": 1,
+    }
 
     assert "Total Fuego tests: 3" in render(inventory, "summary")
+    assert "Migration status:" in render(inventory, "summary")
     assert "Functional.sample" in render(inventory, "markdown")
     parsed_json = json.loads(render(inventory, "json"))
     assert parsed_json["summary"]["total"] == 3
     assert "tests:" in render(inventory, "yaml")
+    backlog = render(inventory, "backlog")
+    assert "## Ready (2)" in backlog
+    assert "## Needs framework (1)" in backlog
+    assert backlog.index("Functional.sample") < backlog.index("Benchmark.sample")
+
+
+def _make_classification_tree(tmp_path: Path) -> Path:
+    root = tmp_path / "classification" / "tests"
+
+    def script_test(name: str, script: str, *, test_yaml: str | None = None) -> Path:
+        path = root / name
+        _write(path / "fuego_test.sh", script)
+        if test_yaml is not None:
+            _write(path / "test.yaml", test_yaml)
+        return path
+
+    script_test(
+        "Functional.intarget",
+        'function test_run { report "echo ok"; }\n',
+    )
+    script_test(
+        "Functional.simple",
+        "tarball=simple-1.0.tar.gz\n"
+        "function test_build { make; }\n",
+    )
+    patched = script_test(
+        "Functional.patched",
+        "tarball=patched-1.0.tar.gz\n"
+        "function test_build { make; }\n",
+    )
+    _write(patched / "fix.patch", "--- a/x\n+++ b/x\n")
+    complex_build = script_test(
+        "Functional.complex",
+        "tarball=complex-1.0.tar.gz\n"
+        "function test_build { make; }\n",
+    )
+    _write(complex_build / "a.patch", "--- a/x\n+++ b/x\n")
+    _write(complex_build / "b.patch", "--- a/x\n+++ b/x\n")
+    script_test(
+        "Functional.fuego_demo",
+        'function test_run { report "echo ok"; }\n',
+    )
+    script_test(
+        "Functional.serial_tx",
+        'function test_run { report "echo ok"; }\n',
+    )
+    script_test(
+        "Functional.iperf3_server",
+        'function test_run { report "echo ok"; }\n',
+    )
+    script_test(
+        "Functional.LTP",
+        "tarball=ltp.tar.gz\n"
+        "function test_build { ./configure; make; }\n",
+    )
+    script_test(
+        "Functional.gitrepo",
+        'gitrepo="https://example.org/repo.git"\n'
+        "function test_build { make; }\n",
+    )
+    script_test(
+        "Functional.nosource",
+        "function test_build { make; }\n",
+    )
+    script_test(
+        "Functional.broken",
+        'function test_run { report "echo ok"; }\n',
+        test_yaml="name: Functional.broken\nbad: [yaml\n",
+    )
+    script_test(
+        "Functional.ospf6d",
+        'function test_run { report "echo ok"; }\n',
+        test_yaml="name: Functional.ospfd\n",
+    )
+    return root
+
+
+def test_migration_classification(tmp_path: Path) -> None:
+    root = _make_classification_tree(tmp_path)
+    inventory = scan_fuego_tests(root)
+    tests = {entry.name: entry for entry in inventory.tests}
+
+    assert tests["Functional.intarget"].migration_class == "in-target"
+    assert tests["Functional.simple"].migration_status == "ready"
+    assert tests["Functional.simple"].migration_class == "simple-build"
+    assert tests["Functional.patched"].migration_class == "patched-build"
+    assert tests["Functional.complex"].migration_class == "complex-build"
+    assert tests["Functional.fuego_demo"].migration_status == "deferred"
+    assert tests["Functional.fuego_demo"].migration_class == "fuego-meta"
+    assert tests["Functional.serial_tx"].migration_class == "hardware"
+    assert tests["Functional.iperf3_server"].migration_class == "network-peer"
+    assert tests["Functional.LTP"].migration_class == "large-suite"
+    assert tests["Functional.gitrepo"].migration_status == "needs-framework"
+    assert tests["Functional.gitrepo"].migration_class == "git-source"
+    assert tests["Functional.nosource"].migration_status == "blocked"
+    assert tests["Functional.nosource"].migration_class == "source-unavailable"
+    assert tests["Functional.broken"].migration_status == "blocked"
+    assert tests["Functional.broken"].migration_class == "malformed"
+    assert "malformed metadata" in tests["Functional.broken"].migration_reasons[0]
+    assert tests["Functional.ospf6d"].migration_status == "ready"
+
+    summary = summarize(inventory)
+    assert summary["ready"] == 5
+    assert summary["needs_framework"] == 1
+    assert summary["deferred"] == 4
+    assert summary["blocked"] == 2
+    backlog = render(inventory, "backlog")
+    assert "## Deferred (4)" in backlog
+    assert "## Blocked (2)" in backlog
+    assert "Functional.ospf6d" in backlog
 
 
 def test_cli_writes_output(tmp_path: Path, capsys) -> None:
