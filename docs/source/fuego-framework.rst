@@ -96,7 +96,8 @@ Pytest fixtures
   ``FUEGO_COMMAND_DRIVER``; optional ``FUEGO_COMMAND_PROTOCOL_NAME``).
 - ``fuego_runner`` — ``RemoteRunner`` on top of ``fuego_command``.
 - ``fuego_deployer`` — ``Deployer``; optional file transfer driver through
-  ``FUEGO_FILE_TRANSFER_DRIVER``.
+  ``FUEGO_FILE_TRANSFER_DRIVER`` and, for named drivers,
+  ``FUEGO_FILE_TRANSFER_DRIVER_NAME``.
 - ``fuego_toolchain`` — toolchain loaded from ``FUEGO_TOOLCHAIN_ENV``.
 - ``fuego_manifest`` — loaded package manifest (override with
   ``FUEGO_MANIFEST``).
@@ -140,6 +141,14 @@ Migrated tests
   test records that auto-scaling and validates the final metrics instead of
   treating the retry message as a failure. Skips when
   ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.bzip2`` — ``fuego/functional/test_bzip2.py``. Uses the pinned
+  upstream bzip2 1.0.8 source from sourceware, cross-compiles the ``bzip2``
+  binary with the SDK toolchain, deploys it together with the upstream sample
+  files and the migrated device test script, and runs the 11 Fuego
+  compression/decompression and ``cmp`` test cases. It parses
+  ``TEST-N OK/FAILED`` output and evaluates the migrated Fuego criteria
+  (``default`` with ``min_pass: 11``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 
 Running framework tests
 -----------------------

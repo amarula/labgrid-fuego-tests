@@ -82,7 +82,11 @@ def fuego_file_transfer(target: Target) -> Any | None:
     driver_name = os.environ.get("FUEGO_FILE_TRANSFER_DRIVER")
     if not driver_name:
         return None
-    driver = target.get_driver(driver_name)
+    driver_filter = os.environ.get("FUEGO_FILE_TRANSFER_DRIVER_NAME")
+    if driver_filter:
+        driver = target.get_driver(driver_name, name=driver_filter)
+    else:
+        driver = target.get_driver(driver_name)
     if driver is None:
         pytest.fail(f"Configured Fuego file-transfer driver not found: {driver_name}")
     target.activate(driver)

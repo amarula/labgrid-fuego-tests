@@ -138,3 +138,15 @@ def test_default_manifest_is_valid() -> None:
         "/archive/66bb9df1a5dea67f33437b856bf68ae52bd5c90f.tar.gz"
     )
     assert dhrystone.metadata["source_file"] == "v2.2/dry.c"
+
+    bzip2 = packages["bzip2"]
+    assert bzip2.fuego_name == "Functional.bzip2"
+    assert bzip2.category == "functional"
+    assert bzip2.version == "1.0.8"
+    assert bzip2.build_system == "make"
+    assert bzip2.toolchain_required is True
+    assert bzip2.sha256 == (
+        "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+    )
+    assert bzip2.url == "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+    assert "sample1.bz2" in bzip2.metadata["sample_files"]
