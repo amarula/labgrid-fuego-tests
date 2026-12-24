@@ -18,6 +18,7 @@ from fuego.helpers.deploy import Deployer
 from fuego.helpers.manifest import PackageSpec
 from fuego.helpers.recipes import build_autotools
 from fuego.helpers.run import RemoteRunner
+from fuego.helpers.target import resolve_target_data_dir
 from fuego.helpers.toolchain import ToolchainEnvironment
 
 pytestmark = [pytest.mark.fuego, pytest.mark.benchmark, pytest.mark.toolchain, pytest.mark.build]
@@ -128,9 +129,7 @@ def deployed_ffsb(
     fuego_deployer: Deployer,
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
-    disk_root = "/data"
-    if not fuego_runner.run("test -d /data && test -w /data").ok:
-        disk_root = "/tmp"
+    disk_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{disk_root}/fuego.Benchmark.ffsb.{uuid.uuid4().hex}"
     was_deployed = False
     try:

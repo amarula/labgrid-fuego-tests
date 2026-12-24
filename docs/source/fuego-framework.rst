@@ -102,6 +102,11 @@ Helpers
   passed explicitly.
 - ``results.py`` provides shared ``TEST-N OK/FAIL`` parsing,
   ``check_status_results()``, expected-case validation, and property recording.
+- ``target.py`` provides ``resolve_target_data_dir()`` for disk-backed test
+  data. Set ``FUEGO_TARGET_DATA_DIR`` to an existing writable DUT directory to
+  override discovery; otherwise writable non-pseudo filesystem mount points
+  (preferring ``/data``, ``/mnt``, ``/media``) are tried before ``/var/tmp``
+  and ``/tmp``.
 
 Pytest fixtures
 ---------------
@@ -414,9 +419,9 @@ Migrated tests
 - ``Functional.synctest`` — ``fuego/functional/test_synctest.py``. Uses the
   pinned Fuego synctest source, builds ``synctest`` with the shared
   ``build_make`` recipe, deploys it, and runs the Fuego ``default`` spec in a
-  temporary DUT directory. It validates the migrated ``PASS : sync
-  interrupted`` processing marker. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
-  unset.
+  configurable disk-backed DUT directory (see ``resolve_target_data_dir()``).
+  It validates the migrated ``PASS : sync interrupted`` processing marker.
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.rmaptest`` — ``fuego/functional/test_rmaptest.py``. Uses the
   pinned Fuego rmaptest source, builds ``rmap-test`` with the shared
   ``build_make`` recipe, deploys it, and runs the Fuego ``default`` 100-task,
@@ -448,9 +453,10 @@ Migrated tests
 - ``Benchmark.ffsb`` — ``fuego/benchmark/test_ffsb.py``. Uses the pinned
   Fuego ffsb 6.0-rc2 source, refreshes the autotools config scripts, builds
   ``ffsb`` with the shared ``build_autotools`` recipe, and runs the migrated
-  ``profile_everything`` workload in a temporary DUT directory. It parses the
-  operation, throughput and syscall latency metrics and evaluates the migrated
-  Fuego criteria document. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+  ``profile_everything`` workload in a configurable disk-backed DUT directory
+  (see ``resolve_target_data_dir()``). It parses the operation, throughput and
+  syscall latency metrics and evaluates the migrated Fuego criteria document.
+  Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.pixman`` — ``fuego/functional/test_pixman.py``. Uses the
   pinned upstream pixman 0.46.4 source, generates a Meson cross file from the
   SDK toolchain, builds the 30 Fuego test binaries statically, deploys them
