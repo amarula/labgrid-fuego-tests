@@ -376,6 +376,12 @@ Migrated tests
   only the final receiver summary is captured. It aggregates the latencies
   and evaluates the migrated Fuego reference thresholds (each ``<= 100``).
   Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.pmqtest`` — ``fuego/benchmark/test_pmqtest.py``. Uses the
+  pinned upstream rt-tests 2.11 source, builds ``pmqtest`` through the shared
+  rt-tests helper, and runs the Fuego ``default`` spec with ``-q`` so only the
+  final receiver summary is captured. It aggregates the latencies and
+  evaluates the migrated Fuego reference thresholds (each ``<= 100``). Skips
+  when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
