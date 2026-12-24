@@ -973,6 +973,10 @@ Migrated tests
   the upstream Fuego test definition is incomplete.
 
 
+- ``Functional.mesa_demos`` — ``fuego/functional/test_mesa_demos.py``. Skips
+  because the upstream Fuego test definition is incomplete.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

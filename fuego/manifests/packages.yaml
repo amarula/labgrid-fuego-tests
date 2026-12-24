@@ -1532,3 +1532,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, incomplete]
+  functional_mesa_demos:
+    fuego_name: Functional.mesa_demos
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, incomplete]
