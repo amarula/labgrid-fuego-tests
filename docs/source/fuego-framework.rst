@@ -100,6 +100,22 @@ Pytest fixtures
 - ``fuego_workdir`` — session build workspace.
 - ``fuego_build_factory`` — factory for isolated ``BuildContext`` instances.
 
+Inventorying fuego-core
+-----------------------
+
+The inventory tool scans a Fuego tests directory and reports categories,
+source declarations, build systems, toolchain requirements, parsers,
+criteria, patches, specs, and manifest migration status:
+
+.. code-block:: bash
+
+    source ~/labgrid-setup/.venv/bin/activate
+    python -m fuego.tools.inventory ~/work/michael/fuego-core/tests \
+        --manifest fuego/manifests/packages.yaml --format summary
+
+Formats: ``summary``, ``yaml``, ``json``, or ``markdown``. Use ``--output`` to
+write the report to a file.
+
 Running framework tests
 -----------------------
 

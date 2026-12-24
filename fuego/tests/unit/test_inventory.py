@@ -1,0 +1,229 @@
+"""Unit tests for the Fuego test inventory tool."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fuego.tools.inventory import (
+    main,
+    render,
+    scan_fuego_tests,
+    summarize,
+)
+
+_DIGEST = "b" * 64
+
+
+def _write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def _make_fuego_tree(tmp_path: Path) -> Path:
+    root = tmp_path / "fuego-core" / "tests"
+
+    in_target = root / "Functional.sample"
+    _write(
+        in_target / "test.yaml",
+        """
+name: Functional.sample
+description: sample in-target test
+license: MIT
+author: Author
+maintainer: Maintainer
+version: 0.6
+type: Functional
+tags: [example, shell]
+data_files:
+  - sample.tar.gz
+  - spec.json
+""",
+    )
+    _write(
+        in_target / "spec.json",
+        json.dumps({
+            "testName": "Functional.sample",
+            "specs": {"default": {}, "variant": {"FLAG": "1"}},
+            "fail_case": [{"fail_regexp": "Bug"}],
+        }),
+    )
+    _write(
+        in_target / "fuego_test.sh",
+        """
+tarball=sample.tar.gz
+
+function test_pre_check {
+    assert_has_program bc
+}
+
+function test_deploy {
+    put script.sh $BOARD_TESTDIR/
+}
+
+function test_run {
+    report "echo test"
+}
+
+function test_processing {
+    log_compare "$TESTDIR" "1" "OK" "p"
+}
+""",
+    )
+    _write(in_target / "parser.py", "print('parser')\n")
+    _write(in_target / "criteria.json", '{"criteria": []}\n')
+    _write(in_target / "reference.json", '{"test_sets": []}\n')
+    _write(in_target / "chart_config.json", "{}\n")
+    _write(in_target / "fix.patch", "--- a/x\n+++ b/x\n")
+    _write(in_target / "script.sh", "#!/bin/sh\necho OK\n")
+
+    benchmark = root / "Benchmark.sample"
+    _write(
+        benchmark / "test.yaml",
+        """
+name: Benchmark.sample
+version: 2.1
+type: Benchmark
+tags: [benchmark]
+""",
+    )
+    _write(
+        benchmark / "spec.json",
+        json.dumps({"specs": {"default": {"LOOPS": "10000000"}}}),
+    )
+    _write(
+        benchmark / "fuego_test.sh",
+        """
+tarball=sample-1.2.3.tar.gz
+
+function test_build {
+    ./configure
+    make
+}
+function test_deploy {
+    put program $BOARD_TESTDIR/
+}
+""",
+    )
+    _write(benchmark / "0001-fix.patch", "--- a/x\n+++ b/x\n")
+
+    git_test = root / "Functional.gitdemo"
+    _write(
+        git_test / "fuego_test.sh",
+        """
+gitrepo="https://example.org/repo.git"
+gitbranch=main
+function test_build {
+    make
+}
+""",
+    )
+
+    _write(root / "shared-source" / "README", "not a test directory\n")
+    return root
+
+
+def test_scan_fuego_tests(tmp_path: Path) -> None:
+    root = _make_fuego_tree(tmp_path)
+    inventory = scan_fuego_tests(root)
+
+    tests = {entry.name: entry for entry in inventory.tests}
+    assert set(tests) == {"Functional.sample", "Benchmark.sample", "Functional.gitdemo"}
+    assert inventory.skipped_directories == ["shared-source"]
+
+    sample = tests["Functional.sample"]
+    assert sample.category == "Functional"
+    assert sample.test_version == "0.6"
+    assert sample.tags == ["example", "shell"]
+    assert sample.specs == ["default", "variant"]
+    assert sample.fail_cases == 1
+    assert sample.tarballs == ["sample.tar.gz"]
+    assert sample.build_system == "none"
+    assert sample.toolchain_required is False
+    assert sample.uses_deploy
+    assert sample.phases == ["test_pre_check", "test_deploy", "test_run", "test_processing"]
+    assert sample.required_programs == ["bc"]
+    assert sample.has_parser
+    assert sample.has_criteria
+    assert sample.references == ["reference.json"]
+    assert sample.has_chart
+    assert sample.patches == ["fix.patch"]
+
+    benchmark = tests["Benchmark.sample"]
+    assert benchmark.category == "Benchmark"
+    assert benchmark.build_system == "autotools"
+    assert benchmark.toolchain_required is True
+    assert benchmark.source_version_hint == "1.2.3"
+    assert benchmark.patches == ["0001-fix.patch"]
+    assert benchmark.specs == ["default"]
+
+    gitdemo = tests["Functional.gitdemo"]
+    assert gitdemo.git_repos == ["https://example.org/repo.git"]
+    assert gitdemo.build_system == "make"
+    assert gitdemo.toolchain_required is True
+
+
+def test_manifest_marks_migrated_tests(tmp_path: Path) -> None:
+    root = _make_fuego_tree(tmp_path)
+    manifest = tmp_path / "packages.yaml"
+    _write(
+        manifest,
+        f"""
+packages:
+  sample:
+    fuego_name: Functional.sample
+    category: functional
+    version: "1.0"
+    build_system: none
+  missing:
+    fuego_name: Functional.not_present
+    version: "1.0"
+    url: https://example.org/x.tar.gz
+    sha256: {_DIGEST}
+""",
+    )
+
+    inventory = scan_fuego_tests(root, manifest_path=manifest)
+    sample = next(entry for entry in inventory.tests if entry.name == "Functional.sample")
+
+    assert sample.manifest_package == "sample"
+    assert sample.manifest_version == "1.0"
+    assert sample.migrated
+
+
+def test_summary_and_renderers(tmp_path: Path) -> None:
+    root = _make_fuego_tree(tmp_path)
+    inventory = scan_fuego_tests(root)
+    summary = summarize(inventory)
+
+    assert summary["total"] == 3
+    assert summary["by_category"] == {"Benchmark": 1, "Functional": 2}
+    assert summary["in_target"] == 1
+    assert summary["toolchain_required"] == 2
+    assert summary["with_parser"] == 1
+    assert summary["with_criteria"] == 1
+    assert summary["with_patches"] == 2
+    assert summary["migrated"] == 0
+
+    assert "Total Fuego tests: 3" in render(inventory, "summary")
+    assert "Functional.sample" in render(inventory, "markdown")
+    parsed_json = json.loads(render(inventory, "json"))
+    assert parsed_json["summary"]["total"] == 3
+    assert "tests:" in render(inventory, "yaml")
+
+
+def test_cli_writes_output(tmp_path: Path, capsys) -> None:
+    root = _make_fuego_tree(tmp_path)
+    output = tmp_path / "out" / "inventory.json"
+
+    rc = main([str(root), "--format", "json", "--output", str(output)])
+
+    assert rc == 0
+    data = json.loads(output.read_text(encoding="utf-8"))
+    assert data["summary"]["total"] == 3
+    assert capsys.readouterr().out == ""
+
+
+def test_cli_missing_root(tmp_path: Path, capsys) -> None:
+    rc = main([str(tmp_path / "missing")])
+    assert rc == 2
+    assert "not found" in capsys.readouterr().err
