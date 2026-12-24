@@ -433,6 +433,11 @@ Migrated tests
   runs the create/patch/compare cases. It validates the three
   ``TEST-N OK/FAIL`` status results. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
   unset.
+- ``Functional.aiostress`` — ``fuego/functional/test_aiostress.py``. Uses the
+  pinned Fuego aiostress 0.21 source, builds ``aiostress`` with the shared
+  ``build_custom`` recipe and SDK libaio, stages the SDK ``libaio.so.1``
+  runtime library, and runs the Fuego ``default`` 20M workload in a temporary
+  DUT directory. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
