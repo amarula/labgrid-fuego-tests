@@ -591,6 +591,9 @@ Migrated tests
 - ``Functional.libxml`` — ``fuego/functional/test_libxml.py``. Deploys the Fuego
   xmlcatalog/xmllint test scripts, runs the seven cases, and validates the parsed status results. Skips if ``xmlcatalog`` or ``xmllint`` is not installed on the DUT.
 
+- ``Functional.lvm`` — ``fuego/functional/test_lvm.py``. Deploys the Fuego
+  lvm test scripts and board helper, runs the eight LVM command and service cases, and validates the parsed status results. Skips if ``lvm`` is not installed on the DUT.
+
 Running framework tests
 -----------------------
 
