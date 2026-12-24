@@ -406,6 +406,52 @@ def test_triage_hardware_shared_source_and_local_iperf3(tmp_path: Path) -> None:
     assert "## Deferred (3)" in backlog
 
 
+def test_build_triage_classification(tmp_path: Path) -> None:
+    root = tmp_path / "build-triage" / "tests"
+
+    def script_test(name: str) -> Path:
+        path = root / name
+        _write(
+            path / "fuego_test.sh",
+            "tarball=source-1.0.tar.gz\n"
+            "function test_build { ./configure; make; }\n",
+        )
+        return path
+
+    for name in (
+        "Benchmark.GLMark",
+        "Benchmark.gtkperf",
+        "Functional.commonAPI_Dbus",
+        "Functional.libwebsocket",
+        "Functional.glibc",
+        "Benchmark.backfire",
+        "Benchmark.aim7",
+    ):
+        script_test(name)
+
+    inventory = scan_fuego_tests(root)
+    tests = {entry.name: entry for entry in inventory.tests}
+
+    assert tests["Benchmark.GLMark"].migration_status == "deferred"
+    assert tests["Benchmark.GLMark"].migration_class == "external-deps"
+    assert "SDL" in tests["Benchmark.GLMark"].migration_reasons[0]
+    assert tests["Benchmark.gtkperf"].migration_class == "external-deps"
+    assert tests["Functional.commonAPI_Dbus"].migration_class == "external-deps"
+    assert tests["Functional.libwebsocket"].migration_class == "external-deps"
+    assert tests["Functional.glibc"].migration_status == "deferred"
+    assert tests["Functional.glibc"].migration_class == "privileged"
+    assert "nsswitch.conf" in tests["Functional.glibc"].migration_reasons[0]
+    assert tests["Benchmark.backfire"].migration_status == "deferred"
+    assert tests["Benchmark.backfire"].migration_class == "hardware"
+    assert tests["Benchmark.aim7"].migration_status == "ready"
+    assert tests["Benchmark.aim7"].migration_class == "simple-build"
+
+    summary = summarize(inventory)
+    assert summary["ready"] == 1
+    assert summary["deferred"] == 6
+    assert summary["needs_framework"] == 0
+
+
 def test_cli_writes_output(tmp_path: Path, capsys) -> None:
     root = _make_fuego_tree(tmp_path)
     output = tmp_path / "out" / "inventory.json"

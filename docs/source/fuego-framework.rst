@@ -175,10 +175,11 @@ priority:
 - ``needs-framework`` — blocked on a framework feature, currently
   ``shared-source`` for tests that source shared Fuego test utilities such as
   ``$FUEGO_CORE/tests/OpenSSL/openssl.sh``.
-- ``deferred`` — requires special infrastructure: ``fuego-meta``,
-  ``hardware`` (including board-specific tests such as
+- ``deferred`` — requires special infrastructure or dependencies:
+  ``fuego-meta``, ``hardware`` (including board-specific tests such as
   ``Benchmark.BF_power_test``, ``Functional.cmt``, and
-  ``Functional.scifab``), ``network-peer``, or ``large-suite``.
+  ``Functional.scifab``), ``network-peer``, ``large-suite``,
+  ``external-deps``, or ``privileged``.
 - ``blocked`` — malformed metadata, ``source-unavailable``, or ``incomplete``.
   Tests whose ``fuego_test.sh`` contains only the Fuego placeholder
   ``FIXTHIS: no test definition!`` (for example ``Functional.fsfuzz`` and
@@ -834,6 +835,30 @@ Migrated tests
 
 - ``Functional.vconfig`` — ``fuego/functional/test_vconfig.py``. Deploys the Fuego
   vconfig test scripts, runs the six VLAN add, remove, flag, tag, and help cases, and validates the parsed status results. Skips if ``vconfig``, ``tcpdump``, or ``ping`` is not installed on the DUT.
+
+Build-test triage
+~~~~~~~~~~~~~~~~~
+
+After migrating ``Functional.fuse``, ``Functional.expat``,
+``Benchmark.sysbench``, and ``Benchmark.dbench3``, the remaining build tests
+are triaged as follows:
+
+- Ready for future work: ``Benchmark.aim7`` and ``Benchmark.lmbench2``.
+- ``deferred/external-deps``: ``Benchmark.GLMark``, ``Benchmark.gtkperf``,
+  ``Benchmark.x11perf``, ``Benchmark.blobsallad``, ``Functional.commonAPI_C++``,
+  ``Functional.commonAPI_Dbus``, ``Functional.commonAPI_SomeIp``,
+  ``Functional.vsomeip``, ``Functional.thrift``, ``Functional.neon``,
+  ``Functional.libwebsocket``, ``Functional.pppd``, ``Functional.librsvg``,
+  ``Functional.glib2``, and ``Functional.glib``. These require unavailable
+  display/SDL/GTK2 stacks, CommonAPI/vsomeip/thrift/neon libraries, target
+  pppd/chat, or legacy library stacks that need dedicated ports.
+- ``deferred/privileged``: ``Functional.glibc``, which modifies
+  ``/etc/nsswitch.conf`` and creates users and therefore needs a writable root
+  filesystem.
+- ``needs-framework/shared-source``: ``Benchmark.OpenSSL`` and
+  ``Functional.OpenSSL`` source shared ``../OpenSSL/openssl.sh`` and require a
+  dedicated shared-source recipe (possibly pinning Fuego OpenSSL 1.0.0t to
+  preserve their 169-case and speed reference checks).
 
 Running framework tests
 -----------------------

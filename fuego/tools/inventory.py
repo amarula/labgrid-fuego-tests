@@ -47,6 +47,8 @@ _MIGRATION_PRIORITIES = {
     "network-peer": 100,
     "large-suite": 100,
     "source-unavailable": 110,
+    "external-deps": 110,
+    "privileged": 110,
     "malformed": 120,
     "incomplete": 120,
 }
@@ -73,6 +75,30 @@ _HARDWARE_NAMES = {
     "Benchmark.BF_power_test",
     "Functional.cmt",
     "Functional.scifab",
+    "Benchmark.backfire",
+}
+_EXTERNAL_DEPENDENCY_TESTS = {
+    "Benchmark.GLMark": "requires SDL, GLEW, and a GL display",
+    "Benchmark.gtkperf": "requires GTK2 and a display",
+    "Benchmark.x11perf": "requires an X11 display and timing configuration",
+    "Benchmark.blobsallad": "requires SDL and an X11 display",
+    "Functional.commonAPI_C++": "requires CommonAPI C++ libraries and headers",
+    "Functional.commonAPI_Dbus": "requires CommonAPI D-Bus libraries and headers",
+    "Functional.commonAPI_SomeIp": "requires CommonAPI SomeIP libraries and headers",
+    "Functional.vsomeip": "requires vsomeip libraries and headers",
+    "Functional.thrift": "requires target thrift compiler and build libraries",
+    "Functional.neon": "requires target libneon and libproxy libraries",
+    "Functional.libwebsocket": "legacy libwebsockets requires OpenSSL 1.x API",
+    "Functional.pppd": "requires target pppd/chat and virtual serial support",
+    "Functional.librsvg": "legacy librsvg 2.40 test stack; SDK provides librsvg 2.57",
+    "Functional.glib2": "legacy glib 2.46 test stack; SDK provides glib 2.78",
+    "Functional.glib": "legacy glib 2.22/2.46/2.48 test stack; SDK provides glib 2.78",
+}
+_PRIVILEGED_TESTS = {
+    "Functional.glibc": (
+        "modifies /etc/nsswitch.conf and creates users; "
+        "requires a writable root filesystem"
+    ),
 }
 _NETWORK_NAME_PATTERNS = ("from_host",)
 _NETWORK_NAMES = {
@@ -341,6 +367,21 @@ def classify_entry(entry: InventoryEntry) -> None:
             "uses shared Fuego source: " + ", ".join(entry.shared_sources),
         )
         return
+    for name in names:
+        if name in _EXTERNAL_DEPENDENCY_TESTS:
+            set_state(
+                "deferred",
+                "external-deps",
+                _EXTERNAL_DEPENDENCY_TESTS[name],
+            )
+            return
+        if name in _PRIVILEGED_TESTS:
+            set_state(
+                "deferred",
+                "privileged",
+                _PRIVILEGED_TESTS[name],
+            )
+            return
     if any(
         name.startswith(prefix)
         for name in names
