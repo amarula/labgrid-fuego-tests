@@ -885,6 +885,11 @@ Migrated tests
   storage.
 
 
+- ``Functional.BF_serial_tx`` — ``fuego/functional/test_bf_serial_tx.py``.
+  Skips because it requires the board-farm serial client and board serial
+  configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
