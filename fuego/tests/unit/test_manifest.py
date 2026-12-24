@@ -162,3 +162,18 @@ def test_default_manifest_is_valid() -> None:
     )
     assert zlib.url == "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz"
     assert zlib.metadata["binaries"] == ["example", "minigzip"]
+
+    stream = packages["stream"]
+    assert stream.fuego_name == "Benchmark.Stream"
+    assert stream.category == "benchmark"
+    assert stream.version == "5.10"
+    assert stream.build_system == "custom"
+    assert stream.toolchain_required is True
+    assert stream.sha256 == (
+        "977651ffb22de4f5a2fc8a0d8d647b84f3f007c0a77bbdc36ce583872b203f67"
+    )
+    assert stream.url is not None
+    assert stream.url.endswith(
+        "/archive/6703f7504a38a8da96b353cadafa64d3c2d7a2d3.tar.gz"
+    )
+    assert stream.metadata["source_file"] == "stream.c"

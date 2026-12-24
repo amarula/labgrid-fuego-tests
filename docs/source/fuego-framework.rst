@@ -156,6 +156,13 @@ Migrated tests
   zlib ``example`` self-test. It parses the result lines and reproduces the
   Fuego ``test_processing`` checks (one ``zlib test OK`` and no
   ``zlib test FAILED``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.Stream`` — ``fuego/benchmark/test_stream.py``. Uses the pinned
+  upstream STREAM source (version 5.10, commit
+  ``6703f7504a38a8da96b353cadafa64d3c2d7a2d3``), cross-compiles
+  ``stream_c.exe`` with the SDK toolchain, runs the benchmark on the DUT,
+  parses the Copy, Scale, Add and Triad rates, and evaluates the migrated
+  Fuego reference thresholds (each rate ``>= 1`` MB/s). It also rejects
+  STREAM validation failures. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

@@ -1,0 +1,9 @@
+# Automatically generated on fuego by thresholds.awk based on [648, 688] build range
+[Add|ge]
+1
+[Copy|ge]
+1
+[Scale|ge]
+1
+[Triad|ge]
+1
