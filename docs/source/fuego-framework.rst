@@ -641,6 +641,12 @@ Migrated tests
   Deploys the migrated ImageMagick images, MSL incantation, and 21-command
   script, then validates the parsed results. Skips if any of the eight
   ImageMagick programs is missing; they are absent on Voyager.
+- ``Benchmark.sysbench`` — ``fuego/benchmark/test_sysbench.py``. Pins the
+  Fuego sysbench 0.4.8 source and its two cross-compile patches, regenerates
+  ``configure`` with ``autogen.sh``, cross-compiles ``sysbench`` with input
+  output disabled, runs the migrated four-thread CPU prime calculation with
+  validation, and parses the total time and thread fairness metrics. Skips
+  when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Benchmark.Java`` — ``fuego/benchmark/test_java.py``. Fetches the pinned
   Fuego ``java_perf.tar`` SciMark2 and DaCapo 9.12-bach jars from the source
   cache, deploys them, runs the six Java benchmark commands, parses the

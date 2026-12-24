@@ -784,6 +784,22 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  sysbench:
+    fuego_name: Benchmark.sysbench
+    category: benchmark
+    upstream: https://github.com/akopytov/sysbench
+    version: "0.4.8"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.sysbench/sysbench-0.4.8.tar.bz2
+    sha256: e3e763169e0f930f4c7217f131474fe1af2f21c22262d33ac67d6f9300a72c5c
+    build_system: custom
+    patches:
+      - path: malloc_cross_compile_fix.patch
+        strip: 0
+      - path: disable_libtool.patch
+        strip: 0
+    toolchain_required: true
+    tags: [benchmark, cpu, performance]
+    artifacts: [sysbench/sysbench]
   benchmark_java:
     fuego_name: Benchmark.Java
     category: benchmark

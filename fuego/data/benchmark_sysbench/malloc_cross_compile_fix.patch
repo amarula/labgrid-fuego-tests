@@ -1,0 +1,12 @@
+--- configure.ac.orig	2018-10-10 05:33:40.738879288 +0000
++++ configure.ac	2018-10-10 05:34:59.912604101 +0000
+@@ -139,7 +139,8 @@ fi
+ AC_CHECK_SIZEOF(size_t)
+ 
+ # Checks for library functions.
+-AC_FUNC_MALLOC
++# TRB 2018-10-06 omit MALLOC check due to rpl_malloc problem
++#AC_FUNC_MALLOC
+ AC_FUNC_MMAP
+ AC_FUNC_STRERROR_R
+ 
