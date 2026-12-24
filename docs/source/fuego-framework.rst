@@ -533,6 +533,12 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.netperf`` — ``fuego/functional/test_netperf.py``. Reuses the
+  netperf 2.7.0 build for the DUT and host netserver, runs the migrated
+  random UDP_RR stress workload with 50 concurrent tests for five
+  iterations, and validates the iteration markers. The host address can be
+  overridden with ``FUEGO_HOST_IP``. Skips when ``FUEGO_TOOLCHAIN_ENV`` is
+  unset.
 - ``Benchmark.netperf`` — ``fuego/benchmark/test_netperf.py``. Uses the
   pinned upstream netperf 2.7.0 source, builds netperf for the DUT and
   netserver for the test host, runs the migrated TCP_STREAM and TCP_MAERTS
