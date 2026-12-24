@@ -555,6 +555,11 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.perl-xml-simple`` —
+  ``fuego/functional/test_perl_xml_simple.py``. Deploys the Fuego Perl
+  XML::Simple script, test, and data, and validates the single
+  ``xml-simple-test01`` result. On Voyager ``perl`` is installed but
+  ``XML::Simple`` is missing, so the case reports ``TEST-FAIL`` as in Fuego.
 - ``Functional.net-tools`` — ``fuego/functional/test_net_tools.py``. Runs the
   Fuego net-tools command checks (``arp``, ``hostname``, ``ifconfig``,
   ``ipmaddr``, ``iptunnel``, ``netstat``, and ``route``) and validates the

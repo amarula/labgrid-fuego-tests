@@ -1,0 +1,8 @@
+use XML::Simple;
+
+my $p = {
+      test  => "XML::Simple.test",
+           };
+my $x = new XML::Simple;
+my $xml = $x->XMLout($p,NoAttr=>1);
+print $xml;

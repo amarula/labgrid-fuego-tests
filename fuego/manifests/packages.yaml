@@ -741,6 +741,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, kernel, modules]
+  perl_xml_simple:
+    fuego_name: Functional.perl-xml-simple
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, perl, xml]
   net_tools:
     fuego_name: Functional.net-tools
     category: functional
