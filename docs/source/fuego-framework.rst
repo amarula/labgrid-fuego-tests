@@ -937,6 +937,10 @@ Migrated tests
   board provides SDHI device and driver configuration.
 
 
+- ``Functional.serial_rx`` — ``fuego/functional/test_serial_rx.py``. Skips
+  because it requires a serial receive peer and board serial configuration.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 

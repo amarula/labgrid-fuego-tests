@@ -1468,3 +1468,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, storage]
+  functional_serial_rx:
+    fuego_name: Functional.serial_rx
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, serial]
