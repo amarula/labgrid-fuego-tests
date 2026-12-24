@@ -1388,3 +1388,11 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, hardware, irq]
+  functional_audio_playback_test:
+    fuego_name: Functional.audio_playback_test
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, hardware, audio]

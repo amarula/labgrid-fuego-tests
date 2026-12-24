@@ -894,6 +894,11 @@ Migrated tests
   unless the board provides ARCH_TIMER_NAME and ARCH_TIMER_ID configuration.
 
 
+- ``Functional.audio_playback_test`` —
+  ``fuego/functional/test_audio_playback_test.py``. Checks for aplay and skips
+  when audio playback hardware or board-farm transport is unavailable.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
