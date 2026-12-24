@@ -250,6 +250,14 @@ packages:
     toolchain_required: true
     tags: [functional, stress]
     artifacts: [src/stress]
+  nss:
+    fuego_name: Functional.nss
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional]
   nbench_byte:
     fuego_name: Benchmark.nbench_byte
     category: benchmark

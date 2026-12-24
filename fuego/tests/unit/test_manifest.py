@@ -304,6 +304,8 @@ def test_default_manifest_is_valid() -> None:
         "4e67b827a82e13b3d5f6ccd451d6d8bb1a12fa14c6865d1388c6eb69a7d67d22"
     )
     assert stress.metadata["artifacts"] == ["src/stress"]
+    assert packages["nss"].fuego_name == "Functional.nss"
+    assert packages["nss"].build_system == "none"
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"

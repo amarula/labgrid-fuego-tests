@@ -309,6 +309,10 @@ Migrated tests
   ``build_autotools`` recipe, runs the Fuego default stress workload on the
   DUT, and checks the ``successful run completed in`` processing marker.
   Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.nss`` — ``fuego/functional/test_nss.py``. Runs the Fuego
+  ``shlibsign --help`` usage check on the DUT and validates the migrated
+  ``nss`` test-case status. Skips if ``shlibsign`` is not installed on the
+  DUT.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared
