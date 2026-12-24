@@ -964,6 +964,11 @@ Migrated tests
   list and autopkgtest tools are configured.
 
 
+- ``Functional.ptest`` — ``fuego/functional/test_ptest.py``. Runs ptest-runner
+  on the DUT and rejects FAIL/ERROR/XFAIL markers; skips if ptest-runner is
+  unavailable.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
