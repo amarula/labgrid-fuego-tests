@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<image>
+    <read filename="button.gif" />
+    <get width="base-width" height="base-height" />
+    <resize geometry="%[dimensions]" />
+    <get width="resize-width" height="resize-height" />
+    <print output="Image sized from %[base-width]x%[base-height] to %[resize-width]x%[resize-height].\n" />
+    <write filename="button.png" />
+</image>

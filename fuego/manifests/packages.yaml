@@ -754,6 +754,14 @@ packages:
     artifacts:
       - scimark2lib.jar
       - dacapo-9.12-bach.jar
+  imagemagick:
+    fuego_name: Functional.imagemagick
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, images, imagemagick]
   protobuf:
     fuego_name: Functional.protobuf
     category: functional

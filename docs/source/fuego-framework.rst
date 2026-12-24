@@ -555,6 +555,10 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.imagemagick`` — ``fuego/functional/test_imagemagick.py``.
+  Deploys the migrated ImageMagick images, MSL incantation, and 21-command
+  script, then validates the parsed results. Skips if any of the eight
+  ImageMagick programs is missing; they are absent on Voyager.
 - ``Benchmark.Java`` — ``fuego/benchmark/test_java.py``. Fetches the pinned
   Fuego ``java_perf.tar`` SciMark2 and DaCapo 9.12-bach jars from the source
   cache, deploys them, runs the six Java benchmark commands, parses the
