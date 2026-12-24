@@ -172,9 +172,13 @@ priority:
 - ``ready`` — can be migrated with the current framework. Classes are
   ``in-target``, ``simple-build``, ``patched-build``, ``complex-build``, and
   ``git-source`` (supported by manifest ``source_type: git``).
-- ``needs-framework`` — blocked on a framework feature (no classes currently).
+- ``needs-framework`` — blocked on a framework feature, currently
+  ``shared-source`` for tests that source shared Fuego test utilities such as
+  ``$FUEGO_CORE/tests/OpenSSL/openssl.sh``.
 - ``deferred`` — requires special infrastructure: ``fuego-meta``,
-  ``hardware``, ``network-peer``, or ``large-suite``.
+  ``hardware`` (including board-specific tests such as
+  ``Benchmark.BF_power_test``, ``Functional.cmt``, and
+  ``Functional.scifab``), ``network-peer``, or ``large-suite``.
 - ``blocked`` — malformed metadata, ``source-unavailable``, or ``incomplete``.
   Tests whose ``fuego_test.sh`` contains only the Fuego placeholder
   ``FIXTHIS: no test definition!`` (for example ``Functional.fsfuzz`` and

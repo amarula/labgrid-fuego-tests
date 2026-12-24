@@ -276,7 +276,7 @@ def _make_classification_tree(tmp_path: Path) -> Path:
         'function test_run { report "echo ok"; }\n',
     )
     script_test(
-        "Functional.iperf3_server",
+        "Functional.from_host",
         'function test_run { report "echo ok"; }\n',
     )
     script_test(
@@ -323,7 +323,7 @@ def test_migration_classification(tmp_path: Path) -> None:
     assert tests["Functional.fuego_demo"].migration_status == "deferred"
     assert tests["Functional.fuego_demo"].migration_class == "fuego-meta"
     assert tests["Functional.serial_tx"].migration_class == "hardware"
-    assert tests["Functional.iperf3_server"].migration_class == "network-peer"
+    assert tests["Functional.from_host"].migration_class == "network-peer"
     assert tests["Functional.LTP"].migration_class == "large-suite"
     assert tests["Functional.gitrepo"].migration_status == "ready"
     assert tests["Functional.gitrepo"].migration_class == "git-source"
@@ -347,6 +347,63 @@ def test_migration_classification(tmp_path: Path) -> None:
     assert "## Deferred (4)" in backlog
     assert "## Blocked (3)" in backlog
     assert "Functional.ospf6d" in backlog
+
+
+def test_triage_hardware_shared_source_and_local_iperf3(tmp_path: Path) -> None:
+    root = tmp_path / "triage" / "tests"
+
+    def script_test(name: str, script: str) -> Path:
+        path = root / name
+        _write(path / "fuego_test.sh", script)
+        return path
+
+    for name in (
+        "Benchmark.BF_power_test",
+        "Functional.cmt",
+        "Functional.scifab",
+    ):
+        script_test(name, 'function test_run { report "echo ok"; }\n')
+    for name in ("Benchmark.OpenSSL", "Functional.OpenSSL"):
+        script_test(
+            name,
+            "tarball=../OpenSSL/openssl-1.0.0t.tar.gz\n"
+            "source $FUEGO_CORE/tests/OpenSSL/openssl.sh\n"
+            "function test_run { report openssl; }\n",
+        )
+    script_test(
+        "Functional.iperf3_server",
+        'function test_run { report "echo ok"; }\n',
+    )
+
+    inventory = scan_fuego_tests(root)
+    tests = {entry.name: entry for entry in inventory.tests}
+
+    for name in (
+        "Benchmark.BF_power_test",
+        "Functional.cmt",
+        "Functional.scifab",
+    ):
+        assert tests[name].migration_status == "deferred"
+        assert tests[name].migration_class == "hardware"
+    for name in ("Benchmark.OpenSSL", "Functional.OpenSSL"):
+        assert tests[name].migration_status == "needs-framework"
+        assert tests[name].migration_class == "shared-source"
+        assert tests[name].shared_sources == ["OpenSSL/openssl.sh"]
+        assert "OpenSSL/openssl.sh" in tests[name].migration_reasons[0]
+    iperf3 = tests["Functional.iperf3_server"]
+    assert iperf3.migration_status == "ready"
+    assert iperf3.migration_class == "in-target"
+    assert iperf3.shared_sources == []
+
+    summary = summarize(inventory)
+    assert summary["ready"] == 1
+    assert summary["needs_framework"] == 2
+    assert summary["deferred"] == 3
+    assert summary["blocked"] == 0
+    backlog = render(inventory, "backlog")
+    assert "## Ready (1)" in backlog
+    assert "## Needs framework (2)" in backlog
+    assert "## Deferred (3)" in backlog
 
 
 def test_cli_writes_output(tmp_path: Path, capsys) -> None:

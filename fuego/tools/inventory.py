@@ -41,6 +41,7 @@ _MIGRATION_PRIORITIES = {
     "patched-build": 30,
     "complex-build": 40,
     "git-source": 90,
+    "shared-source": 90,
     "fuego-meta": 100,
     "hardware": 100,
     "network-peer": 100,
@@ -69,11 +70,11 @@ _HARDWARE_NAMES = {
     "Functional.sdhi_0",
     "Functional.hciattach",
     "Functional.ipmi",
+    "Benchmark.BF_power_test",
+    "Functional.cmt",
+    "Functional.scifab",
 }
-_NETWORK_NAME_PATTERNS = (
-    "from_host",
-    "iperf3_server",
-)
+_NETWORK_NAME_PATTERNS = ("from_host",)
 _NETWORK_NAMES = {
     "Benchmark.iperf",
     "Benchmark.iperf3",
@@ -109,6 +110,7 @@ class InventoryEntry:
     fail_cases: int = 0
     tarballs: list[str] = field(default_factory=list)
     git_repos: list[str] = field(default_factory=list)
+    shared_sources: list[str] = field(default_factory=list)
     source_urls: list[str] = field(default_factory=list)
     source_version_hint: str | None = None
     build_system: str = "none"
@@ -261,6 +263,16 @@ def _detect_build_system(script: str) -> tuple[str, bool]:
     return "none", False
 
 
+def _extract_shared_sources(script: str) -> list[str]:
+    paths: list[str] = []
+    pattern = re.compile(r"\$FUEGO_CORE/tests/([A-Za-z0-9_./+-]+)")
+    for match in pattern.finditer(_clean_shell_for_detection(script)):
+        path = match.group(1)
+        if path not in paths:
+            paths.append(path)
+    return paths
+
+
 def _extract_required_programs(script: str) -> list[str]:
     programs = []
     for pattern in (
@@ -320,6 +332,13 @@ def classify_entry(entry: InventoryEntry) -> None:
             "blocked",
             "incomplete",
             "fuego_test.sh contains no test definition (FIXTHIS placeholder)",
+        )
+        return
+    if entry.shared_sources:
+        set_state(
+            "needs-framework",
+            "shared-source",
+            "uses shared Fuego source: " + ", ".join(entry.shared_sources),
         )
         return
     if any(
@@ -389,6 +408,7 @@ def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
     tarballs = _extract_assignment(script, "tarball") + _extract_assignment(script, "tarfile")
     tarballs = list(dict.fromkeys(tarballs))
     git_repos = _extract_assignment(script, "gitrepo")
+    shared_sources = _extract_shared_sources(script)
     source_urls = _extract_urls_from_tarball_src(metadata.get("tarball_src"))
     build_system, toolchain_required = _detect_build_system(script)
     specs = spec.get("specs") if isinstance(spec.get("specs"), dict) else {}
@@ -425,6 +445,7 @@ def scan_entry(path: Path, manifest: dict[str, Any]) -> InventoryEntry:
         fail_cases=len(fail_cases),
         tarballs=tarballs,
         git_repos=git_repos,
+        shared_sources=shared_sources,
         source_urls=source_urls,
         source_version_hint=_version_hint(tarballs) or _version_hint(data_files),
         build_system=build_system,
