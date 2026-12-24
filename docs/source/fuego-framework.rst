@@ -324,6 +324,10 @@ Migrated tests
   ``-std=gnu89``, runs the ``-S`` and ``-W`` workloads in a temporary DUT
   directory, parses the eight rates, and evaluates the migrated Fuego
   reference thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Functional.brctl`` — ``fuego/functional/test_brctl.py``. Deploys the Fuego
+  brctl test scripts, runs the 6 bridge add/delete/show/set cases, and
+  validates the parsed status results. Skips if ``brctl`` is not installed on
+  the DUT.
 - ``Benchmark.nbench_byte`` — ``fuego/benchmark/test_nbench_byte.py``. Uses
   the pinned Fuego nbench 2.2.3 source, applies the Fuego Makefile patch to
   disable host pointer probing, builds ``nbench`` with the shared

@@ -322,6 +322,8 @@ def test_default_manifest_is_valid() -> None:
     assert tiobench.patches == (
         PatchSpec("tiobench-fix-conflicting-types.patch", 1),
     )
+    assert packages["brctl"].fuego_name == "Functional.brctl"
+    assert packages["brctl"].build_system == "none"
     nbench = packages["nbench_byte"]
     assert nbench.fuego_name == "Benchmark.nbench_byte"
     assert nbench.version == "2.2.3"

@@ -269,6 +269,14 @@ packages:
     toolchain_required: true
     tags: [functional, memory]
     artifacts: [linus_stress]
+  brctl:
+    fuego_name: Functional.brctl
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, network]
   tiobench:
     fuego_name: Benchmark.tiobench
     category: benchmark
