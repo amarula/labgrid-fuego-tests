@@ -1,0 +1,8 @@
+[max_latency|le]
+100
+
+[min_latency|le]
+100
+
+[avg_latency|le]
+100
