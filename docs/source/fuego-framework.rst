@@ -460,6 +460,10 @@ Migrated tests
   Fuego ethtool test scripts and board helper library, runs the ``help``,
   ``show`` and ``driver`` checks on the DUT, and validates the parsed status
   results. Skips if ``ethtool`` is not installed on the DUT.
+- ``Functional.file`` — ``fuego/functional/test_file.py``. Deploys the Fuego
+  ``file`` command test scripts, runs the help and bash-script detection
+  checks on the DUT, and validates the parsed status results. Skips if
+  ``file`` is not installed on the DUT.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test

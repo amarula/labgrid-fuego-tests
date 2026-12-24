@@ -580,6 +580,14 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, network]
+  file:
+    fuego_name: Functional.file
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "1"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, utilities]
   tiff:
     fuego_name: Functional.tiff
     category: functional
