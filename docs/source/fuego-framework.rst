@@ -533,6 +533,12 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Benchmark.netpipe`` — ``fuego/benchmark/test_netpipe.py``. Uses the
+  pinned NetPIPE 3.7.1 source, builds ``NPtcp`` for both the DUT and the
+  test host, starts the host peer with the shared ``host_peer`` helpers,
+  runs the migrated TCP throughput benchmark, and evaluates the four Fuego
+  size thresholds. The host address can be overridden with
+  ``FUEGO_HOST_IP``. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.giflib`` — ``fuego/functional/test_giflib.py``. Uses upstream
   giflib 4.1.6, the last release that ships the complete legacy ``util/``
   tool set required by the Fuego test. It cross-compiles the 26 utilities

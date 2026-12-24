@@ -717,6 +717,20 @@ packages:
       - util/raw2gif
       - util/rgb2gif
       - util/text2gif
+  netpipe:
+    fuego_name: Benchmark.netpipe
+    category: benchmark
+    upstream: https://netpipe.sourceforge.io/
+    version: "3.7.1"
+    url: https://bitbucket.org/fuegotest/fuego-core/raw/master/tests/Benchmark.netpipe/NetPIPE-3.7.1.tar.gz
+    sha256: b088cd917746e37bbaf86cc34fcc84cd2cbaf8060e90c2f3deeddd47f96b1a1a
+    build_system: custom
+    patches:
+      - path: netpipe-makefile.patch
+        strip: 1
+    toolchain_required: true
+    tags: [benchmark, network, throughput]
+    artifacts: [NPtcp]
   boost:
     fuego_name: Functional.boost
     category: functional

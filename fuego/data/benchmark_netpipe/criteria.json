@@ -1,0 +1,37 @@
+{
+    "schema_version":"1.0",
+    "criteria":[
+        {
+            "tguid":"default.size-1024.throughput",
+            "reference":{
+                "operator":"gt",
+                "value":20
+            }
+        },
+        {
+            "tguid":"default.size-8192.throughput",
+            "reference":{
+                "operator":"gt",
+                "value":100
+            }
+        },
+        {
+            "tguid":"default.size-262144.throughput",
+            "reference":{
+                "operator":"gt",
+                "value":400
+            }
+        },
+        {
+            "tguid":"default.size-4194304.throughput",
+            "reference":{
+                "operator":"gt",
+                "value":400
+            }
+        },
+        {
+            "tguid":"default",
+            "min_pass":4
+        }
+    ]
+}
