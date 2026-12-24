@@ -339,6 +339,13 @@ Migrated tests
   ``build_custom`` recipe, and runs the benchmark on the DUT. It parses the
   nbench indexes and per-test new-index scores and evaluates the migrated
   Fuego reference thresholds. Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.hackbench`` — ``fuego/benchmark/test_hackbench.py``. Uses the
+  pinned upstream rt-tests 2.11 source, builds the ``hackbench`` binary with
+  the shared ``build_custom`` recipe and explicit ``CC``/``CFLAGS`` make
+  overrides, and runs the Fuego ``default``, ``pipes``, ``threads`` and
+  ``stress`` specs (``stress`` is marked ``slow``). It parses the elapsed
+  ``Time`` value and evaluates the migrated Fuego criteria (``Time <= 100``
+  and ``min_pass: 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.tiff`` — ``fuego/functional/test_tiff.py``. Uses the pinned
   upstream libtiff 4.7.1 source, builds libtiff and the 12 required tools with
   the SDK toolchain, and deploys them with the migrated Fuego TIFF test
