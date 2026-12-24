@@ -9,3 +9,4 @@ Labgrid against a Linux device under test.
    :caption: Contents:
 
    structure.rst
+   fuego-framework.rst

@@ -1,0 +1,20 @@
+# Package manifest for migrated Fuego tests.
+#
+# Each entry pins the latest stable upstream release:
+#
+# packages:
+#   example:
+#     fuego_name: Functional.example
+#     category: functional
+#     upstream: https://example.org/project
+#     version: 1.2.3
+#     url: https://example.org/project-1.2.3.tar.gz
+#     sha256: <64 hex characters>
+#     build_system: make       # make, autotools, cmake, none
+#     patches:
+#       - path: example.patch
+#         strip: 1
+#     toolchain_required: true
+#     expected_arch: aarch64
+#     tags: [functional]
+packages: {}

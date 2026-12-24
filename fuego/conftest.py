@@ -1,0 +1,116 @@
+"""Pytest fixtures shared by migrated Fuego tests."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from fuego.helpers.build import BuildContext, SourceCache
+from fuego.helpers.deploy import Deployer
+from fuego.helpers.manifest import PackageSpec, load_manifest
+from fuego.helpers.run import RemoteRunner
+from fuego.helpers.toolchain import ToolchainEnvironment
+
+if TYPE_CHECKING:
+    from labgrid import Target
+
+    from common.com_type.types_support import CommandProtocol
+
+
+DEFAULT_MANIFEST = Path(__file__).parent / "manifests" / "packages.yaml"
+
+
+@pytest.fixture(scope="session")
+def fuego_command(target: Target) -> CommandProtocol:
+    """Return a CommandProtocol for the DUT.
+
+    The Labgrid driver can be overridden with ``FUEGO_COMMAND_DRIVER`` (default:
+    ``ShellDriver``). ``FUEGO_COMMAND_PROTOCOL_NAME`` selects a named
+    CommandProtocol driver if needed.
+    """
+    from common.com_helpers.driver_helpers import get_command_protocol
+
+    driver_name = os.environ.get("FUEGO_COMMAND_DRIVER", "ShellDriver")
+    protocol_name = os.environ.get("FUEGO_COMMAND_PROTOCOL_NAME")
+    return get_command_protocol(target, driver_name, protocol_name=protocol_name)
+
+
+@pytest.fixture(scope="session")
+def fuego_runner(fuego_command: CommandProtocol) -> RemoteRunner:
+    """Return a RemoteRunner bound to the DUT command protocol."""
+    return RemoteRunner(fuego_command)
+
+
+@pytest.fixture(scope="session")
+def fuego_file_transfer(target: Target) -> Any | None:
+    """Optionally return a FileTransferProtocol driver selected by environment."""
+    driver_name = os.environ.get("FUEGO_FILE_TRANSFER_DRIVER")
+    if not driver_name:
+        return None
+    driver = target.get_driver(driver_name)
+    if driver is None:
+        pytest.fail(f"Configured Fuego file-transfer driver not found: {driver_name}")
+    target.activate(driver)
+    return driver
+
+
+@pytest.fixture(scope="session")
+def fuego_deployer(
+    fuego_command: CommandProtocol,
+    fuego_file_transfer: Any | None,
+) -> Deployer:
+    """Return a Deployer bound to the DUT."""
+    return Deployer(fuego_command, file_transfer=fuego_file_transfer)
+
+
+@pytest.fixture(scope="session")
+def fuego_toolchain() -> ToolchainEnvironment:
+    """Load the SDK environment script from ``FUEGO_TOOLCHAIN_ENV``."""
+    script = os.environ.get("FUEGO_TOOLCHAIN_ENV")
+    if not script:
+        pytest.skip("FUEGO_TOOLCHAIN_ENV is not set; skipping build test")
+    return ToolchainEnvironment.from_environment()
+
+
+@pytest.fixture(scope="session")
+def fuego_manifest() -> dict[str, PackageSpec]:
+    """Load the pinned package manifest."""
+    manifest = os.environ.get("FUEGO_MANIFEST", str(DEFAULT_MANIFEST))
+    return load_manifest(manifest)
+
+
+@pytest.fixture(scope="session")
+def fuego_source_cache() -> SourceCache:
+    """Return the default source archive cache."""
+    return SourceCache()
+
+
+@pytest.fixture(scope="session")
+def fuego_workdir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Return a session-scoped host build workspace."""
+    return tmp_path_factory.mktemp("fuego")
+
+
+@pytest.fixture(scope="session")
+def fuego_build_factory(
+    fuego_workdir: Path,
+    fuego_source_cache: SourceCache,
+):
+    """Return a factory creating isolated BuildContext instances."""
+
+    def factory(
+        name: str,
+        *,
+        toolchain: ToolchainEnvironment | None = None,
+        timeout: float = 3600.0,
+    ) -> BuildContext:
+        return BuildContext(
+            workdir=fuego_workdir / name,
+            toolchain=toolchain,
+            source_cache=fuego_source_cache,
+            timeout=timeout,
+        )
+
+    return factory
