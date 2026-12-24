@@ -549,6 +549,14 @@ Migrated tests
   configurable DUT data directory via ``resolve_baseline_dir()``; the first
   default run saves a warning-marked baseline and fails as in Fuego, and the
   ``save_baseline`` mode writes a clean baseline for subsequent comparisons.
+- ``Functional.iptables`` — ``fuego/functional/test_iptables.py``. Runs the
+  nine Fuego iptables filter, mangle, raw, chain, and save checks on the DUT,
+  validating the parsed results. Rules are saved before the run and restored
+  in ``finally``; skips if ``iptables``, ``iptables-save``, or
+  ``iptables-restore`` is missing or the existing rules cannot be saved. On
+  Voyager the mangle ``TOS`` and ``raw`` table cases fail because the target
+  kernel lacks those tables; the other seven cases pass and the original
+  rules are restored.
 - ``Functional.kmod`` — ``fuego/functional/test_kmod.py``. Runs the Fuego
   ``insmod``, ``lsmod``, ``modinfo``, ``rmmod``, ``depmod``, ``modprobe``, and
   ``kmod list`` checks against the ``rfcomm`` module, validates nine status
