@@ -79,7 +79,9 @@ Helpers
 - ``SourceCache.fetch()`` downloads and verifies pinned archives or single
   source files, using ``FUEGO_SRC_CACHE`` for caching.
 - ``BuildContext.prepare()`` extracts archives by default, or copies a single
-  pinned source file when the manifest sets ``source_type: file``.
+  pinned source file when the manifest sets ``source_type: file``. The
+  ``source_filename`` metadata field can rename the fetched file before
+  patches are applied.
 - ``extract_archive()`` safely extracts tar/zip archives and can strip the
   single top-level source directory.
 - ``apply_patch()`` applies patches with a configurable strip level.
@@ -182,6 +184,13 @@ Migrated tests
   encode/decode/transform and ``cmp`` test cases and evaluates the migrated
   Fuego criteria (``default`` with ``min_pass: 12``). Skips when
   ``FUEGO_TOOLCHAIN_ENV`` is unset.
+- ``Benchmark.linpack`` — ``fuego/benchmark/test_linpack.py``. Uses the pinned
+  upstream Netlib ``linpackc.new`` source, renames it to ``linpack.c``,
+  applies the migrated Fuego patch to make it non-interactive, and
+  cross-compiles it with ``-std=gnu89 -O -lm`` using the SDK toolchain. It
+  runs the benchmark on the DUT, averages the KFLOPS rows as the Fuego parser
+  does, and evaluates the migrated Fuego reference threshold
+  (``linpack >= 1``). Skips when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 
 Running framework tests
 -----------------------

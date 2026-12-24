@@ -206,6 +206,30 @@ def test_build_context_prepare_single_file_source(tmp_path: Path) -> None:
     assert (source / "whetstone.c").read_text() == source_file.read_text()
 
 
+def test_build_context_prepare_single_file_with_source_filename(tmp_path: Path) -> None:
+    source_file = tmp_path / "upstream-source"
+    source_file.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    digest = hashlib.sha256(source_file.read_bytes()).hexdigest()
+    spec = PackageSpec(
+        name="linpack",
+        version="2009-08-27",
+        url=f"file://{source_file}",
+        sha256=digest,
+        source_type="file",
+        build_system="custom",
+        metadata={"source_filename": "linpack.c"},
+    )
+    context = BuildContext(
+        workdir=tmp_path / "work",
+        source_cache=SourceCache(tmp_path / "cache"),
+    )
+
+    source = context.prepare(spec)
+
+    assert (source / "linpack.c").is_file()
+    assert not (source / "upstream-source").exists()
+
+
 def test_build_context_run_failure_and_missing_artifact(tmp_path: Path) -> None:
     context = BuildContext(workdir=tmp_path / "work")
     with pytest.raises(BuildError, match="exit code 3"):

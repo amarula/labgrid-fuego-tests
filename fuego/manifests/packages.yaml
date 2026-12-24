@@ -114,3 +114,18 @@ packages:
       - testimg.jpg
       - testprog.jpg
       - testimgp.jpg
+  linpack:
+    fuego_name: Benchmark.linpack
+    category: benchmark
+    upstream: https://netlib.org/benchmark/linpackc.new
+    version: "2009-08-27"
+    url: https://netlib.org/benchmark/linpackc.new
+    sha256: a63f2ec86512959f1fd926bfafb85905b2d7b7402942ffae3af374d48745e97e
+    source_type: file
+    source_filename: linpack.c
+    build_system: custom
+    patches:
+      - path: linpack.c.patch
+        strip: 0
+    toolchain_required: true
+    tags: [benchmark, cpu, numerical]

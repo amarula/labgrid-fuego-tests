@@ -256,7 +256,12 @@ class BuildContext:
         target_root.mkdir(parents=True, exist_ok=True)
         if package.source_type == "file":
             source_root = target_root
-            shutil.copy2(archive, source_root / archive.name)
+            source_name = str(package.metadata.get("source_filename", archive.name))
+            if Path(source_name).name != source_name or source_name in {"", ".", ".."}:
+                raise BuildError(
+                    f"Package {package.name!r}: invalid source_filename {source_name!r}"
+                )
+            shutil.copy2(archive, source_root / source_name)
         else:
             source_root = extract_archive(archive, target_root, strip_root=True)
         if package.patches:

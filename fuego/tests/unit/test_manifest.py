@@ -226,3 +226,17 @@ def test_default_manifest_is_valid() -> None:
     )
     assert jpeg.url == "https://www.ijg.org/files/jpegsrc.v10.tar.gz"
     assert "testorig.jpg" in jpeg.metadata["test_files"]
+
+    linpack = packages["linpack"]
+    assert linpack.fuego_name == "Benchmark.linpack"
+    assert linpack.category == "benchmark"
+    assert linpack.version == "2009-08-27"
+    assert linpack.source_type == "file"
+    assert linpack.build_system == "custom"
+    assert linpack.toolchain_required is True
+    assert linpack.sha256 == (
+        "a63f2ec86512959f1fd926bfafb85905b2d7b7402942ffae3af374d48745e97e"
+    )
+    assert linpack.url == "https://netlib.org/benchmark/linpackc.new"
+    assert linpack.metadata["source_filename"] == "linpack.c"
+    assert linpack.patches == (PatchSpec("linpack.c.patch", 0),)
