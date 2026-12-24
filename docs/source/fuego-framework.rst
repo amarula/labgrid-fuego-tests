@@ -111,6 +111,10 @@ Helpers
 - ``baselines.py`` provides persistent DUT baseline helpers
   (``write_baseline()``, ``read_baseline()``, ``format_diff()``, and
   ``check_ok_output()``) used by the stateful snapshot tests.
+- ``fuego_suite.py`` provides helpers for in-target Fuego command suites:
+  ``check_suite_output()`` validates `` -> name: TEST-PASS/FAIL`` results,
+  ``require_programs()`` skips when DUT programs are missing, and
+  ``deploy_command_suite()`` stages the scripts and supporting assets.
 
 Pytest fixtures
 ---------------
