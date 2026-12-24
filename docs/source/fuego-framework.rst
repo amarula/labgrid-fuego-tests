@@ -508,6 +508,12 @@ Migrated tests
   from DUT capabilities (``expect``, ``tr``, root, python3, syslog), serves
   the wget fixture locally, and validates the busybox command test statuses.
   Skips if ``busybox`` is not installed on the DUT.
+- ``Functional.giflib`` — ``fuego/functional/test_giflib.py``. Uses upstream
+  giflib 4.1.6, the last release that ships the complete legacy ``util/``
+  tool set required by the Fuego test. It cross-compiles the 26 utilities
+  statically with the SDK toolchain, deploys them with the migrated test
+  images and script, and validates the 26 ``TEST-N OK/FAIL`` results. Skips
+  when ``FUEGO_TOOLCHAIN_ENV`` is unset.
 - ``Functional.boost`` — ``fuego/functional/test_boost.py``. Uses the pinned
   Fuego Boost example sources, applies the migrated Boost 1.84 portability
   patch, cross-compiles the 16 example programs with the SDK ``CXX`` and

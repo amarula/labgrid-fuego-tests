@@ -663,6 +663,44 @@ packages:
     build_system: none
     toolchain_required: false
     tags: [functional, busybox, utilities]
+  # 4.1.6 is the last upstream release that ships the full legacy util/ set.
+  giflib:
+    fuego_name: Functional.giflib
+    category: functional
+    upstream: https://sourceforge.net/projects/giflib/
+    version: "4.1.6"
+    url: https://download.sourceforge.net/giflib/giflib-4.x/giflib-4.1.6.tar.gz
+    sha256: ceca77dcd29eb6f6d0336414dfecc9094413f71c3b589afcf96bb72fbfb08ce0
+    build_system: autotools
+    toolchain_required: true
+    tags: [functional, image, gif]
+    artifacts:
+      - util/gif2epsn
+      - util/gif2ps
+      - util/gif2rgb
+      - util/gifasm
+      - util/gifbg
+      - util/gifclip
+      - util/gifclrmp
+      - util/gifcomb
+      - util/giffix
+      - util/giffiltr
+      - util/gifflip
+      - util/gifhisto
+      - util/gifinfo
+      - util/gifinter
+      - util/gifinto
+      - util/gifovly
+      - util/gifpos
+      - util/gifrotat
+      - util/gifrsize
+      - util/gifspnge
+      - util/giftext
+      - util/gifwedge
+      - util/icon2gif
+      - util/raw2gif
+      - util/rgb2gif
+      - util/text2gif
   boost:
     fuego_name: Functional.boost
     category: functional
