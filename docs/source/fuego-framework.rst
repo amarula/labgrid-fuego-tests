@@ -880,6 +880,11 @@ Migrated tests
   NuttX/Spresense board tooling and kernel build support.
 
 
+- ``Benchmark.reboot`` — ``fuego/benchmark/test_reboot.py``. Skips because
+  reboot benchmarking requires board reboot control and persistent target
+  storage.
+
+
 Build-test triage
 ~~~~~~~~~~~~~~~~~
 
