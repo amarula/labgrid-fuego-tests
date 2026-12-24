@@ -555,6 +555,12 @@ Migrated tests
   (``uvesafb``) and ``ufs`` specs, and validates the ``depmod``, ``insmod``,
   ``lsmod``, ``modinfo``, ``modprobe``, and ``rmmod`` results. Skips when the
   module tools are missing or the selected module is not available on the DUT.
+- ``Functional.openvpn`` — ``fuego/functional/test_openvpn.py``. Deploys
+  the Fuego openvpn script, tests, data, and board helper, applies the client
+  server address from ``FUEGO_OPENVPN_SRV_IP`` (default ``127.0.0.1``), runs
+  the genkey and client/server cases, and validates the 11 parsed results.
+  Skips if ``openvpn``, ``netstat``, or ``ifconfig`` is missing, or when
+  ``/dev/net/tun`` is unavailable; ``openvpn`` is absent on Voyager.
 - ``Functional.openhpid`` — ``fuego/functional/test_openhpid.py``. Deploys
   the Fuego openhpid script, test, and board helper, runs the ps case, and
   validates the parsed result. Skips if ``openhpid`` is missing on the DUT.

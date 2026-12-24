@@ -1005,6 +1005,14 @@ packages:
       - tools/tiffsplit
       - tools/tiffcp
       - tools/tiffcrop
+  openvpn:
+    fuego_name: Functional.openvpn
+    category: functional
+    upstream: https://bitbucket.org/fuegotest/fuego-core
+    version: "2.00"
+    build_system: none
+    toolchain_required: false
+    tags: [functional, services, vpn, openvpn]
   openhpid:
     fuego_name: Functional.openhpid
     category: functional
