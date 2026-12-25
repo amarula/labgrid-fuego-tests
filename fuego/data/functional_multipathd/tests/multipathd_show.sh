@@ -8,10 +8,7 @@ service_status=$(get_service_status multipathd)
 
 exec_service_on_target multipathd stop
 
-if [ -f /etc/multipath.conf ]
-then
-    cp /etc/multipath.conf /etc/multipath.conf_bak
-fi
+fuego_backup_path /etc/multipath.conf
 
 if [ -f /etc/multipath.conf.example ]
 then
@@ -19,12 +16,7 @@ then
 fi
 
 restore_target() {
-    if [ -f /etc/multipath.conf_bak ]
-    then
-        mv /etc/multipath.conf_bak /etc/multipath.conf
-    else
-        rm -f /etc/multipath.conf
-    fi
+    fuego_restore_path /etc/multipath.conf
 }
 
 if exec_service_on_target multipathd start

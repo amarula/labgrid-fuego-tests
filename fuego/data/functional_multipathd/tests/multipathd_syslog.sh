@@ -12,33 +12,17 @@ service_status=$(get_service_status multipathd)
 exec_service_on_target multipathd stop
 exec_service_on_target $logger_service stop
 
-if [ -f /etc/multipath.conf ]
-then
-    cp /etc/multipath.conf /etc/multipath.conf_bak
-fi
+fuego_backup_path /etc/multipath.conf
 
 if [ -f /etc/multipath.conf.example ]
 then
     cp /etc/multipath.conf.example /etc/multipath.conf
 fi
 
-if [ -f /var/log/syslog ]
-then
-    mv /var/log/syslog /var/log/syslog_bak
-fi
+fuego_backup_path /var/log/syslog
 
 restore_target() {
-    if [ -f /etc/multipath.conf_bak ]
-    then
-        mv /etc/multipath.conf_bak /etc/multipath.conf
-    else
-        rm -f /etc/multipath.conf
-    fi
-
-    if [ -f /var/log/syslog_bak ]
-    then
-        mv /var/log/syslog_bak /var/log/syslog
-    fi
+    fuego_restore_path /etc/multipath.conf /var/log/syslog
 }
 
 exec_service_on_target $logger_service restart

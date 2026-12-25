@@ -25,17 +25,14 @@ set_service_file() {
 }
 
 setup_routine() {
+    test_type=$1
     set_service_file
     service_status=$(get_service_status $service_name)
     module_status=$(get_module_status tun)
     exec_service_on_target $service_name stop
 
-    if [ -f $config_file ]
-    then
-        mv $config_file "${config_file}_bak"
-    fi
+    fuego_backup_path $config_file /etc/openvpn/host-target.key /dev/net
 
-    test_type=$1
     if [ "$test_type" = "client" ]
     then
         cp data/testcli.conf $config_file
@@ -43,35 +40,14 @@ setup_routine() {
         cp data/testsrv.conf $config_file
     fi
 
-    if [ -f /etc/openvpn/host-target.key ]
-    then
-        mv /etc/openvpn/host-target.key /etc/openvpn/host-target.key_bak
-    fi
     cp data/host-target.key /etc/openvpn/host-target.key
 
-    if [ -d /dev/net ]
-    then
-        mv /dev/net /dev/net_bak
-    fi
     mkdir -m 755 /dev/net
     mknod /dev/net/tun c 10 200
 }
 
 restore_routine() {
-    if [ -d /dev/net_bak ]
-    then
-        mv /dev/net_bak /dev/net
-    fi
-    rm $config_file
-    if [ -f "${config_file}_bak" ]
-    then
-        mv "${config_file}_bak" $config_file
-    fi
-    rm -r /etc/openvpn/host-target.key
-    if [ -f /etc/openvpn/host-target.key_bak ]
-    then
-        mv /etc/openvpn/host-target.key_bak /etc/openvpn/host-target.key
-    fi
+    fuego_restore_path $config_file /etc/openvpn/host-target.key /dev/net
     if [ "$module_status" = "unloaded" ]
     then
         modprobe -r tun

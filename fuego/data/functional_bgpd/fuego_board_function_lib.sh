@@ -114,3 +114,36 @@ get_module_status() {
     fi
     echo $module_status
 }
+
+# Generic backup and restore helpers for target paths modified by tests.
+# The original path is moved to PATH.fuego_bak. If the path did not exist,
+# PATH.fuego_absent is created so restore removes anything the test created.
+fuego_backup_path() {
+    for fuego_path in "$@"
+    do
+        rm -rf "${fuego_path}.fuego_bak"
+        rm -f "${fuego_path}.fuego_absent"
+        if [ -e "$fuego_path" ] || [ -L "$fuego_path" ]
+        then
+            mv "$fuego_path" "${fuego_path}.fuego_bak"
+        else
+            : > "${fuego_path}.fuego_absent"
+        fi
+    done
+}
+
+fuego_restore_path() {
+    for fuego_path in "$@"
+    do
+        if [ -e "${fuego_path}.fuego_bak" ] || [ -L "${fuego_path}.fuego_bak" ]
+        then
+            rm -rf "$fuego_path"
+            mv "${fuego_path}.fuego_bak" "$fuego_path"
+            rm -f "${fuego_path}.fuego_absent"
+        elif [ -e "${fuego_path}.fuego_absent" ]
+        then
+            rm -rf "$fuego_path"
+            rm -f "${fuego_path}.fuego_absent"
+        fi
+    done
+}

@@ -9,12 +9,16 @@ test="ps"
 
 set_init_manager
 
+restore_target() {
+    exec_service_on_target ospfd stop
+    exec_service_on_target zebra stop
+    fuego_restore_path /etc/quagga/ospfd.conf /etc/quagga/zebra.conf
+}
+trap 'restore_target' 0
+
 exec_service_on_target ospfd stop
 exec_service_on_target zebra stop
-
-#Backup the config file
-mv /etc/quagga/ospfd.conf /etc/quagga/ospfd.conf.bck
-mv /etc/quagga/zebra.conf /etc/quagga/zebra.conf.bck
+fuego_backup_path /etc/quagga/ospfd.conf /etc/quagga/zebra.conf
 
 cp data/ospfd.conf /etc/quagga/ospfd.conf
 cp data/zebra.conf /etc/quagga/zebra.conf
@@ -57,6 +61,4 @@ else
     echo " -> $test: TEST-PASS"
 fi
 
-#Restore the config file
-mv /etc/quagga/ospfd.conf.bck /etc/quagga/ospfd.conf
-mv /etc/quagga/zebra.conf.bck /etc/quagga/zebra.conf
+restore_target

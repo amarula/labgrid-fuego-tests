@@ -9,14 +9,12 @@ snmpd_status=$(get_service_status snmpd)
 
 exec_service_on_target snmpd stop
 
-mv /etc/hosts /etc/hosts_bak
+fuego_backup_path /etc/hosts /etc/snmp/snmpd.conf
 cp data/bind9/hosts /etc/hosts
-mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf_bak
 cp data/net-snmp/snmpd.conf /etc/snmp/snmpd.conf
 
 restore_target() {
-    mv /etc/hosts_bak /etc/hosts
-    mv /etc/snmp/snmpd.conf_bak /etc/snmp/snmpd.conf
+    fuego_restore_path /etc/hosts /etc/snmp/snmpd.conf
 }
 
 if exec_service_on_target snmpd start

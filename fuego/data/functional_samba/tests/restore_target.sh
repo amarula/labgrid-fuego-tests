@@ -5,19 +5,26 @@
 . ./fuego_board_function_lib.sh
 set_init_manager
 
-if [ -f /etc/samba/smb.conf_bak ]
-then
-    mv /etc/samba/smb.conf_bak /etc/samba/smb.conf
-fi
-mv data/smb06.conf_bak data/smb06.conf
+samba_restore_conf
+samba_cleanup_artifacts
 
-if [ "$(tail -n 1 $1)" = "active" -o "$(tail -n 1 $1)" = "unknown" ]
+if [ -n "$1" ] && [ -f "$1" ]
 then
-    exec_service_on_target iptables start
-fi
-if [ "$(head -n 1 $1)" = "inactive" ]
-then
-    exec_service_on_target smb stop
+    if [ "$(tail -n 1 "$1")" = "active" -o "$(tail -n 1 "$1")" = "unknown" ]
+    then
+        exec_service_on_target iptables start
+    fi
+    if [ "$(head -n 1 "$1")" = "inactive" ]
+    then
+        exec_service_on_target smb stop
+    fi
 fi
 
-rm -fr $1
+if id test_for_fuego >/dev/null 2>&1
+then
+    smbpasswd -x test_for_fuego >/dev/null 2>&1 || true
+    rm -rf /home/test_for_fuego
+    userdel -f test_for_fuego >/dev/null 2>&1 || true
+fi
+
+rm -f "$1"

@@ -37,7 +37,7 @@ else
     echo " -> $test: TEST-PASS"
 fi
 
-if [ $tst_mod_flag=1 ]
+if [ "$tst_mod_flag" = "1" ]
 then
     insmod $tst_mod_file
 fi

@@ -12,20 +12,11 @@ set_init_manager
 service_status=$(get_service_status nfs-mountd)
 exec_service_on_target nfs-mountd stop
 
-if [ -f /etc/exports ]
-then
-    mv /etc/exports /etc/exports_bak
-fi
-
+fuego_backup_path /etc/exports
 touch /etc/exports
 
 restore_target() {
-    if [ -f /etc/exports_bak ]
-    then
-        mv /etc/exports_bak /etc/exports
-    else
-        rm -f /etc/exports
-    fi
+    fuego_restore_path /etc/exports
 }
 
 if exec_service_on_target nfs-mountd start

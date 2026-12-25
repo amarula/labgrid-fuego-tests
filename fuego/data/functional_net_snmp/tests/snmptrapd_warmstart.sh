@@ -12,22 +12,13 @@ logger_service=$(detect_logger_service)
 exec_service_on_target snmptrapd stop
 exec_service_on_target $logger_service stop
 
-mv /etc/snmp/snmptrapd.conf /etc/snmp/snmptrapd.conf_bak
+fuego_backup_path /etc/snmp/snmptrapd.conf $snmptrapd_logfile
 cp data/net-snmp/snmptrapd.conf /etc/snmp/snmptrapd.conf
 
 restore_target() {
-    mv /etc/snmp/snmptrapd.conf_bak /etc/snmp/snmptrapd.conf
-    if [ -f $snmptrapd_logfile"_bak" ]
-    then
-        mv $snmptrapd_logfile"_bak" $snmptrapd_logfile
-    fi
+    fuego_restore_path /etc/snmp/snmptrapd.conf $snmptrapd_logfile
 }
 
-
-if [ -f $snmptrapd_logfile ]
-then
-    mv $snmptrapd_logfile $snmptrapd_logfile"_bak"
-fi
 
 exec_service_on_target $logger_service restart
 

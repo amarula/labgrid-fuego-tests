@@ -8,6 +8,17 @@ test="deny_no_user"
 
 set_init_manager
 
+restore_target() {
+    rm -rf /home/test_for_fuego test_dir
+    if id test_for_fuego >/dev/null 2>&1
+    then
+        userdel -f test_for_fuego >/dev/null 2>&1 || true
+    fi
+    at -d $(at -l 2>/dev/null | cut -b 1-2) >/dev/null 2>&1 || true
+    fuego_restore_path /etc/at.allow /etc/at.deny
+}
+trap 'restore_target' 0
+
 exec_service_on_target atd stop
 
 if exec_service_on_target atd start
@@ -19,9 +30,14 @@ else
     exit
 fi
 
+fuego_backup_path /etc/at.deny
 cp data/at_no.deny /etc/at.deny
 
-useradd test_for_fuego
+if ! id test_for_fuego >/dev/null 2>&1
+then
+    useradd test_for_fuego
+fi
+mkdir -p /home/test_for_fuego
 cp data/test_add.sh /home/test_for_fuego/
 
 su - test_for_fuego -c "at -f /home/test_for_fuego/test_add.sh now + 5 minutes" > log 2>&1
@@ -35,9 +51,5 @@ rm log
 
 sleep 5
 
-rm -fr /home/test_for_fuego
-userdel -f test_for_fuego
-rm -f /etc/at.deny
-at -d $(at -l | cut -b 1-2)
-
+restore_target
 exec_service_on_target atd stop

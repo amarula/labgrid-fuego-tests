@@ -114,3 +114,81 @@ get_module_status() {
     fi
     echo $module_status
 }
+
+# Samba test helpers: preserve target files and remove everything created.
+samba_restore_conf() {
+    if [ -f /etc/samba/smb.conf_bak ]
+    then
+        mv /etc/samba/smb.conf_bak /etc/samba/smb.conf
+    elif [ -f /etc/samba/smb.conf_fuego_created ]
+    then
+        rm -f /etc/samba/smb.conf
+    fi
+    rm -f /etc/samba/smb.conf_fuego_created
+}
+
+samba_backup_conf() {
+    if [ -f /etc/samba/smb.conf ]
+    then
+        mv /etc/samba/smb.conf /etc/samba/smb.conf_bak
+        rm -f /etc/samba/smb.conf_fuego_created
+    else
+        rm -f /etc/samba/smb.conf_bak
+        : > /etc/samba/smb.conf_fuego_created
+    fi
+}
+
+samba_make_dir() {
+    if [ ! -d "$1" ]
+    then
+        mkdir -p "$1"
+        touch ".fuego-samba-$2-created"
+    fi
+}
+
+samba_cleanup_dir() {
+    if [ -f ".fuego-samba-$2-created" ]
+    then
+        rm -rf "$1"
+        rm -f ".fuego-samba-$2-created"
+    fi
+}
+
+samba_cleanup_artifacts() {
+    rm -f /home/test/samba/test1 /home/test/samba_test/test1
+    samba_cleanup_dir /home/test/samba samba
+    samba_cleanup_dir /home/test/samba_test samba_test
+}
+
+# Generic backup and restore helpers for target paths modified by tests.
+# The original path is moved to PATH.fuego_bak. If the path did not exist,
+# PATH.fuego_absent is created so restore removes anything the test created.
+fuego_backup_path() {
+    for fuego_path in "$@"
+    do
+        rm -rf "${fuego_path}.fuego_bak"
+        rm -f "${fuego_path}.fuego_absent"
+        if [ -e "$fuego_path" ] || [ -L "$fuego_path" ]
+        then
+            mv "$fuego_path" "${fuego_path}.fuego_bak"
+        else
+            : > "${fuego_path}.fuego_absent"
+        fi
+    done
+}
+
+fuego_restore_path() {
+    for fuego_path in "$@"
+    do
+        if [ -e "${fuego_path}.fuego_bak" ] || [ -L "${fuego_path}.fuego_bak" ]
+        then
+            rm -rf "$fuego_path"
+            mv "${fuego_path}.fuego_bak" "$fuego_path"
+            rm -f "${fuego_path}.fuego_absent"
+        elif [ -e "${fuego_path}.fuego_absent" ]
+        then
+            rm -rf "$fuego_path"
+            rm -f "${fuego_path}.fuego_absent"
+        fi
+    done
+}

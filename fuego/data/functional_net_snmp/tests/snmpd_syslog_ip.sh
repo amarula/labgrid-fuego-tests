@@ -12,23 +12,12 @@ snmpd_logfile=$(get_service_logfile)
 exec_service_on_target snmpd stop
 exec_service_on_target $logger_service stop
 
-if [ -f $snmpd_logfile ]
-then
-    mv $snmpd_logfile $snmpd_logfile"_bak"
-fi
-
-mv /etc/hosts /etc/hosts_bak
+fuego_backup_path $snmpd_logfile /etc/hosts /etc/snmp/snmpd.conf
 cp data/bind9/hosts /etc/hosts
-mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf_bak
 cp data/net-snmp/snmpd.conf /etc/snmp/snmpd.conf
 
 restore_target() {
-    mv /etc/hosts_bak /etc/hosts
-    mv /etc/snmp/snmpd.conf_bak /etc/snmp/snmpd.conf
-    if [ -f $snmpd_logfile"_bak" ]
-    then
-        mv $snmpd_logfile"_bak" $snmpd_logfile
-    fi
+    fuego_restore_path /etc/hosts /etc/snmp/snmpd.conf $snmpd_logfile
 }
 
 exec_service_on_target $logger_service restart

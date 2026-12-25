@@ -5,10 +5,7 @@
 
 test="genkey"
 
-if [ -f /etc/openvpn/host-target.key ]
-then
-    mv /etc/openvpn/host-target.key /etc/openvpn/host-target.key_bak
-fi
+fuego_backup_path /etc/openvpn/host-target.key
 
 openvpn --genkey --secret /etc/openvpn/host-target.key
 if [ -f /etc/openvpn/host-target.key ]
@@ -17,9 +14,5 @@ then
 else
     echo " -> $test: TEST-FAIL"
 fi
-rm -f /etc/openvpn/host-target.key
 
-if [ -f /etc/openvpn/host-target.key_bak ]
-then
-    mv /etc/openvpn/host-target.key_bak /etc/openvpn/host-target.key
-fi
+fuego_restore_path /etc/openvpn/host-target.key

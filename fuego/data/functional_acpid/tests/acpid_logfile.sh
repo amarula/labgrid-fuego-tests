@@ -10,19 +10,17 @@ test="logfile"
 set_init_manager
 logger_service=$(detect_logger_service)
 
+restore_target() {
+    exec_service_on_target acpid stop
+    fuego_restore_path /var/log/syslog /var/log/acpid
+}
+trap 'restore_target' 0
+
 exec_service_on_target $logger_service stop
-if [ -f /var/log/syslog ]
-then
-    mv /var/log/syslog /var/log/syslog_bak
-fi
+exec_service_on_target acpid stop
+fuego_backup_path /var/log/syslog /var/log/acpid
 
 sleep 5
-
-exec_service_on_target acpid stop
-if [ -f /var/log/acpid ]
-then
-    rm -f /var/log/acpid
-fi
 
 exec_service_on_target $logger_service restart
 if exec_service_on_target acpid start
@@ -41,8 +39,4 @@ else
     echo " -> $test: TEST-FAIL"
 fi
 
-exec_service_on_target acpid stop
-if [ -e /var/log/syslog_bak ]
-then
-    mv /var/log/syslog_bak /var/log/syslog
-fi
+restore_target

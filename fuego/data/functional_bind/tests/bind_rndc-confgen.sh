@@ -7,14 +7,22 @@ test="rndc-confgen"
 named_status=$(get_service_status named)
 dnsmasq_status=$(get_service_status dnsmasq)
 
+restore_target() {
+    fuego_restore_path /etc/bind/rndc.key
+    if [ "$named_status" = "active" -o "$named_status" = "unknown" ]
+    then
+        exec_service_on_target named start
+    fi
+    if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
+    then
+        exec_service_on_target dnsmasq start
+    fi
+}
+
 exec_service_on_target dnsmasq stop
 exec_service_on_target named stop
 
-if [ -f /etc/bind/rndc.key ]
-then
-    mv /etc/bind/rndc.key /etc/bind/rndc.key_bak
-fi
-
+fuego_backup_path /etc/bind/rndc.key
 rndc-confgen -a -k rndckey -r /dev/urandom
 
 echo "sleep 60 seconds"
@@ -27,17 +35,4 @@ else
     echo " -> $test: TEST-FAIL"
 fi
 
-if [ -f /etc/bind/rndc.key_bak ]
-then
-    mv /etc/bind/rndc.key_bak /etc/bind/rndc.key
-else
-    rm -f /etc/bind/rndc.key
-fi
-if [ "$named_status" = "active" -o "$named_status" = "unknown" ]
-then
-    exec_service_on_target named start
-fi
-if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
-then
-    exec_service_on_target dnsmasq start
-fi
+restore_target

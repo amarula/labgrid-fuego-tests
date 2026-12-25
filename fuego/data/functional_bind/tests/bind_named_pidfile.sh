@@ -7,12 +7,22 @@ test="named_pidfile"
 
 named_status=$(get_service_status named)
 dnsmasq_status=$(get_service_status dnsmasq)
-exec_service_on_target dnsmasq stop
-if [ -f /etc/bind/rndc.key ]
-then
-    rm -f /etc/bind/rndc.key
-fi
 
+restore_target() {
+    exec_service_on_target named stop
+    fuego_restore_path /etc/bind/rndc.key
+    if [ "$named_status" = "active" -o "$named_status" = "unknown" ]
+    then
+        exec_service_on_target named start
+    fi
+    if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
+    then
+        exec_service_on_target dnsmasq start
+    fi
+}
+
+exec_service_on_target dnsmasq stop
+fuego_backup_path /etc/bind/rndc.key
 exec_service_on_target named stop
 
 sleep 5
@@ -23,10 +33,7 @@ then
 else
     echo " -> start of named failed."
     echo " -> $test: TEST-FAIL"
-    if [ dnsmasq_status = "active" -o "$dnsmasq_status" = "unknown" ]
-    then
-        exec_service_on_target dnsmasq start
-    fi
+    restore_target
     exit
 fi
 
@@ -36,14 +43,7 @@ then
 else
     echo " -> pid file of named is not exist."
     echo " -> $test: TEST-FAIL"
-    if [ "$named_status" = "inactive" ]
-    then
-        exec_service_on_target named stop
-    fi
-    if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
-    then
-        exec_service_on_target dnsmasq start
-    fi
+    restore_target
     exit
 fi
 
@@ -53,10 +53,7 @@ then
 else
     echo " -> stop of named failed."
     echo " -> $test: TEST-FAIL"
-    if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
-    then
-        exec_service_on_target dnsmasq start
-    fi
+    restore_target
     exit
 fi
 
@@ -66,11 +63,5 @@ then
 else
     echo " -> $test: TEST-FAIL"
 fi
-if [ "$named_status" = "active" -o "$named_status" = "unknown" ]
-then
-    exec_service_on_target named start
-fi
-if [ "$dnsmasq_status" = "active" -o "$dnsmasq_status" = "unknown" ]
-then
-    exec_service_on_target dnsmasq start
-fi
+
+restore_target

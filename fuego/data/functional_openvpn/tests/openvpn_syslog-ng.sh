@@ -12,10 +12,7 @@ openvpn_logfile=$(get_service_logfile)
 
 exec_service_on_target $logger_service stop
 
-if [ -f $openvpn_logfile ]
-then
-    mv $openvpn_logfile $openvpn_logfile"_bak"
-fi
+fuego_backup_path $openvpn_logfile
 
 exec_service_on_target $logger_service restart
 
@@ -34,6 +31,7 @@ fi
 
 exec_service_on_target $service_name stop
 
+fuego_restore_path $openvpn_logfile
 restore_routine
 
 if [ "$service_status" = "active" -o "$service_status" = "unknown" ]

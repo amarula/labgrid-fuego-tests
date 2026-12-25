@@ -12,16 +12,10 @@ nscd_status=$(get_service_status nscd)
 exec_service_on_target nscd stop
 exec_service_on_target $logger_service stop
 
-if [ -f /var/log/syslog ]
-then
-    mv /var/log/syslog /var/log/syslog_bak
-fi
+fuego_backup_path /var/log/syslog
 
 restore_target(){
-    if [ -f /var/log/syslog_bak ]
-    then
-        mv /var/log/syslog_bak /var/log/syslog
-    fi
+    fuego_restore_path /var/log/syslog
 }
 
 exec_service_on_target $logger_service restart

@@ -10,25 +10,10 @@ logger_service=$(detect_logger_service)
 
 exec_service_on_target dovecot stop
 
-if [ -f /var/log/mail.log ]
-then
-    mv /var/log/mail.log /var/log/mail.log_bak
-fi
-
-if [ -f /var/log/messages ]
-then
-    mv /var/log/messages /var/log/messages_bak
-fi
+fuego_backup_path /var/log/mail.log /var/log/messages
 
 restore_target() {
-    if [ -f /var/log/messages_bak ]
-    then
-        mv /var/log/messages_bak /var/log/messages
-    fi
-    if [ -f /var/log/mail.log_bak ]
-    then
-        mv /var/log/mail.log_bak /var/log/mail.log
-    fi
+    fuego_restore_path /var/log/mail.log /var/log/messages
 }
 
 exec_service_on_target $logger_service restart

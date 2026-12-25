@@ -9,23 +9,31 @@ test="logfile"
 
 set_init_manager
 
+log_dir_created=0
+restore_target() {
+    exec_service_on_target ospf6d stop
+    exec_service_on_target zebra stop
+    fuego_restore_path /etc/quagga/ospf6d.conf \
+        /etc/quagga/zebra.conf /var/log/quagga/ospf6d.log
+    if [ "$log_dir_created" = "1" ]
+    then
+        rmdir /var/log/quagga 2>/dev/null || true
+    fi
+}
+trap 'restore_target' 0
+
 exec_service_on_target ospf6d stop
 exec_service_on_target zebra stop
 
 if [ ! -d /var/log/quagga ]
 then
-   mkdir /var/log/quagga
-   chown -R quagga:quagga /var/log/quagga
+    mkdir -p /var/log/quagga
+    chown -R quagga:quagga /var/log/quagga
+    log_dir_created=1
 fi
 
-if [ -f /var/log/quagga/ospf6d.log ]
-then
-   mv /var/log/quagga/ospf6d.log /var/log/quagga/ospf6d.log.bck
-fi
-
-#Backup the config file
-mv /etc/quagga/ospf6d.conf /etc/quagga/ospf6d.conf.bck
-mv /etc/quagga/zebra.conf /etc/quagga/zebra.conf.bck
+fuego_backup_path /etc/quagga/ospf6d.conf /etc/quagga/zebra.conf \
+    /var/log/quagga/ospf6d.log
 
 cp data/ospf6d.conf /etc/quagga/ospf6d.conf
 cp data/zebra.conf /etc/quagga/zebra.conf
@@ -62,11 +70,4 @@ fi
 exec_service_on_target ospf6d stop
 exec_service_on_target zebra stop
 
-#Restore the config file
-mv /etc/quagga/ospf6d.conf.bck /etc/quagga/ospf6d.conf
-mv /etc/quagga/zebra.conf.bck /etc/quagga/zebra.conf
-
-if [ -f /var/log/quagga/ospf6d.log.bck ]
-then
-    mv /var/log/quagga/ospf6d.log.bck /var/log/quagga/ospf6d.log
-fi
+restore_target

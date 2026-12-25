@@ -9,17 +9,21 @@ test="syslog"
 
 set_init_manager
 
+restore_target() {
+    exec_service_on_target ospfd stop
+    exec_service_on_target zebra stop
+    fuego_restore_path /etc/quagga/ospfd.conf \
+        /etc/quagga/zebra.conf /var/log/syslog
+}
+trap 'restore_target' 0
+
 exec_service_on_target ospfd stop
 exec_service_on_target zebra stop
 exec_service_on_target syslog-ng stop
 
 rm -f /var/run/quagga/ospfd.pid
-#Backup the config file
-mv /etc/quagga/ospfd.conf /etc/quagga/ospfd.conf.bck
-mv /etc/quagga/zebra.conf /etc/quagga/zebra.conf.bck
-
-#Backup the syslog file
-mv /var/log/syslog /var/log/syslog.bck
+fuego_backup_path /etc/quagga/ospfd.conf /etc/quagga/zebra.conf \
+    /var/log/syslog
 
 cp data/ospfd.conf /etc/quagga/ospfd.conf
 cp data/zebra.conf /etc/quagga/zebra.conf
@@ -65,9 +69,4 @@ fi
 exec_service_on_target ospfd stop
 exec_service_on_target zebra stop
 
-#Restore the config file
-mv /etc/quagga/ospfd.conf.bck /etc/quagga/ospfd.conf
-mv /etc/quagga/zebra.conf.bck /etc/quagga/zebra.conf
-
-#Restore the syslog file
-mv /var/log/syslog.bck /var/log/syslog
+restore_target

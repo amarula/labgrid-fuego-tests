@@ -23,20 +23,11 @@ rpcbind_status=$(get_service_status rpcbind)
 exec_service_on_target $service_name stop
 exec_service_on_target rpcbind stop
 
-if [ -f /etc/exports ]
-then
-    mv /etc/exports /etc/exports_bak
-fi
-
+fuego_backup_path /etc/exports
 touch /etc/exports
 
 restore_target() {
-    if [ -f /etc/exports_bak ]
-    then
-        mv /etc/exports_bak /etc/exports
-    else
-        rm -f /etc/exports
-    fi
+    fuego_restore_path /etc/exports
 }
 
 exec_service_on_target rpcbind start

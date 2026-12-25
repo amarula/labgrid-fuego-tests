@@ -9,20 +9,31 @@ test="logfile"
 
 set_init_manager
 
+log_dir_created=0
+restore_target() {
+    exec_service_on_target bgpd stop
+    exec_service_on_target zebra stop
+    fuego_restore_path /etc/quagga/bgpd.conf \
+        /etc/quagga/zebra.conf /var/log/quagga/bgpd.log
+    if [ "$log_dir_created" = "1" ]
+    then
+        rmdir /var/log/quagga 2>/dev/null || true
+    fi
+}
+trap 'restore_target' 0
+
 exec_service_on_target bgpd stop
 exec_service_on_target zebra stop
 
-if [ ! -f /var/log/quagga/bgpd.log ]
+if [ ! -d /var/log/quagga ]
 then
-   mkdir /var/log/quagga
-   chown -R quagga:quagga /var/log/quagga
+    mkdir -p /var/log/quagga
+    chown -R quagga:quagga /var/log/quagga
+    log_dir_created=1
 fi
 
-mv /var/log/quagga/bgpd.log /var/log/quagga/bgpd.log.bck
-
-#Backup the config file
-mv /etc/quagga/bgpd.conf /etc/quagga/bgpd.conf.bck
-mv /etc/quagga/zebra.conf /etc/quagga/zebra.conf.bck
+fuego_backup_path /etc/quagga/bgpd.conf /etc/quagga/zebra.conf \
+    /var/log/quagga/bgpd.log
 
 cp data/bgpd.conf /etc/quagga/bgpd.conf
 cp data/zebra.conf /etc/quagga/zebra.conf
@@ -56,14 +67,4 @@ else
     exit
 fi
 
-exec_service_on_target bgpd stop
-exec_service_on_target zebra stop
-
-#Restore the config file
-mv /etc/quagga/bgpd.conf.bck /etc/quagga/bgpd.conf
-mv /etc/quagga/zebra.conf.bck /etc/quagga/zebra.conf
-
-if [ -f /var/log/quagga/bgpd.log.bck ]
-then
-    mv /var/log/quagga/bgpd.log.bck /var/log/quagga/bgpd.log
-fi
+restore_target

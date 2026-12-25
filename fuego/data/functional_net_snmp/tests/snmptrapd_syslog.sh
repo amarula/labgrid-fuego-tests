@@ -12,16 +12,10 @@ snmptrapd_logfile=$(get_service_logfile)
 exec_service_on_target snmptrapd stop
 exec_service_on_target $logger_service stop
 
-if [ -f $snmptrapd_logfile ]
-then
-    mv $snmptrapd_logfile $snmptrapd_logfile"_bak"
-fi
+fuego_backup_path $snmptrapd_logfile
 
 restore_target() {
-    if [ -f $snmptrapd_logfile"_bak" ]
-    then
-        mv $snmptrapd_logfile"_bak" $snmptrapd_logfile
-    fi
+    fuego_restore_path $snmptrapd_logfile
 }
 
 exec_service_on_target $logger_service restart

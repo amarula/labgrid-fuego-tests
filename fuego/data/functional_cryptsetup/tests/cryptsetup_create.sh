@@ -5,11 +5,28 @@
 
 test="create"
 
+loop_attached=0
+restore_target() {
+    if [ -e /dev/mapper/loop_test ]
+    then
+        cryptsetup remove loop_test >/dev/null 2>&1 || true
+    fi
+    if [ "$loop_attached" = "1" ]
+    then
+        losetup -d /dev/loop0 >/dev/null 2>&1 || true
+        loop_attached=0
+    fi
+}
+trap 'restore_target' 0
+
 modprobe loop
 
-dd if=/dev/zero of=/tmp/cryptloop bs=1k count=1000
+dd if=/dev/zero of=./cryptloop bs=1k count=1000
 losetup -f
-losetup /dev/loop0 /tmp/cryptloop
+if losetup /dev/loop0 ./cryptloop
+then
+    loop_attached=1
+fi
 
 expect <<-EOF
 spawn cryptsetup create loop_test /dev/loop0
@@ -28,5 +45,4 @@ then
 else
     echo " -> $test: TEST-FAIL"
 fi;
-cryptsetup remove loop_test
-losetup -d /dev/loop0
+restore_target

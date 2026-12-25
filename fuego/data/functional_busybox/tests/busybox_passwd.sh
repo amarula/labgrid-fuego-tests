@@ -5,12 +5,24 @@
 
 test="passwd"
 
+restore_target() {
+    if id test_busybox_passwd >/dev/null 2>&1
+    then
+        userdel -r test_busybox_passwd >/dev/null 2>&1 || true
+    fi
+    if [ -e /etc/shadow.backup ]
+    then
+        mv -f /etc/shadow.backup /etc/shadow
+    fi
+}
+trap 'restore_target' 0
+
 if [ -e /etc/shadow ]
 then
     cp /etc/shadow /etc/shadow.backup
 fi
 
-userdel -r test_busybox_passwd
+userdel -r test_busybox_passwd >/dev/null 2>&1 || true
 ls /
 useradd test_busybox_passwd
 
@@ -27,8 +39,4 @@ send_user " -> $test: TEST-PASS\n"
 expect eof
 EOF
 
-userdel -r test_busybox_passwd
-if [ -e /etc/shadow.backup ]
-then
-    mv -f /etc/shadow.backup /etc/shadow
-fi
+restore_target

@@ -11,35 +11,41 @@ test="reload"
 set_init_manager
 logger_service=$(detect_logger_service)
 
-if [ ! -f /etc/acpi/actions ]
+restore_target() {
+    exec_service_on_target acpid stop
+    fuego_restore_path /var/log/syslog /var/log/acpid \
+        /etc/acpi/events/testhkey /etc/acpi/actions/test_action.sh
+    if [ -f .acpid_actions_created ]
+    then
+        rmdir /etc/acpi/actions 2>/dev/null || true
+        rm -f .acpid_actions_created
+    fi
+    if [ -f .acpid_events_created ]
+    then
+        rmdir /etc/acpi/events 2>/dev/null || true
+        rm -f .acpid_events_created
+    fi
+}
+trap 'restore_target' 0
+
+if [ ! -d /etc/acpi/actions ]
 then
     mkdir -p /etc/acpi/actions
+    touch .acpid_actions_created
 fi
-
-if [ ! -f /etc/acpi/events/testhkey ]
+if [ ! -d /etc/acpi/events ]
 then
-    touch /etc/acpi/events/testhkey
+    mkdir -p /etc/acpi/events
+    touch .acpid_events_created
 fi
 
-if [ ! -f /etc/acpi/actions/test_action.sh ]
-then
-    touch /etc/acpi/actions/test_action.sh
-fi
-
+exec_service_on_target $logger_service stop
+fuego_backup_path /var/log/syslog /var/log/acpid \
+    /etc/acpi/events/testhkey /etc/acpi/actions/test_action.sh
 cp data/testhkey /etc/acpi/events/testhkey
 cp data/test_action.sh /etc/acpi/actions/test_action.sh
 
 chmod +x /etc/acpi/actions/test_action.sh
-if [ -f /var/log/acpid ]
-then
-    rm -f /var/log/acpid
-fi
-
-exec_service_on_target $logger_service stop
-if [ -f /var/log/syslog ]
-then
-    mv /var/log/syslog /var/log/syslog_bak
-fi
 
 sleep 5
 
@@ -60,10 +66,4 @@ then
 else
     echo " -> $test: TEST-FAIL"
 fi
-exec_service_on_target acpid stop
-rm -f /etc/acpi/events/testhkey
-rm -f /etc/acpi/actions/test_action.sh
-if [ -e /var/log/syslog_bak ]
-then
-    mv /var/log/syslog_bak /var/log/syslog
-fi
+restore_target
