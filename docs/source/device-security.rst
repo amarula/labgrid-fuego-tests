@@ -25,8 +25,15 @@ The suite is marked with the ``security`` pytest marker and lives under
   ``/dev/kmem``, and ``/dev/port``, where present nodes must not be
   world-accessible.
 
+- ``fuego/security/test_security_optee.py``: OP-TEE character devices
+  ``/dev/tee0`` and ``/dev/teepriv0`` and their permissions; OP-TEE
+  character-device registration in ``/proc/devices`` and ``/sys/class/tee``;
+  ``tee-supplicant`` process/binary availability when OP-TEE devices exist;
+  ``xtest`` availability, version/help probing, and optional test-suite
+  execution.
+
 Shared read-only parsers and remote readers live in
-``fuego/helpers/security.py``.
+``fuego/helpers/security.py`` and ``fuego/helpers/optee.py``.
 
 Expected security profile
 -------------------------
@@ -43,6 +50,8 @@ expectation variable is set, a mismatch fails the test:
     export FUEGO_SECURITY_EXPECT_TAINTED=0
     export FUEGO_SECURITY_EXPECT_KPTR_RESTRICT=2
     export FUEGO_SECURITY_EXPECT_CONFIG_MODULE_SIG_FORCE=y
+    export FUEGO_SECURITY_EXPECT_OPTEE_CHAR_MAJOR=237
+    export FUEGO_SECURITY_EXPECT_OPTEE_SUPPLICANT=1
 
 Without expectation variables, the suite reports the observed device posture
 and only fails on invalid formats or clearly unsafe conditions such as
@@ -54,6 +63,19 @@ Running
 .. code-block:: bash
 
     pytest --lg-env axelera/local.yaml fuego/security -q -rs
+
+OP-TEE xtest execution
+~~~~~~~~~~~~~~~~~~~~~~
+
+Read-only OP-TEE presence and permission checks run by default. Running
+``xtest`` suites is opt-in because it exercises Trusted Applications and can be
+long-running or stateful:
+
+.. code-block:: bash
+
+    export FUEGO_OPTEE_XTEST=1
+    export FUEGO_OPTEE_XTEST_ARGS="--help"   # optional xtest arguments
+    export FUEGO_OPTEE_XTEST_TIMEOUT=600
 
 Safety
 ------
