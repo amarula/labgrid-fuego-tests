@@ -10,3 +10,4 @@ Labgrid against a Linux device under test.
 
    structure.rst
    fuego-framework.rst
+   device-security.rst
