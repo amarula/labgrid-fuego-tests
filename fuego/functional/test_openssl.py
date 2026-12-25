@@ -90,8 +90,8 @@ def deployed_functional_openssl(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.OpenSSL.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_directory(
             functional_openssl_build.bin_dir,
             f"{remote_dir}/bin",

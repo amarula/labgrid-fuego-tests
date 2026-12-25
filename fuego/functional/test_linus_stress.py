@@ -68,8 +68,8 @@ def deployed_linus_stress(
     remote_dir = f"/tmp/fuego.Functional.linus_stress.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/linus_stress"
     remote_script = f"{remote_dir}/linus-stress-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(linus_stress_build.binary, remote_binary)
         fuego_deployer.put_file(
             DATA_DIR / "linus-stress-device.sh",

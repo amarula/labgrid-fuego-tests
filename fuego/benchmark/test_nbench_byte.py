@@ -182,8 +182,8 @@ def deployed_nbench(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.nbench_byte.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/nbench"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(nbench_build.binary, remote_binary)
         for runtime_file in nbench_build.runtime_files:
             fuego_deployer.put_file(

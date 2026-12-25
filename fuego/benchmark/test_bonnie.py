@@ -174,8 +174,8 @@ def deployed_bonnie(
 ) -> Iterator[str]:
     data_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{data_root}/fuego.Benchmark.bonnie.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(f"{remote_dir}/data")
     try:
+        fuego_deployer.mkdir(f"{remote_dir}/data")
         fuego_deployer.put_file(
             bonnie_build.binary,
             f"{remote_dir}/bonnie++",

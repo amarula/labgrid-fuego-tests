@@ -105,8 +105,8 @@ def deployed_speex(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.libspeex.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/speex-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in speex_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         fuego_deployer.put_file(DATA_DIR / "1.wav", f"{remote_dir}/1.wav")

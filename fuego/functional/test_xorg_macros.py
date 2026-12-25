@@ -44,8 +44,8 @@ def check_xorg_macros_output(output: str):
 @pytest.fixture
 def deployed_xorg_macros(fuego_deployer: Deployer) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.xorg-macros.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / "run-tests.sh",
             f"{remote_dir}/run-tests.sh",

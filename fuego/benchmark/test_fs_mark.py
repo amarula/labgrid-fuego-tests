@@ -133,8 +133,8 @@ def deployed_fs_mark(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.fs_mark.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/fs_mark"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(fs_mark_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

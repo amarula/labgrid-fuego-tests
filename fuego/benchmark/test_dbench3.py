@@ -93,8 +93,8 @@ def dbench3_deployed(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.dbench3.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             dbench3_build.binary,
             f"{remote_dir}/dbench",
@@ -148,8 +148,8 @@ def test_dbench3(
         subdir = spec["subdir"]
         prefix = f"{subdir}/" if subdir else ""
         work_dir = f"{base}/{prefix}fuego.dbench3.{uuid.uuid4().hex}"
-    fuego_runner.run_check(f"mkdir -p {shlex.quote(work_dir)}")
     try:
+        fuego_runner.run_check(f"mkdir -p {shlex.quote(work_dir)}")
         fuego_deployer.put_file(
             dbench3_build.client,
             f"{work_dir}/client.txt",
@@ -163,11 +163,14 @@ def test_dbench3(
             timeout=120.0,
         )
     finally:
-        fuego_runner.remove(work_dir)
-        if mounted_mount is not None:
-            fuego_runner.run(
-                f"umount {shlex.quote(mounted_mount)} >/dev/null 2>&1 || true"
-            )
+        try:
+            fuego_runner.remove(work_dir)
+        finally:
+            if mounted_mount is not None:
+                fuego_runner.run(
+                    f"umount {shlex.quote(mounted_mount)} "
+                    ">/dev/null 2>&1 || true"
+                )
     assert result.ok, f"dbench failed: {result.output}"
     throughput = parse_dbench3_output(result.output)
     record_property("dbench3_spec", spec_name)

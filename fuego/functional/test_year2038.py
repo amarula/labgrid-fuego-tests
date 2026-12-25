@@ -43,8 +43,8 @@ def deployed_year2038(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.year2038.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/{SCRIPT_NAME}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(DATA_DIR / SCRIPT_NAME, remote_script)
         year2038_runner.run_check(f"chmod +x {shlex.quote(remote_script)}")
         yield remote_dir

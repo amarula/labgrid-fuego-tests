@@ -119,8 +119,8 @@ def deployed_zlib(
     remote_example = f"{remote_dir}/example"
     remote_minigzip = f"{remote_dir}/minigzip"
     remote_script = f"{remote_dir}/zlib-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(zlib_build.example, remote_example)
         fuego_deployer.put_file(zlib_build.minigzip, remote_minigzip)
         fuego_deployer.put_file(DATA_DIR / "zlib-device.sh", remote_script)

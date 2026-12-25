@@ -93,8 +93,8 @@ def deployed_fontconfig(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.fontconfig.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_directory(
             fontconfig_assets.stage_dir,
             remote_dir,

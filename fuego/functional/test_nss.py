@@ -39,8 +39,8 @@ def nss_runner(fuego_runner: RemoteRunner) -> RemoteRunner:
 @pytest.fixture
 def nss_dir(nss_runner: RemoteRunner, fuego_deployer: Deployer) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.nss.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         yield remote_dir
     finally:
         fuego_deployer.cleanup(remote_dir)

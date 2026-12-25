@@ -77,8 +77,8 @@ def deployed_libtar(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.libtar.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/libtar-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in libtar_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         fuego_deployer.put_file(DATA_DIR / "libtar-device.sh", remote_script)

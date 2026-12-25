@@ -42,36 +42,44 @@ class Deployer:
     def exists(self, remote_path: str | Path) -> bool:
         return self.runner.exists(str(remote_path))
 
+    def _discard(self, remote_path: str) -> None:
+        """Best-effort removal used to roll back failed uploads."""
+        try:
+            self.runner.run(f"rm -rf {shlex.quote(remote_path)}")
+        except Exception:  # noqa: BLE001
+            return
+
     def _upload_bytes(self, data: bytes, remote_path: str) -> None:
+        parent = str(PurePosixPath(remote_path).parent)
+        if parent not in ("", "."):
+            self.runner.mkdir(parent)
         if self.file_transfer is not None:
-            parent = str(PurePosixPath(remote_path).parent)
-            if parent not in ("", "."):
-                self.runner.mkdir(parent)
             with tempfile.NamedTemporaryFile(delete=False) as handle:
                 handle.write(data)
                 temp_path = Path(handle.name)
             try:
-                self.file_transfer.put(str(temp_path), remote_path)
+                try:
+                    self.file_transfer.put(str(temp_path), remote_path)
+                except Exception:
+                    self._discard(remote_path)
+                    raise
             finally:
                 temp_path.unlink(missing_ok=True)
             return
 
-        if not data:
-            self.runner.run_check(f": > {shlex.quote(remote_path)}")
-            return
-
-        parent = str(PurePosixPath(remote_path).parent)
-        if parent not in ("", "."):
-            self.runner.mkdir(parent)
         temp_path = f"{remote_path}.fuego-upload"
-        self.runner.run_check(f": > {shlex.quote(temp_path)}")
-        for offset in range(0, len(data), self.chunk_size):
-            chunk = base64.b64encode(data[offset:offset + self.chunk_size]).decode("ascii")
-            self.runner.run_check(
-                f"printf '%s' {shlex.quote(chunk)} | base64 -d >> {shlex.quote(temp_path)}",
-                timeout=60.0,
-            )
-        self.runner.run_check(f"mv {shlex.quote(temp_path)} {shlex.quote(remote_path)}")
+        try:
+            self.runner.run_check(f": > {shlex.quote(temp_path)}")
+            for offset in range(0, len(data), self.chunk_size):
+                chunk = base64.b64encode(data[offset:offset + self.chunk_size]).decode("ascii")
+                self.runner.run_check(
+                    f"printf '%s' {shlex.quote(chunk)} | base64 -d >> {shlex.quote(temp_path)}",
+                    timeout=60.0,
+                )
+            self.runner.run_check(f"mv {shlex.quote(temp_path)} {shlex.quote(remote_path)}")
+        except Exception:
+            self._discard(temp_path)
+            raise
 
     def put_file(self, local_path: str | Path, remote_path: str | Path) -> Path:
         """Copy one host file to ``remote_path`` on the DUT."""
@@ -79,10 +87,15 @@ class Deployer:
         if not local.is_file():
             raise DeployError(f"Local file does not exist: {local}")
         remote = str(remote_path)
-        self._upload_bytes(local.read_bytes(), remote)
-        if self.file_transfer is None:
-            mode = stat.S_IMODE(local.stat().st_mode)
-            self.runner.run_check(f"chmod {mode:o} {shlex.quote(remote)}")
+        data = local.read_bytes()
+        try:
+            self._upload_bytes(data, remote)
+            if self.file_transfer is None:
+                mode = stat.S_IMODE(local.stat().st_mode)
+                self.runner.run_check(f"chmod {mode:o} {shlex.quote(remote)}")
+        except Exception:
+            self._discard(remote)
+            raise
         return local
 
     def put_directory(self, local_dir: str | Path, remote_dir: str | Path) -> Path:
@@ -96,13 +109,15 @@ class Deployer:
             for entry in sorted(local.iterdir()):
                 archive.add(entry, arcname=entry.name)
         archive_path = f"{remote.rstrip('/')}.fuego-upload.tar.gz"
-        self._upload_bytes(buffer.getvalue(), archive_path)
-        self.runner.mkdir(remote)
-        self.runner.run_check(
-            f"tar -xzf {shlex.quote(archive_path)} -C {shlex.quote(remote)} && "
-            f"rm -f {shlex.quote(archive_path)}",
-            timeout=120.0,
-        )
+        try:
+            self._upload_bytes(buffer.getvalue(), archive_path)
+            self.runner.mkdir(remote)
+            self.runner.run_check(
+                f"tar -xzf {shlex.quote(archive_path)} -C {shlex.quote(remote)}",
+                timeout=120.0,
+            )
+        finally:
+            self._discard(archive_path)
         return local
 
     def put(self, local_path: str | Path, remote_path: str | Path) -> Path:

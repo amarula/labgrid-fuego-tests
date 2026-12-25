@@ -152,8 +152,8 @@ def deployed_iperf(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.iperf.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/iperf"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(iperf_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {remote_binary}")
         yield remote_dir

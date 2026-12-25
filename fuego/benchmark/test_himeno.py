@@ -128,8 +128,8 @@ def deployed_himeno(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.himeno.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/bmt"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(himeno_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

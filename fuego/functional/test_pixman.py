@@ -210,8 +210,8 @@ def deployed_pixman(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.pixman.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_directory(pixman_build.stage_dir, remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / "run-tests.sh",

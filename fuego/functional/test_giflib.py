@@ -139,8 +139,8 @@ def deployed_giflib(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.giflib.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in giflib_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         for name in PIC_FILES:

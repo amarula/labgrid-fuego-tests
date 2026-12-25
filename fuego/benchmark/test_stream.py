@@ -137,8 +137,8 @@ def deployed_stream(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.Stream.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/stream_c.exe"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(stream_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

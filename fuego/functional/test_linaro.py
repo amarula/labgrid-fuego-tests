@@ -234,8 +234,8 @@ def deployed_linaro(
     remote_dir = f"/tmp/fuego.Functional.linaro.{uuid.uuid4().hex}"
     repo_dir = f"{remote_dir}/repo"
     pylib_dir = f"{remote_dir}/pylib"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_directory(linaro_build.source_dir, repo_dir)
         fuego_deployer.put_directory(linaro_build.python_lib, pylib_dir)
         yield LinaroDeployment(

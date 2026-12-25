@@ -143,8 +143,8 @@ def deployed_whetstone(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.Whetstone.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/whetstone"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(whetstone_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

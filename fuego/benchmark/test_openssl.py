@@ -151,8 +151,8 @@ def deployed_openssl(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.OpenSSL.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_directory(
             openssl_build.bin_dir,
             f"{remote_dir}/bin",

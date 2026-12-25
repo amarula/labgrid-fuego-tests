@@ -63,8 +63,8 @@ def deployed_hello(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.hello_world.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/hello"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(hello_binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

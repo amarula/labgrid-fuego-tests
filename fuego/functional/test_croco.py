@@ -81,8 +81,8 @@ def deployed_croco(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.croco.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/croco-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in croco_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         for css_file in croco_build.css_files:

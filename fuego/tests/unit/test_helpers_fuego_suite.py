@@ -27,8 +27,9 @@ class _FakeRunner:
 
 
 class _FakeDeployer:
-    def __init__(self) -> None:
+    def __init__(self, *, fail_on: str | None = None) -> None:
         self.calls: list[tuple[object, ...]] = []
+        self.fail_on = fail_on
 
     def mkdir(self, remote: str) -> None:
         self.calls.append(("mkdir", remote))
@@ -38,6 +39,11 @@ class _FakeDeployer:
 
     def put_directory(self, local, remote: str) -> None:
         self.calls.append(("put_directory", Path(local).name, remote))
+        if self.fail_on == Path(local).name:
+            raise RuntimeError("injected deploy failure")
+
+    def cleanup(self, remote: str) -> None:
+        self.calls.append(("cleanup", remote))
 
 
 def test_check_suite_output() -> None:
@@ -91,3 +97,18 @@ def test_deploy_command_suite() -> None:
         ("put_directory", "data", "/tmp/demo/data"),
         ("put_file", "fixture.rpm", "/tmp/demo/fixture.rpm"),
     ]
+
+
+def test_deploy_command_suite_cleans_up_on_failure() -> None:
+    deployer = _FakeDeployer(fail_on="data")
+    with pytest.raises(RuntimeError, match="injected deploy failure"):
+        deploy_command_suite(
+            deployer,
+            "/data/demo",
+            "/tmp/demo",
+            script_name="demo_test.sh",
+            board_lib=True,
+            directories=("tests", "data"),
+        )
+
+    assert deployer.calls[-1] == ("cleanup", "/tmp/demo")

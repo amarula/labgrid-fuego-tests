@@ -31,8 +31,8 @@ def bc_runner(fuego_runner):
 @pytest.fixture
 def remote_test_dir(bc_runner, fuego_deployer):
     remote_dir = f"/tmp/fuego.Functional.bc.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         yield remote_dir
     finally:
         fuego_deployer.cleanup(remote_dir)

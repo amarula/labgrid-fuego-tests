@@ -179,8 +179,8 @@ def deployed_netperf(
     remote_dir = f"/tmp/fuego.Benchmark.netperf.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/netperf"
     remote_script = f"{remote_dir}/{SCRIPT_NAME}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(netperf_build.binary, remote_binary)
         fuego_deployer.put_file(DATA_DIR / SCRIPT_NAME, remote_script)
         fuego_runner.run_check(

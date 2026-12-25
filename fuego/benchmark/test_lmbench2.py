@@ -383,8 +383,10 @@ def deployed_lmbench2(
         fuego_runner.run_check(f"mkdir -p {shlex.quote(fs_dir)}")
         yield remote_dir, fs_dir
     finally:
-        fuego_runner.remove(fs_dir)
-        fuego_deployer.cleanup(remote_dir)
+        try:
+            fuego_runner.remove(fs_dir)
+        finally:
+            fuego_deployer.cleanup(remote_dir)
 
 
 def test_lmbench2(

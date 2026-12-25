@@ -119,8 +119,8 @@ def deployed_tiff(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.tiff.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/tiff-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in tiff_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         for image in tiff_build.test_images:

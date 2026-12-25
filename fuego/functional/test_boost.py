@@ -174,8 +174,8 @@ def deployed_boost(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.boost.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in boost_build.binaries.items():
             fuego_deployer.put_file(binary, f"{remote_dir}/{name}")
         for name, library in boost_build.runtime_libraries.items():

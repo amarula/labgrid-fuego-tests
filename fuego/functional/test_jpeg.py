@@ -153,8 +153,8 @@ def deployed_jpeg(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.jpeg.{uuid.uuid4().hex}"
     remote_script = f"{remote_dir}/jpeg-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for name, binary in (
             ("cjpeg", jpeg_build.cjpeg),
             ("djpeg", jpeg_build.djpeg),

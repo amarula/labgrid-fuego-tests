@@ -165,9 +165,9 @@ def deployed_busybox(
         pytest.skip("busybox is not installed on the DUT")
     data_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{data_root}/fuego.Functional.busybox.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     server_started = False
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / "busybox_test.sh",
             f"{remote_dir}/busybox_test.sh",
@@ -224,13 +224,15 @@ def deployed_busybox(
             expected_cases=expected,
         )
     finally:
-        if server_started:
-            fuego_runner.run(
-                "if [ -f server.pid ]; then "
-                "kill $(cat server.pid) 2>/dev/null || true; fi",
-                cwd=remote_dir,
-            )
-        fuego_deployer.cleanup(remote_dir)
+        try:
+            if server_started:
+                fuego_runner.run(
+                    "if [ -f server.pid ]; then "
+                    "kill $(cat server.pid) 2>/dev/null || true; fi",
+                    cwd=remote_dir,
+                )
+        finally:
+            fuego_deployer.cleanup(remote_dir)
 
 
 def test_busybox(

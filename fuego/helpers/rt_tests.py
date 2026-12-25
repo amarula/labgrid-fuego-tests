@@ -66,8 +66,8 @@ def deploy_rt_test(
     """Deploy one rt-tests binary into a temporary DUT directory."""
     remote_dir = f"/tmp/fuego.{fuego_name}.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/{binary_name}"
-    deployer.mkdir(remote_dir)
     try:
+        deployer.mkdir(remote_dir)
         deployer.put_file(binary, remote_binary)
         runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

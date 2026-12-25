@@ -106,8 +106,8 @@ def deployed_aiostress(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.aiostress.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/aiostress"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(aiostress_build.binary, remote_binary)
         for name, library in aiostress_build.runtime_libraries.items():
             fuego_deployer.put_file(library, f"{remote_dir}/{name}")

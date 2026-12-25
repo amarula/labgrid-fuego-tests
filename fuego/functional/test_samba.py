@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import uuid
@@ -101,22 +102,24 @@ def test_samba(
         "test_target": target_ip,
         "test_host": host_ip,
     }
-    result = samba_runner.run(
-        f"sh {SCRIPT_NAME}",
-        cwd=deployed_samba,
-        timeout=300.0,
-        env=env,
-    )
-    output = result.output
-
     service_file = "/tmp/fuego.Functional.samba.state"
-    state = samba_runner.run(
-        f"sh tests/test_samba06.sh {host_ip} {target_ip} {service_file}",
-        cwd=deployed_samba,
-        timeout=120.0,
-    )
-    output += "\n" + state.output
+    output = ""
     try:
+        result = samba_runner.run(
+            f"sh {SCRIPT_NAME}",
+            cwd=deployed_samba,
+            timeout=300.0,
+            env=env,
+        )
+        output = result.output
+        state = samba_runner.run(
+            "sh tests/test_samba06.sh "
+            f"{shlex.quote(host_ip)} {shlex.quote(target_ip)} "
+            f"{shlex.quote(service_file)}",
+            cwd=deployed_samba,
+            timeout=120.0,
+        )
+        output += "\n" + state.output
         host_script = DATA_DIR / "tests" / "test_samba06_host.sh"
         completed = subprocess.run(
             ["sh", str(host_script), target_ip],
@@ -127,11 +130,14 @@ def test_samba(
         )
         output += "\n" + completed.stdout + completed.stderr
     finally:
-        samba_runner.run(
-            f"sh tests/restore_target.sh {service_file}",
-            cwd=deployed_samba,
-            timeout=60.0,
-        )
+        try:
+            samba_runner.run(
+                f"sh tests/restore_target.sh {shlex.quote(service_file)}",
+                cwd=deployed_samba,
+                timeout=60.0,
+            )
+        finally:
+            samba_runner.remove(service_file)
 
     results = check_samba_output(output)
     record_status_properties(record_property, results, prefix="samba")

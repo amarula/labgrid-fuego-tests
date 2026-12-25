@@ -75,12 +75,14 @@ def test_atmtcp(
             timeout=60.0,
         )
     finally:
-        atmtcp_runner.run("killall atmtcp >/dev/null 2>&1 || true")
-        if not initially_loaded:
-            atmtcp_runner.run(
-                "modprobe -r atmtcp >/dev/null 2>&1 || "
-                "rmmod atmtcp >/dev/null 2>&1 || true"
-            )
+        try:
+            atmtcp_runner.run("killall atmtcp >/dev/null 2>&1 || true")
+        finally:
+            if not initially_loaded:
+                atmtcp_runner.run(
+                    "modprobe -r atmtcp >/dev/null 2>&1 || "
+                    "rmmod atmtcp >/dev/null 2>&1 || true"
+                )
     assert result.ok, f"{SCRIPT_NAME} failed: {result.output}"
     results = check_atmtcp_output(result.output)
     record_status_properties(record_property, results, prefix="atmtcp")

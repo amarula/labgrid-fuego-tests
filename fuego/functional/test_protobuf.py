@@ -56,8 +56,8 @@ def deployed_protobuf(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.protobuf.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / SCRIPT_NAME,
             f"{remote_dir}/{SCRIPT_NAME}",

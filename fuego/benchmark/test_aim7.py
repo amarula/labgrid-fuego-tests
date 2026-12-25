@@ -175,12 +175,12 @@ def deployed_aim7(
     fuego_runner: RemoteRunner,
 ) -> Iterator[tuple[str, str]]:
     remote_dir = f"/tmp/fuego.Benchmark.aim7.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     disk_dir = (
         f"{resolve_target_data_dir(fuego_runner).rstrip('/')}/"
         f"fuego.Benchmark.aim7.{uuid.uuid4().hex}"
     )
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.mkdir(f"{remote_dir}/lib")
         fuego_deployer.put_file(
             aim7_build.binary,
@@ -208,8 +208,10 @@ def deployed_aim7(
         )
         yield remote_dir, disk_dir
     finally:
-        fuego_runner.remove(disk_dir)
-        fuego_deployer.cleanup(remote_dir)
+        try:
+            fuego_runner.remove(disk_dir)
+        finally:
+            fuego_deployer.cleanup(remote_dir)
 
 
 def test_aim7(

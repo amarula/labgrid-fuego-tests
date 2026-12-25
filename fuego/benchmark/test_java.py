@@ -136,8 +136,8 @@ def deployed_java(
     context = fuego_build_factory("benchmark_java")
     source_dir = context.prepare(package)
     remote_dir = f"/tmp/fuego.Benchmark.Java.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         for jar in _JARS:
             source = source_dir / jar
             if not source.is_file():

@@ -73,8 +73,8 @@ def deployed_synctest(
     disk_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{disk_root}/fuego.Functional.synctest.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/synctest"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(synctest_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

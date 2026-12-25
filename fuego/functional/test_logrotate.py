@@ -62,8 +62,8 @@ def deployed_logrotate(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.logrotate.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / "logrotate_test.sh",
             f"{remote_dir}/logrotate_test.sh",

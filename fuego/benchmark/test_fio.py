@@ -183,7 +183,6 @@ def deployed_fio(
 ) -> Iterator[str]:
     data_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{data_root}/fuego.Benchmark.fio.{uuid.uuid4().hex}"
-    was_deployed = False
     try:
         fuego_deployer.mkdir(f"{remote_dir}/data")
         fuego_deployer.put_file(fio_build.binary, f"{remote_dir}/fio")
@@ -208,11 +207,9 @@ def deployed_fio(
             f"echo 'directory={remote_dir}/data' >> {fsx_path} && "
             f"test -d {data_dir}"
         )
-        was_deployed = True
         yield remote_dir
     finally:
-        if was_deployed:
-            fuego_deployer.cleanup(remote_dir)
+        fuego_deployer.cleanup(remote_dir)
 
 
 def test_fio(

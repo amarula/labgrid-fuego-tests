@@ -49,6 +49,13 @@ def require_programs(runner, programs: Sequence[str]) -> None:
             pytest.skip(f"{program} is not installed on the DUT")
 
 
+def _cleanup_quietly(deployer, remote_dir: str) -> None:
+    try:
+        deployer.cleanup(remote_dir)
+    except Exception:  # noqa: BLE001
+        return
+
+
 def deploy_command_suite(
     deployer,
     data_dir: str | Path,
@@ -61,23 +68,27 @@ def deploy_command_suite(
 ) -> None:
     """Deploy a Fuego command suite script and its supporting assets."""
     data_root = Path(data_dir)
-    deployer.mkdir(remote_dir)
-    deployer.put_file(
-        data_root / script_name,
-        f"{remote_dir}/{script_name}",
-    )
-    if board_lib:
+    try:
+        deployer.mkdir(remote_dir)
         deployer.put_file(
-            data_root / "fuego_board_function_lib.sh",
-            f"{remote_dir}/fuego_board_function_lib.sh",
+            data_root / script_name,
+            f"{remote_dir}/{script_name}",
         )
-    for directory in directories:
-        deployer.put_directory(
-            data_root / directory,
-            f"{remote_dir}/{directory}",
-        )
-    for filename in files:
-        deployer.put_file(
-            data_root / filename,
-            f"{remote_dir}/{filename}",
-        )
+        if board_lib:
+            deployer.put_file(
+                data_root / "fuego_board_function_lib.sh",
+                f"{remote_dir}/fuego_board_function_lib.sh",
+            )
+        for directory in directories:
+            deployer.put_directory(
+                data_root / directory,
+                f"{remote_dir}/{directory}",
+            )
+        for filename in files:
+            deployer.put_file(
+                data_root / filename,
+                f"{remote_dir}/{filename}",
+            )
+    except Exception:
+        _cleanup_quietly(deployer, remote_dir)
+        raise

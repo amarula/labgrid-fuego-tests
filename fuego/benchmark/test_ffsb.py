@@ -131,7 +131,6 @@ def deployed_ffsb(
 ) -> Iterator[str]:
     disk_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{disk_root}/fuego.Benchmark.ffsb.{uuid.uuid4().hex}"
-    was_deployed = False
     try:
         fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(ffsb_build.binary, f"{remote_dir}/ffsb")
@@ -145,11 +144,9 @@ def deployed_ffsb(
             f"sed -i {shlex.quote(f's|/mnt/test1|{remote_dir}/data|g')} "
             f"{shlex.quote(remote_dir + '/profile_everything')}"
         )
-        was_deployed = True
         yield remote_dir
     finally:
-        if was_deployed:
-            fuego_deployer.cleanup(remote_dir)
+        fuego_deployer.cleanup(remote_dir)
 
 
 def test_ffsb(

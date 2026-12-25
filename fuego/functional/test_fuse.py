@@ -136,8 +136,8 @@ def deployed_fuse(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.fuse.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.mkdir(f"{remote_dir}/lib")
         fuego_deployer.put_file(
             fuse_build.archive,
@@ -153,16 +153,18 @@ def deployed_fuse(
         )
         yield remote_dir
     finally:
-        for mountpoint in (
-            "fuse/test_hello",
-            "fuse/test_fioc",
-            "fuse/test_fsel",
-        ):
-            fuse_runner.run(
-                f"umount {shlex.quote(f'{remote_dir}/{mountpoint}')} "
-                ">/dev/null 2>&1 || true"
-            )
-        fuego_deployer.cleanup(remote_dir)
+        try:
+            for mountpoint in (
+                "fuse/test_hello",
+                "fuse/test_fioc",
+                "fuse/test_fsel",
+            ):
+                fuse_runner.run(
+                    f"umount {shlex.quote(f'{remote_dir}/{mountpoint}')} "
+                    ">/dev/null 2>&1 || true"
+                )
+        finally:
+            fuego_deployer.cleanup(remote_dir)
 
 
 def test_fuse(

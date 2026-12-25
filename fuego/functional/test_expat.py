@@ -113,8 +113,8 @@ def deployed_expat(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.expat.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             expat_build.runtestspp,
             f"{remote_dir}/runtestspp",

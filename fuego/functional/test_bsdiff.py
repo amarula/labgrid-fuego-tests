@@ -89,8 +89,8 @@ def deployed_bsdiff(
     fuego_runner: RemoteRunner,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.bsdiff.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             bsdiff_build.bsdiff,
             f"{remote_dir}/bsdiff",

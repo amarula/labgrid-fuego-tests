@@ -178,16 +178,13 @@ def deployed_interbench(
     data_root = resolve_target_data_dir(fuego_runner)
     remote_dir = f"{data_root}/fuego.Benchmark.Interbench.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/interbench"
-    was_deployed = False
     try:
         fuego_deployer.mkdir(f"{remote_dir}/work")
         fuego_deployer.put_file(interbench_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
-        was_deployed = True
         yield remote_dir
     finally:
-        if was_deployed:
-            fuego_deployer.cleanup(remote_dir)
+        fuego_deployer.cleanup(remote_dir)
 
 
 def test_interbench(

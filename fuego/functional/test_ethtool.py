@@ -54,8 +54,8 @@ def deployed_ethtool(
     fuego_deployer: Deployer,
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Functional.ethtool.{uuid.uuid4().hex}"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(
             DATA_DIR / "ethtool_test.sh",
             f"{remote_dir}/ethtool_test.sh",

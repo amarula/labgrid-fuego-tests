@@ -155,8 +155,8 @@ def deployed_bzip2(
     remote_dir = f"/tmp/fuego.Functional.bzip2.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/bzip2"
     remote_script = f"{remote_dir}/bzip2-device.sh"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(bzip2_build.binary, remote_binary)
         for sample in bzip2_build.samples:
             fuego_deployer.put_file(sample, f"{remote_dir}/{sample.name}")

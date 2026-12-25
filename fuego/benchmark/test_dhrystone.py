@@ -148,8 +148,8 @@ def deployed_dhrystone(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.Dhrystone.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/dhrystone"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(dhrystone_binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {shlex.quote(remote_binary)}")
         yield remote_dir

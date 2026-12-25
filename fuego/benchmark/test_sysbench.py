@@ -94,8 +94,8 @@ def deployed_sysbench(
 ) -> Iterator[str]:
     remote_dir = f"/tmp/fuego.Benchmark.sysbench.{uuid.uuid4().hex}"
     remote_binary = f"{remote_dir}/sysbench"
-    fuego_deployer.mkdir(remote_dir)
     try:
+        fuego_deployer.mkdir(remote_dir)
         fuego_deployer.put_file(sysbench_build.binary, remote_binary)
         fuego_runner.run_check(f"chmod +x {remote_binary}")
         yield remote_dir
