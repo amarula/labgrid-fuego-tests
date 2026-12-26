@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 test="wget"
 
 if [ -f ./readme.txt ]; then rm -f ./readme.txt ; fi

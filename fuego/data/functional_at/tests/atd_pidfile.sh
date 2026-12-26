@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start atd, and check if the /var/run/atd.pid is exist.
 

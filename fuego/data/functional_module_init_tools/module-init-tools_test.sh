@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 export MODULE_NAME=$1
 
 if [ -z "$MODULE_NAME" ] ; then

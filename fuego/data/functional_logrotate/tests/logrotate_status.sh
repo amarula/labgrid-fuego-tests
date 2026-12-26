@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # check if status file has entry for testlog when rotating a file
 #
 #  Turns on verbose mode.

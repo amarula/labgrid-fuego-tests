@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 export LD_LIBRARY_PATH=".:$LD_LIBRARY_PATH"
 
 if ./csslint-0.6 -v; then printf '\nTEST-1 OK\n'; else printf '\nTEST-1 FAIL\n'; fi

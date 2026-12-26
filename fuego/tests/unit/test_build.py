@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Unit tests for source fetching, extraction, patching, and building."""
 from __future__ import annotations
 

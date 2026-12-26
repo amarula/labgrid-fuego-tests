@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start ospfd and zebra, then confirm the process condition by /var/run/quagga/ospfd.pid file.
 #  check the keyword "ospfd".

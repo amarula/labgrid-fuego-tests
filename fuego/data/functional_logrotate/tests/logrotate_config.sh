@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # check that logrotate parses test config OK
 #
 #  Turns on verbose mode and confirm the result.

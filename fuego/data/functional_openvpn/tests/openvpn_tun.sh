@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 # Verify the creation of the tun device (tap0) interface by openvpn.
 

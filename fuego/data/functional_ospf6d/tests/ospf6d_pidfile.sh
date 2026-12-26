@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start ospf6d and zebra, then confirm the process condition by /var/run/quagga/ospf6d.pid file.
 #  check the keyword "ospf6d".

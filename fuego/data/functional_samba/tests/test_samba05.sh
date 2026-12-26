@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start samba, set the server to access
 #  the target having password from the server,

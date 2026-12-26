@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Read-only SELinux status parsers and helpers."""
 from __future__ import annotations
 

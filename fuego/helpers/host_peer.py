@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Host-side peer helpers for network benchmark tests."""
 from __future__ import annotations
 

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start ospf6d and zebra, then confirm the log file.
 #  check the /var/log/quagga/ospf6d.log file.

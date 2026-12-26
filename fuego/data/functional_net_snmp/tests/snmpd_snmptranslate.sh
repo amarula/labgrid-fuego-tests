@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start snmpd.
 #  Translate MIB OID names between numeric and textual forms.

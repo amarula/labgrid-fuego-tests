@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 if iptables -A INPUT -t filter -p tcp --dport 80 -j DROP; then echo 'TEST-1 OK'; else echo 'TEST-1 FAIL'; fi
 if iptables -t mangle -A PREROUTING -p tcp --dport 80 -j TOS --set-tos Maximize-Throughput; then echo 'TEST-2 OK'; else echo 'TEST-2 FAIL'; fi

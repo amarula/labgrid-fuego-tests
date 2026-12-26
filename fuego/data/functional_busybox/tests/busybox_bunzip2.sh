@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 test="bunzip2"
 
 echo "This is a test file">test1

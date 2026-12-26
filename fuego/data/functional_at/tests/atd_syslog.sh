@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start atd, add job and verify job completion.
 #  Check the syslog string "fuego autotest".

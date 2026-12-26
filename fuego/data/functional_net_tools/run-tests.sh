@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 if arp; then echo 'TEST-1 OK'; else echo 'TEST-1 FAIL'; fi
 if hostname; then echo 'TEST-2 OK'; else echo 'TEST-2 FAIL'; fi

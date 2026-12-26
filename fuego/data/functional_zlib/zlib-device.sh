@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 if out=$(printf 'hello world\n' | ./minigzip | ./minigzip -d) && [ "$out" = "hello world" ]; then
     echo 'minigzip test OK'

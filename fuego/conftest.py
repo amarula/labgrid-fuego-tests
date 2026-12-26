@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Pytest fixtures shared by migrated Fuego tests."""
 from __future__ import annotations
 

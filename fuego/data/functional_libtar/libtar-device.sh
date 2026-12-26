@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 export LD_LIBRARY_PATH=".:$LD_LIBRARY_PATH"
 
 rm -f testfile testfile.tar

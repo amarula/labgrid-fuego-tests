@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  Test command iperf3 on target.
 #  Option : -c(port opt)

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 export PATH="$PWD:$PATH"
 chmod +x ./*
 echo 11111111 > test_raw.raw

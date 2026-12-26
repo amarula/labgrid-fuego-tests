@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 service_name="service_name-not-set"
 config_file="config_file-not-set"
 pid_file="pid_file-not-set"

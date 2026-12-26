@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  After running the /etc/named.conf to run to the target, run the named checkconf command and verify the normal end.
 

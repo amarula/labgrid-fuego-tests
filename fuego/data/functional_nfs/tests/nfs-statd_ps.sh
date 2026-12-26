@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start nfs-statd, and confirm the process condition
 #  using the ps command.

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 if ./a1-trap-test; then echo 'TEST-1 OK'; else echo 'TEST-1 FAILED'; fi
 if ./alpha-loop; then echo 'TEST-2 OK'; else echo 'TEST-2 FAILED'; fi
 if ./alphamap; then echo 'TEST-3 OK'; else echo 'TEST-3 FAILED'; fi

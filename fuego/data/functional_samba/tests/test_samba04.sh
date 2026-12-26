@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  Set the server to access the target even if
 #  you don't have a password from the server,

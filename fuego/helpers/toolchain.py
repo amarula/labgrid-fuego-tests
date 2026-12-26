@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Load a cross-toolchain environment from a sourced setup script."""
 from __future__ import annotations
 

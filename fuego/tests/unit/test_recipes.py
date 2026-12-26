@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Unit tests for generic package build recipes."""
 from __future__ import annotations
 

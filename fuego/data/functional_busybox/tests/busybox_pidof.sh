@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  The testscript checks the following options of the command pidof
 #  1) Option none

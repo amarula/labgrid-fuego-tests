@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Migrated Fuego Functional.OpenSSL test.
 
 The Fuego 1.0.0 suite included standalone programs that OpenSSL removed

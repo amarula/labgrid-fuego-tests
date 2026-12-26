@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  Write the trace output to the file filename rather than to stderr.
 #  option: -o/--output

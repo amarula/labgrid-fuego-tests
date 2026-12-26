@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Shared parsing and criteria helpers for Fuego test results."""
 from __future__ import annotations
 

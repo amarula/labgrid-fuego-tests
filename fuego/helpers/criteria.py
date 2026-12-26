@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Evaluate Fuego criteria documents inside pytest-based tests."""
 from __future__ import annotations
 

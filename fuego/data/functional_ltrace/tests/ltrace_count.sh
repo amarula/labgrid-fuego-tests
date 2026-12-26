@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In target, run comannd ltrace to count time and calls.
 #  option: -c

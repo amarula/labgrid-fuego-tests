@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Migrated Fuego Functional.module_init_tools test."""
 from __future__ import annotations
 

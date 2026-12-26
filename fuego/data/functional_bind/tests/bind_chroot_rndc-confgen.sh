@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  Run the rndc-confgen command in the chroot environment to find the rndc.key file.
 

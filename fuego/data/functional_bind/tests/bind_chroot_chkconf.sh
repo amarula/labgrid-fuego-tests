@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  After running the /etc/named.conf to the target, run the named checkconf command in the chroot environment.
 

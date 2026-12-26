@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start dovecot, and confirm the process condition by command ps.
 #  check the keyword "dovecot".

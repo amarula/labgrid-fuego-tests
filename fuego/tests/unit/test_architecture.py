@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Host-side tests for architecture detection and target mappings."""
 from __future__ import annotations
 

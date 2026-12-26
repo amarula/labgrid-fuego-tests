@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In target, run command mcelog.
 #  Verify that the error log is decoded, and check the output.

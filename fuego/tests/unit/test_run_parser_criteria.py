@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Unit tests for remote runners, parsers, and criteria evaluation."""
 from __future__ import annotations
 

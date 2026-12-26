@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 #  Verify that the rotate file is created in the specified directory.
 #  option : -v
 

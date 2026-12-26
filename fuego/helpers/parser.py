@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Reusable regex parsing helpers for migrated Fuego output parsers."""
 from __future__ import annotations
 

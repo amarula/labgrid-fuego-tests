@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Package manifest for migrated Fuego tests.
 #
 # Each entry pins the latest stable upstream release:

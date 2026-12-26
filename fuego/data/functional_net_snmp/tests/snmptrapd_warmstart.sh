@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start snmptrapd, and check the syslog.
 #  check the keyword "SNMPv2-MIB::warmStart".

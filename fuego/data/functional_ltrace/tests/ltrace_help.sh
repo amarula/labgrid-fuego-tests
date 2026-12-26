@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In target, run comannd ltrace to display help message.
 #  option: -h/--help

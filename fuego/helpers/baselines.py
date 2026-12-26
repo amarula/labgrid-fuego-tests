@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Persistent baseline snapshot helpers for stateful DUT tests."""
 from __future__ import annotations
 

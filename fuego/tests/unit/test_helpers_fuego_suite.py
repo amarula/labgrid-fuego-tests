@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Host-side tests for in-target Fuego command suite helpers."""
 from __future__ import annotations
 

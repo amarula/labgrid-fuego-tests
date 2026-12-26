@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Migrated Fuego Benchmark.fs_mark test."""
 from __future__ import annotations
 

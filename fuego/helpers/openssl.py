@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Shared build and runtime helpers for the migrated OpenSSL tests."""
 from __future__ import annotations
 

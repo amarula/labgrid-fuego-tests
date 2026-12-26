@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 IP_TEST='192.168.1.3'
 
 ./httpd_test >/dev/null 2>&1 &

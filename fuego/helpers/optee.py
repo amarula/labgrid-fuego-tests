@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Read-only OP-TEE device checks and optional xtest execution helpers."""
 from __future__ import annotations
 

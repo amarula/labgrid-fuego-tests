@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 # If the target start the acpid.
 # Add the action file and event file to /etc/acpid to reload acpid.

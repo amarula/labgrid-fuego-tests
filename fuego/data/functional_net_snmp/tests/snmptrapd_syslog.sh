@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start snmptrapd, and check if the $snmptrapd_logfile
 #  check the keyword "snmptrapd".

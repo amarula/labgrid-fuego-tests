@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start ospf6d and zebra.
 #  At the same time, start syslog-ng and check the keyword "ospf6d" in syslog.

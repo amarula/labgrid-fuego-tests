@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Inventory and classify tests from a fuego-core tests directory."""
 from __future__ import annotations
 

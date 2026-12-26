@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  The testscript checks the following options of the command chgrp
 #  1) Option: -R

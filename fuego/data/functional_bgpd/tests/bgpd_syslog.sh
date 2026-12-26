@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start bgpd and zebra.
 #  At the same time, start syslog-ng and check the keyword "bgpd" in syslog.

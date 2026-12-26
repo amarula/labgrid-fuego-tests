@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start lvm2-monitor, and confirm the process condition by command ps.
 

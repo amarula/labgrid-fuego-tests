@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target to start acpid acpid, to confirm the acquisition of the log.
 #  check the keyword "acpid".

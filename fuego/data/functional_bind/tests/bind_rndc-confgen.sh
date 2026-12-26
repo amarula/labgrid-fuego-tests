@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target execute command rndc-confgen, and confirm the file rndc.key.
 

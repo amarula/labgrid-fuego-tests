@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Deploy host build artifacts and test data to the DUT."""
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Run commands on the DUT through a Labgrid CommandProtocol."""
 from __future__ import annotations
 

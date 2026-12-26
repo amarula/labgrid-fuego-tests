@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 (ifconfig eth0 inet6 add 2001:da8:2004:1000:202:116:160:41/61)
 (route -A inet6 add default gw 2001:da8:2004:1000:1)

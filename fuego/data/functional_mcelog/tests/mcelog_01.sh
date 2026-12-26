@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In target, run command mcelog.
 #  If the text that is not an error log is input to mcelog, it is confirmed that the decoding process is not performed.

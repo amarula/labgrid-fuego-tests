@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start bgpd and zebra, then confirm the process condition by /var/run/quagga/bgpd.pid file.
 #  check the keyword "bgpd".

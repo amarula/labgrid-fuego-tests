@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 BC_EXPR=$1
 BC_RESULT=$2

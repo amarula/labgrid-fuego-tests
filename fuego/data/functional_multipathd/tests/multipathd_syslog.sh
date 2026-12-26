@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start multipathd, and check the messages of /var/log/syslog.
 #  check the keyword "multipathd".

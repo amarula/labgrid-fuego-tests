@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Architecture detection and target mapping helpers."""
 from __future__ import annotations
 

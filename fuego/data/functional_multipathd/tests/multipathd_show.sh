@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start multipathd, and show the format wildcards used in interactive commands taking $format.
 

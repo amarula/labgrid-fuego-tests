@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Generic build recipes for migrated Fuego packages."""
 from __future__ import annotations
 

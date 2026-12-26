@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target run the command nfiosstat, and displays NFS client
 #  per-mount statisitics..

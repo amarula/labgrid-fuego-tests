@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Read-only SELinux security checks."""
 from __future__ import annotations
 

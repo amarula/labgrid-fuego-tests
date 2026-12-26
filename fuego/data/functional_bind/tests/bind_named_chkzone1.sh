@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 # when the /var/named/ is transformed run the named checkzone command to verify that it is successfully terminated.
 

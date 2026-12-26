@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 if lsmod | grep 'rfcomm' && rmmod rfcomm.ko; then echo 'Prepare for Test-1'; fi
 if modinfo -n rfcomm | xargs insmod; then echo 'TEST-1 OK'; else echo 'TEST-1 FAILED'; fi

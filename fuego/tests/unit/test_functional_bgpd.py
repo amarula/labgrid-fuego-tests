@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Host-side tests for the migrated Functional.bgpd logic."""
 from __future__ import annotations
 

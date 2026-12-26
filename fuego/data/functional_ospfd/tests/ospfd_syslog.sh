@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start ospfd and zebra.
 #  At the same time, start syslog-ng and check the keyword "ospfd" in syslog.

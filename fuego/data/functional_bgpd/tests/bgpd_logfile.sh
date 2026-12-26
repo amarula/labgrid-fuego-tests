@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 
 #  In the target start bgpd and zebra, then confirm the log file.
 #  check the /var/log/quagga/bgpd.log file.

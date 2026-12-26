@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Helpers for migrated Fuego in-target shell command suites."""
 from __future__ import annotations
 

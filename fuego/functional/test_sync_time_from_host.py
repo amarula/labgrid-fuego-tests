@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Migrated Fuego Functional.sync_time_from_host test."""
 from __future__ import annotations
 

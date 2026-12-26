@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 DIRTY="$1"
 DIRTY_BG="$2"
 

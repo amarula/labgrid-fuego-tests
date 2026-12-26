@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: Apache-2.0
 protoc --cpp_out=. --java_out=. --python_out=. addressbook.proto;
 
 if [ -f addressbook_pb2.py ] ; then

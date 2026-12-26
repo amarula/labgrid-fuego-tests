@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # fuego_board_function_lib.sh
 #
 # This shell library has a set of utility functions for
