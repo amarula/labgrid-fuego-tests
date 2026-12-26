@@ -70,7 +70,7 @@ Running
 
 .. code-block:: bash
 
-    pytest --lg-env axelera/local.yaml fuego/security -q -rs
+    pytest --lg-env /path/to/labgrid-env.yaml fuego/security -q -rs
 
 OP-TEE xtest execution
 ~~~~~~~~~~~~~~~~~~~~~~
